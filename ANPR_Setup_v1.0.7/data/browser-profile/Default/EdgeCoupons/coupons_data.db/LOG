@@ -1,0 +1,5 @@
+2026/09/13-02:37:37.197 5208 Creating DB C:\Users\ertug\Desktop\ANPR_Setup_v1.0.7(2)\ANPR_Setup_v1.0.7\data\browser-profile\Default\EdgeCoupons/coupons_data.db since it was missing.
+2026/09/13-02:37:37.269 5208 Reusing MANIFEST C:\Users\ertug\Desktop\ANPR_Setup_v1.0.7(2)\ANPR_Setup_v1.0.7\data\browser-profile\Default\EdgeCoupons/coupons_data.db/MANIFEST-000001
+2026/09/13-02:37:37.582 45c4 Level-0 table #5: started
+2026/09/13-02:37:37.610 45c4 Level-0 table #5: 683273 bytes OK
+2026/09/13-02:37:37.611 45c4 Delete type=0 #3

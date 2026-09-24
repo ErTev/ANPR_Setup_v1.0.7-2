@@ -1,0 +1,11 @@
+{
+  "app_name": "Plaka Tespit Sistemi",
+  "version": "1.0.7",
+  "windows_install_dir": "C:\\ANPR_SYSTEM",
+  "linux_install_dir": "/opt/anpr-system",
+  "local_url": "http://127.0.0.1:8000",
+  "auto_start_backend": true,
+  "auto_start_cameras_on_dashboard_load": true,
+  "utf8_required": true,
+  "name": "ANPR_Setup_v1.0.7"
+}

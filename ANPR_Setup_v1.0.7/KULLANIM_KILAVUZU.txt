@@ -1,0 +1,331 @@
+PLAKA TESPİT SİSTEMİ - KOLAY KULLANIM KILAVUZU
+Sürüm: v1.0.7
+
+Bu kılavuz, kurulumu tamamlanmış sistemi günlük olarak kullanacak kişiler
+için hazırlanmıştır.
+
+Program veya IP kameralar henüz kurulmadıysa önce KURULUM_KILAVUZU.txt
+dosyasındaki adımları tamamlayın.
+
+======================================================================
+1. PROGRAMI AÇMA
+======================================================================
+
+WINDOWS'TA:
+
+1) Masaüstündeki "Plaka Tespit Sistemi" simgesine çift tıklayın.
+2) Birkaç saniye bekleyin.
+3) Program, Edge veya Chrome penceresinde otomatik olarak açılır.
+4) Kayıtlı kameralar ekrana otomatik yerleşir ve çalışmaya başlar.
+
+Programı kapatmak için açık olan Plaka Tespit Sistemi penceresini kapatmanız
+yeterlidir.
+
+NOT:
+- Program ilk açılışta biraz geç açılabilir. Bu sırada tekrar tekrar tıklamayın.
+- Masaüstü kısayolu yoksa C:\ANPR_SYSTEM klasöründeki
+  ANPR_BASLAT_WINDOWS.bat dosyasını çalıştırabilirsiniz.
+
+LINUX'TA:
+
+Masaüstündeki Plaka Tespit Sistemi kısayoluna tıklayın. Kısayol yoksa
+ANPR_BASLAT_LINUX.sh dosyasını çalıştırın.
+
+Program Chromium tabanlı bir tarayıcı varsa Windows'taki gibi ayrı uygulama
+penceresinde açılır; yoksa varsayılan tarayıcı kullanılır. Aynı anda yalnızca
+bir program penceresi açılır. Pencere kapatıldığında backend güvenli şekilde
+kapanır.
+
+======================================================================
+2. EKRANDA NELER VAR?
+======================================================================
+
+Program açıldığında şu bölümleri görürsünüz:
+
+- Plaka Geçmişi Ara:
+  Daha önce görülen bir plakayı aramak için kullanılır.
+
+- Tespit Edilen Son 50 Plaka:
+  Kameraların son gördüğü plakalar burada listelenir.
+
+- Canlı Kamera İzleme:
+  Kameraların canlı görüntüsü bu bölümde gösterilir.
+
+- Kameraları Yenile:
+  Yeni eklenen veya sonradan bağlanan kameraları tekrar tarar.
+
+- Pencere Ekle:
+  Ekrana yeni bir kamera görüntü penceresi ekler.
+
+- Son Pencereyi Sil:
+  Ekrandaki en son kamera penceresini kaldırır. Kamera kaydını silmez.
+
+- Tümünü Durdur:
+  O anda çalışan bütün kamera görüntülerini durdurur.
+
+- Kamera Yönetimi:
+  IP kamera ekleme, düzenleme, açma, kapatma ve silme işlemleri burada yapılır.
+
+- Yapılandırma:
+  Plaka karar ayarlarını ve USB/RTSP işleme aralıklarını programı kapatmadan
+  değiştirir.
+
+======================================================================
+3. IP KAMERA EKLEME - ADIM ADIM
+======================================================================
+
+Bu adıma geçmeden önce Windows kullanıyorsanız KURULUM_KILAVUZU.txt
+dosyasındaki "WINDOWS'TA IP KAMERAYI İLK KEZ HAZIRLAMA" bölümünü
+tamamlayın.
+
+Kamerayı programa eklemeden önce şu bilgileri hazır bulundurun:
+
+- Kameranın IP adresi
+- Kamera kullanıcı adı
+- Kamera şifresi
+- Kameranın RTSP yayın yolu
+
+Bu bilgileri kamera web arayüzünden, kameranın resmi kullanım belgesinden
+veya kamera kurulumunu yapan kişiden öğrenebilirsiniz.
+
+KAMERA EKLEME:
+
+1) Programın en altındaki "Kamera Yönetimi" düğmesine basın.
+
+2) Açılan ekranda "Yeni IP Kamera Ekle" bölümünü bulun.
+
+3) Alanları aşağıdaki örneğe göre doldurun:
+
+   Kamera ID       : ip_cam_1
+   Kamera No       : 1
+   Kısa Ad         : GİRİŞ
+   Ekran Etiketi   : 1 Nolu Kamera (GİRİŞ)
+   RTSP URL        : rtsp://admin:SIFRE@192.168.1.100:554/Streaming/Channels/101
+   Aktif           : İşaretli
+
+4) "Kamerayı Ekle" düğmesine basın.
+
+5) Ekranda "Kamera eklendi" mesajını görmeyi bekleyin.
+
+6) Kamera Yönetimi penceresindeki "Yenile" düğmesine basın.
+
+7) "Kapat" düğmesine basarak Kamera Yönetimi ekranını kapatın.
+
+8) Ana ekranın üst bölümündeki "Kameraları Yenile" düğmesine basın.
+
+9) Kamera için otomatik pencere açılmazsa "Pencere Ekle" düğmesine basın.
+
+10) Yeni pencerenin altındaki kamera listesinden eklediğiniz kamerayı seçin.
+
+11) Birkaç saniye bekleyin. Kamera görüntüsü otomatik olarak başlamalıdır.
+
+======================================================================
+4. RTSP ADRESİ NASIL YAZILIR?
+======================================================================
+
+Genel RTSP adres biçimi şöyledir:
+
+rtsp://KULLANICI_ADI:SIFRE@KAMERA_IP_ADRESI:554/YAYIN_YOLU
+
+ÖRNEK:
+
+Kamera IP adresi : 192.168.1.100
+Kullanıcı adı    : admin
+Şifre            : Kamera123
+RTSP portu       : 554
+Yayın yolu       : Streaming/Channels/101
+
+Yazılacak adres:
+
+rtsp://admin:Kamera123@192.168.1.100:554/Streaming/Channels/101
+
+BAŞKA YAYGIN ÖRNEKLER:
+
+rtsp://admin:SIFRE@192.168.1.100:554/Streaming/Channels/101
+rtsp://admin:SIFRE@192.168.1.100:554/cam/realmonitor?channel=1&subtype=0
+rtsp://admin:SIFRE@192.168.1.100:554/h264Preview_01_main
+rtsp://admin:SIFRE@192.168.1.100:554/stream1
+
+ÖNEMLİ:
+- Yukarıdaki adresler örnektir. Kameranızın yayın yolu farklı olabilir.
+- "SIFRE" yazan yere kameranın gerçek şifresini yazın.
+- Adreste boşluk bırakmayın.
+- Adres mutlaka rtsp:// ile başlamalıdır.
+- Kullanıcı adı veya şifrede @, :, /, ? gibi özel işaretler varsa adres
+  çalışmayabilir. Bu durumda kamera kurulumu yapan kişiden uygun RTSP adresini
+  isteyin.
+- Kamera şifresini başka kişilerle paylaşmayın.
+
+======================================================================
+5. KAMERA PENCERESİ EKLEME VE KAMERA SEÇME
+======================================================================
+
+Yeni bir görüntü alanı açmak için:
+
+1) "Canlı Kamera İzleme" bölümündeki "Pencere Ekle" düğmesine basın.
+2) Ekrana boş bir kamera penceresi gelir.
+3) Pencerenin altındaki seçim kutusuna tıklayın.
+4) Görüntülemek istediğiniz kamerayı seçin.
+5) Kamera otomatik olarak açılır. Ayrıca bir Başlat düğmesine basmanız gerekmez.
+
+Başka kameraya geçmek için:
+
+1) Kamera penceresinin altındaki seçim kutusunu açın.
+2) Başka bir kamera seçin.
+3) Eski görüntü kapanır ve yeni kamera otomatik açılır.
+
+Fazla pencereyi kaldırmak için:
+
+- "Son Pencereyi Sil" düğmesine basın.
+- Bu işlem yalnızca ekrandaki pencereyi kaldırır.
+- Kamera Yönetimi bölümündeki kamera kaydı silinmez.
+
+======================================================================
+6. KAMERALARI YENİLE DÜĞMESİ NE ZAMAN KULLANILIR?
+======================================================================
+
+Şu durumlarda "Kameraları Yenile" düğmesine basın:
+
+- Yeni IP kamera ekledikten sonra
+- USB kamerayı bilgisayara sonradan taktıktan sonra
+- Kamera listede görünmüyorsa
+- Kamera ayarını değiştirdiyseniz
+- Kamera kısa süre önce açıldıysa veya ağa yeni bağlandıysa
+
+İzlenecek sıra:
+
+1) "Kameraları Yenile" düğmesine bir kez basın.
+2) 5-10 saniye bekleyin.
+3) Kamera hâlâ görünmüyorsa "Pencere Ekle" düğmesine basın.
+4) Yeni pencerenin altındaki listeden kamerayı seçin.
+
+======================================================================
+7. USB KAMERA KULLANMA
+======================================================================
+
+1) USB kamerayı bilgisayara takın.
+2) Birkaç saniye bekleyin.
+3) Program açıksa "Kameraları Yenile" düğmesine basın.
+4) Kamera otomatik açılmazsa "Pencere Ekle" düğmesine basın.
+5) Pencerenin altındaki listeden "USB Kamera 1" veya kameranın adını seçin.
+
+Tarayıcı kamera izni sorarsa "İzin Ver" seçeneğine basabilirsiniz. İzin
+vermezseniz kamera yine çalışabilir ancak adı "USB Kamera 1" olarak görünebilir.
+
+Görüntü gelmiyorsa kamerayı kullanan Zoom, Teams veya Kamera uygulaması gibi
+başka programları kapatıp tekrar "Kameraları Yenile" düğmesine basın.
+
+======================================================================
+8. KAYITLI KAMERAYI DÜZENLEME, KAPATMA VEYA SİLME
+======================================================================
+
+1) Sayfanın altındaki "Kamera Yönetimi" düğmesine basın.
+2) "Kayıtlı IP Kameralar" bölümünden kamerayı bulun.
+
+Kamera bilgisini değiştirmek için:
+- "Düzenle" düğmesine basın.
+- Bilgileri değiştirin.
+- "Değişiklikleri Kaydet" düğmesine basın.
+
+Kamerayı geçici olarak kapatmak için:
+- Kamera kaydındaki aktif/pasif düğmesini kullanın.
+- Pasif kamera otomatik olarak açılmaz.
+
+Kamerayı tamamen silmek için:
+- "Sil" düğmesine basın ve işlemi onaylayın.
+- Yanlış kamerayı silmemeye dikkat edin.
+
+İşlemden sonra Kamera Yönetimi ekranındaki "Yenile" düğmesine, ardından ana
+ekrandaki "Kameraları Yenile" düğmesine basın.
+
+======================================================================
+9. PLAKA GEÇMİŞİNDE ARAMA
+======================================================================
+
+1) Üst bölümdeki "Plaka Geçmişi Ara" alanına plakayı yazın.
+2) İsterseniz tarih seçin.
+3) İsterseniz yalnızca belirli bir kamerayı seçin.
+4) "Ara" düğmesine basın.
+5) Bulunan kayıtlar arama bölümünün altında listelenir.
+
+Tüm kameraların kayıtlarını görmek için kamera alanında "Tüm kameralar"
+seçili kalsın.
+
+======================================================================
+10. KAMERA GÖRÜNTÜSÜ GELMİYORSA
+======================================================================
+
+Aşağıdaki adımları sırayla deneyin:
+
+1) Kameranın elektriğinin açık olduğunu kontrol edin.
+2) Kamera ile bilgisayarın aynı ağa bağlı olduğunu kontrol edin.
+3) "Kameraları Yenile" düğmesine basıp 10 saniye bekleyin.
+4) "Pencere Ekle" düğmesine basıp kamerayı listeden tekrar seçin.
+5) RTSP adresindeki IP, kullanıcı adı ve şifreyi kontrol edin.
+6) Kamera Yönetimi bölümünde kameranın "Aktif" olduğunu kontrol edin.
+7) Kamera görüntüsünü kullanan başka bir program varsa kapatın.
+8) Program penceresini kapatıp masaüstü kısayolundan tekrar açın.
+
+Hâlâ görüntü yoksa kameranın RTSP adresini kamera kurulumu yapan kişiye kontrol
+ettirin.
+
+======================================================================
+11. PROGRAM AÇILMIYORSA
+======================================================================
+
+WINDOWS:
+
+1) Birkaç saniye bekleyip masaüstü kısayoluna yeniden çift tıklayın.
+2) Microsoft Edge veya Google Chrome'un kurulu olduğunu kontrol edin.
+3) Bilgisayarı yeniden başlatıp tekrar deneyin.
+4) Sorun devam ederse şu günlük dosyalarını teknik personele gönderin:
+
+   C:\ANPR_SYSTEM\logs\backend.log
+   C:\ANPR_SYSTEM\logs\backend_error.log
+
+LINUX:
+
+Masaüstü kurulumunda şu günlük dosyalarını kontrol edin:
+
+/opt/anpr-system/logs/launcher.log
+/opt/anpr-system/logs/backend.log
+/opt/anpr-system/logs/backend_error.log
+
+Grafik oturumu olmayan sunucu kurulumunda şu komutları kullanabilirsiniz:
+
+sudo systemctl status anpr.service
+sudo systemctl restart anpr.service
+sudo journalctl -u anpr.service -n 100 --no-pager
+
+======================================================================
+12. GÜNLÜK KULLANIM - KISA ÖZET
+======================================================================
+
+1) Masaüstündeki Plaka Tespit Sistemi simgesine çift tıklayın.
+2) Kameraların açılmasını bekleyin.
+3) Kamera görünmüyorsa "Kameraları Yenile" düğmesine basın.
+4) Gerekirse "Pencere Ekle" düğmesine basın.
+5) Pencerenin altındaki listeden kamerayı seçin.
+6) Son plakaları sol taraftaki listeden takip edin.
+7) Eski bir plakayı üstteki "Plaka Geçmişi Ara" bölümünden arayın.
+8) İşiniz bitince program penceresini kapatın.
+
+Güvenlik hatırlatması: Kamera şifresini ve RTSP adresini başkalarıyla
+paylaşmayın. Plaka kayıtları kişisel veri sayılabilir.
+
+======================================================================
+13. CPU KULLANIMI VE İŞLEME ARALIĞI
+======================================================================
+
+Sayfanın altındaki "Yapılandırma" düğmesine basın.
+
+- USB İşleme Aralığı varsayılanı: 1200 ms
+- RTSP İşleme Aralığı varsayılanı: 1600 ms
+
+Yüksek aralık değeri daha az CPU kullanır fakat plaka kontrolü daha seyrek
+yapılır. Düşük değer daha hızlı kontrol sağlar fakat CPU kullanımını artırır.
+Değeri değiştirdikten sonra "Kaydet ve Uygula" düğmesine basın. Çalışan
+kameralar yeni aralığı hemen kullanır ve ayar program yeniden açıldığında
+korunur. İzin verilen aralık 100 ile 60000 ms arasındadır.
+
+Belge sonu.

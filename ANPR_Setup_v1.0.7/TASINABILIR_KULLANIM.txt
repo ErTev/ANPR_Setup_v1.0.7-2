@@ -1,0 +1,30 @@
+ANPR TAŞINABİLİR KULLANIM
+=========================
+
+1. ZIP dosyasını tamamen bir klasöre çıkartın.
+2. Klasör içindeki ANPR_TASINABILIR_BASLAT_WINDOWS.bat dosyasına çift tıklayın.
+3. Taşınabilir kullanımda ANPR_KURULUM_WINDOWS.bat dosyasını çalıştırmayın.
+
+Bu paket:
+
+- Bilgisayarda Python kurulumu istemez.
+- Tespit ve OCR modellerini internetten indirmez; modeller paketin içindedir.
+- Veritabanını, ayarları ve logları çalıştırıldığı klasörün içinde tutar.
+- Klasör başka bir yere taşınsa da eski C:\ANPR_SYSTEM yollarını kullanmaz.
+
+ÖNEMLİ KAMERA NOTU
+------------------
+
+Güvenlik nedeniyle paket içinde IP kamera adresi, kullanıcı adı veya şifre
+bulunmaz. İlk bilgisayarda Kamera Yönetimi ekranından IP kamerayı bir kez
+ekleyin. Bundan sonra config ve data klasörleriyle beraber tüm ANPR klasörünü
+kopyalarsanız kamera ayarları da aynı klasörle taşınır.
+
+USB kamera görünmüyorsa Windows Kamera izinlerini açın ve kamerayı kullanan
+Teams, Zoom veya başka bir programı kapatın.
+
+Klasör çalışırken içindeki runtime, assets, src, installer, config ve data
+klasörlerinden hiçbirini silmeyin. Kopyalama yaparken yalnız BAT dosyasını değil,
+ANPR klasörünün tamamını kopyalayın.
+
+Desteklenen ortam: 64-bit Windows 10/11, Intel veya AMD işlemci.

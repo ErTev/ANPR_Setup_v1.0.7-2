@@ -1,0 +1,4253 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Plaka Tespit Sistemi</title>
+  <link rel="icon" type="image/png" href="/branding/CreaMobileLogo.png" />
+
+  <style>
+    :root {
+      --bg: #edf3fb;
+      --card: #ffffff;
+      --soft: #f8fbff;
+      --text: #111827;
+      --muted: #64748b;
+      --border: #d7e0ee;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --green-bg: #dcfce7;
+      --green-text: #166534;
+      --yellow-bg: #fff7d6;
+      --yellow-text: #92400e;
+      --blue-bg: #e0f2fe;
+      --blue-text: #075985;
+      --red-bg: #fee2e2;
+      --red-text: #991b1b;
+      --shadow: 0 10px 26px rgba(15, 23, 42, 0.075);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(37, 99, 235, 0.10), transparent 30%),
+        radial-gradient(circle at bottom right, rgba(14, 165, 233, 0.09), transparent 26%),
+        var(--bg);
+      color: var(--text);
+    }
+
+    .app {
+      width: 100vw;
+      height: 100vh;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      gap: 10px;
+      padding: 12px;
+    }
+
+    .topbar {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 10px 14px;
+      display: grid;
+      grid-template-columns: minmax(330px, 1fr) minmax(700px, 1040px) minmax(220px, 1fr);
+      align-items: center;
+      gap: 14px;
+      backdrop-filter: blur(10px);
+    }
+
+    .brand {
+      justify-self: start;
+      min-width: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 23px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      white-space: nowrap;
+    }
+
+    .brand p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .top-actions {
+      justify-self: end;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .auto-start-status {
+      width: 100%;
+      padding: 7px 10px;
+      border: 1px solid #bfdbfe;
+      border-radius: 999px;
+      background: #eff6ff;
+      color: #1e40af;
+      font-size: 11px;
+      font-weight: 800;
+      text-align: center;
+      line-height: 1.25;
+    }
+
+    .auto-start-status.ok {
+      border-color: #bbf7d0;
+      background: #f0fdf4;
+      color: #166534;
+    }
+
+    .auto-start-status.warn {
+      border-color: #fde68a;
+      background: #fffbeb;
+      color: #92400e;
+    }
+
+    button,
+    select,
+    input {
+      font: inherit;
+    }
+
+    button {
+      border: none;
+      background: var(--primary);
+      color: #ffffff;
+      padding: 9px 13px;
+      border-radius: 11px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.18s ease;
+      box-shadow: 0 7px 14px rgba(37, 99, 235, 0.14);
+    }
+
+    button:hover:not(:disabled) {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    button:disabled {
+      background: #9fb5ea;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    select,
+    input {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+      border-radius: 11px;
+      padding: 8px 10px;
+      outline: none;
+      font-size: 12px;
+    }
+
+    select:focus,
+    input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    .top-search-card {
+      justify-self: center;
+      width: 100%;
+      max-width: 1040px;
+      display: grid;
+      grid-template-columns: max-content 170px 150px 190px 150px minmax(200px, 1fr);
+      grid-template-areas:
+        "title input date camera buttons summary"
+        "results results results results results results";
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .search-title {
+      grid-area: title;
+      font-size: 12px;
+      font-weight: 900;
+      color: #111827;
+      white-space: nowrap;
+    }
+
+    #search-plate {
+      grid-area: input;
+      height: 35px;
+      text-transform: uppercase;
+    }
+
+    #search-camera {
+      grid-area: camera;
+      height: 35px;
+    }
+
+    #search-date {
+      grid-area: date;
+      height: 35px;
+    }
+
+    .top-search-card .button-row {
+      grid-area: buttons;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+
+    .top-search-card .button-row button {
+      height: 35px;
+      padding: 7px 10px;
+      font-size: 12px;
+      border-radius: 10px;
+    }
+
+    .search-summary {
+      grid-area: summary;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.3;
+      white-space: normal;
+      overflow: visible;
+      text-overflow: clip;
+      min-width: 260px;
+    }
+
+    .search-results {
+      grid-area: results;
+      max-height: 58px;
+      min-height: 0;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 7px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 0;
+    }
+
+    .search-results:empty {
+      display: none;
+    }
+
+    .main-layout {
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 310px minmax(0, 1fr);
+      gap: 10px;
+    }
+
+    .panel {
+      min-height: 0;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .panel-header {
+      padding: 10px 12px 8px;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, #ffffff, #f8fbff);
+    }
+
+    .panel-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .panel-header h2 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 900;
+    }
+
+    .panel-header p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.35;
+    }
+
+    .recent-camera-filter {
+      margin-top: 9px;
+      height: 35px;
+      font-weight: 700;
+      background: #ffffff;
+    }
+
+    .result-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .compact-history-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex: 0 0 auto;
+    }
+
+    .compact-history-actions button {
+      min-height: 0;
+      padding: 4px 7px;
+      border-radius: 7px;
+      font-size: 10px;
+      line-height: 1.1;
+      box-shadow: none;
+    }
+
+    .compact-history-actions .clear-history-btn {
+      background: #475569;
+    }
+
+    .compact-history-actions .restore-history-btn {
+      background: #0f766e;
+    }
+
+    .window-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .window-actions button {
+      padding: 7px 10px;
+      font-size: 12px;
+      border-radius: 10px;
+    }
+
+    .panel-body {
+      min-height: 0;
+      flex: 1;
+      padding: 8px;
+      overflow: auto;
+    }
+
+    .camera-grid {
+      height: auto;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(430px, 1fr));
+      grid-auto-rows: max-content;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .camera-card {
+      --camera-accent: #2563eb;
+      --camera-accent-soft: #eff6ff;
+      min-height: 0;
+      border: 2px solid var(--camera-accent);
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 10px;
+      display: grid;
+      grid-template-rows: auto auto auto auto auto;
+      gap: 10px;
+      overflow: hidden;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
+    }
+
+    .camera-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 9px;
+      border-radius: 11px;
+      background: var(--camera-accent-soft);
+      border-left: 5px solid var(--camera-accent);
+    }
+
+    .camera-title h3 {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 900;
+      color: var(--camera-accent);
+    }
+
+    .camera-title-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: nowrap;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 9px;
+      border-radius: 999px;
+      background: var(--blue-bg);
+      color: var(--blue-text);
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .status-pill::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .remove-window-btn {
+      padding: 6px 9px;
+      font-size: 11px;
+      border-radius: 999px;
+      background: #dc2626;
+      box-shadow: none;
+    }
+
+    .remove-window-btn:hover:not(:disabled) {
+      background: #b91c1c;
+    }
+
+    .video-box {
+      width: 100%;
+      height: auto;
+      min-height: 0;
+      aspect-ratio: 16 / 9;
+      background: #020617;
+      border: 3px solid var(--camera-accent);
+      border-radius: 15px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    video,
+    .rtsp-image {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      background: #020617;
+    }
+
+    .rtsp-image {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+    }
+
+    .camera-controls {
+      display: grid;
+      gap: 7px;
+    }
+
+    .button-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+
+    .result-title {
+      margin: 2px 0 0;
+      font-size: 12px;
+      font-weight: 900;
+      color: var(--camera-accent);
+      padding-top: 3px;
+      border-top: 1px solid var(--border);
+    }
+
+    .camera-results {
+      min-height: 92px;
+    }
+
+    .camera-result-list {
+      overflow: visible;
+    }
+
+    .list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      overflow: auto;
+      display: grid;
+      gap: 7px;
+      align-content: start;
+    }
+
+    .result-item {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 9px;
+    }
+
+    .search-results .result-item {
+      min-width: 220px;
+      max-width: 260px;
+      padding: 6px 8px;
+      border-radius: 10px;
+      flex: 0 0 auto;
+    }
+
+    .result-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .search-results .result-head {
+      margin-bottom: 3px;
+    }
+
+    .plate {
+      font-size: 18px;
+      font-weight: 950;
+      letter-spacing: 0.7px;
+      line-height: 1.1;
+    }
+
+    .search-results .plate {
+      font-size: 13px;
+      letter-spacing: 0.3px;
+    }
+
+    .camera-name {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .search-results .camera-name {
+      font-size: 9.5px;
+      margin-bottom: 2px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: 9.8px;
+      font-weight: 900;
+      letter-spacing: 0.25px;
+      white-space: nowrap;
+    }
+
+    .search-results .badge {
+      font-size: 8px;
+      padding: 3px 6px;
+    }
+
+    .badge.success {
+      background: var(--green-bg);
+      color: var(--green-text);
+    }
+
+    .badge.warning {
+      background: var(--yellow-bg);
+      color: var(--yellow-text);
+    }
+
+    .badge.error {
+      background: var(--red-bg);
+      color: var(--red-text);
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px 9px;
+      color: var(--muted);
+      font-size: 10.8px;
+      line-height: 1.35;
+    }
+
+    .search-results .meta {
+      font-size: 9px;
+      gap: 3px 6px;
+    }
+
+    .meta b {
+      color: var(--text);
+    }
+
+    .empty {
+      border: 1px dashed var(--border);
+      background: rgba(255, 255, 255, 0.74);
+      border-radius: 12px;
+      padding: 12px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .camera-manager-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(15, 23, 42, 0.52);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .camera-manager-overlay.hidden {
+      display: none;
+    }
+
+    .camera-manager-modal {
+      width: min(980px, 96vw);
+      max-height: 88vh;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: 0 24px 70px rgba(15, 23, 42, 0.28);
+      overflow: hidden;
+      display: grid;
+      grid-template-rows: auto 1fr;
+    }
+
+    .camera-manager-header {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, #ffffff, #f8fbff);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .camera-manager-header h2 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 900;
+    }
+
+    .camera-manager-header p {
+      margin: 3px 0 0;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .camera-manager-body {
+      min-height: 0;
+      padding: 12px;
+      overflow: auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(330px, 0.9fr);
+      gap: 12px;
+    }
+
+    .manager-box {
+      border: 1px solid var(--border);
+      background: var(--soft);
+      border-radius: 14px;
+      padding: 10px;
+      min-width: 0;
+    }
+
+    .manager-box h3 {
+      margin: 0 0 9px;
+      font-size: 14px;
+      font-weight: 900;
+    }
+
+    .manager-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .manager-camera-item {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 9px;
+      display: grid;
+      gap: 7px;
+    }
+
+    .manager-camera-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .manager-camera-name {
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--text);
+    }
+
+    .manager-camera-meta {
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.45;
+      word-break: break-all;
+    }
+
+    .manager-camera-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+
+    .manager-form {
+      display: grid;
+      gap: 8px;
+    }
+
+    .manager-form label {
+      display: grid;
+      gap: 4px;
+      color: #334155;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .manager-form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .manager-status {
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.35;
+      min-height: 16px;
+    }
+
+    .manager-status.error {
+      color: var(--red-text);
+      font-weight: 800;
+    }
+
+    .manager-status.ok {
+      color: var(--green-text);
+      font-weight: 800;
+    }
+
+    .manager-secondary {
+      background: #64748b;
+    }
+
+    .manager-danger {
+      background: #dc2626;
+    }
+
+    .manager-danger:hover:not(:disabled) {
+      background: #b91c1c;
+    }
+
+    .configuration-modal {
+      width: min(620px, 96vw);
+    }
+
+    .configuration-body {
+      padding: 16px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .configuration-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .configuration-grid label {
+      display: grid;
+      gap: 6px;
+      color: #334155;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .configuration-help {
+      margin: 0;
+      padding: 10px 12px;
+      border: 1px solid #bfdbfe;
+      border-radius: 12px;
+      background: #eff6ff;
+      color: #1e40af;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .configuration-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.35;
+    }
+
+    .footer a,
+    .footer-camera-manager-btn {
+      color: var(--primary);
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .footer-camera-manager-btn {
+      border: 0;
+      background: transparent;
+      padding: 0;
+      margin: 0;
+      box-shadow: none;
+      border-radius: 0;
+      cursor: pointer;
+      vertical-align: baseline;
+      font-size: 11px;
+    }
+
+    .footer-camera-manager-btn:hover {
+      background: transparent !important;
+      color: var(--primary-dark);
+      transform: none !important;
+      text-decoration: underline;
+    }
+
+    @media (max-width: 1500px) {
+      .topbar {
+        grid-template-columns: minmax(300px, 360px) minmax(620px, 1fr) minmax(200px, 230px);
+        gap: 12px;
+      }
+
+      .top-search-card {
+        grid-template-columns: max-content 155px 145px 175px 140px minmax(110px, 1fr);
+      }
+    }
+
+    @media (max-width: 1250px) {
+      html,
+      body {
+        overflow: auto;
+      }
+
+      .app {
+        height: auto;
+        min-height: 100vh;
+      }
+
+      .topbar {
+        grid-template-columns: 1fr auto;
+      }
+
+      .top-search-card {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        max-width: none;
+        grid-template-columns: max-content minmax(150px, 1fr) 150px minmax(180px, 1fr) 150px minmax(150px, 1fr);
+      }
+
+      .main-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .camera-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .camera-card {
+        min-height: 0;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .camera-manager-body {
+        grid-template-columns: 1fr;
+      }
+
+      .manager-form-row,
+      .manager-camera-actions {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 850px) {
+      .topbar {
+        display: flex !important;
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .top-search-card {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+          "title"
+          "input"
+          "date"
+          "camera"
+          "buttons"
+          "summary"
+          "results";
+      }
+
+      .search-results {
+        max-height: 80px;
+      }
+
+      .brand h1 {
+        font-size: 22px;
+      }
+
+      .button-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <h1>Plaka Tespit Sistemi</h1>
+        <p>Kayıtlı IP ve USB kameralar açılışta otomatik pencereye yerleşir ve görüntü kendiliğinden başlar.</p>
+      </div>
+
+      <div class="top-search-card">
+        <div class="search-title">Plaka Geçmişi Ara</div>
+
+        <input
+          id="search-plate"
+          type="text"
+          placeholder="Örn: 34ABC123 veya 34 AE 100"
+          autocomplete="off"
+        />
+
+        <input
+          id="search-date"
+          type="date"
+          aria-label="Tespit tarihi"
+        />
+
+        <select id="search-camera">
+          <option value="">Tüm kameralar</option>
+        </select>
+
+        <div class="button-row">
+          <button id="search-button" type="button">Ara</button>
+          <button id="search-clear" type="button">Temizle</button>
+        </div>
+
+        <div id="search-summary" class="search-summary">
+          Geçmiş plaka kayıtlarını arayabilirsiniz.
+        </div>
+
+        <ul id="search-results" class="list search-results"></ul>
+      </div>
+
+      <div class="top-actions">
+        <div id="auto-start-status" class="auto-start-status">Kameralar hazırlanıyor...</div>
+        <button id="list-cameras">Kameraları Yenile</button>
+        <button id="stop-all-cameras" class="manager-danger" type="button">Tümünü Durdur</button>
+        <button id="open-configuration" type="button" aria-label="Yapılandırmayı aç">⚙ Yapılandırma</button>
+      </div>
+    </header>
+
+    <main class="main-layout">
+      <aside class="panel">
+        <div class="panel-header">
+          <div class="result-toolbar">
+            <h2>Tespit Edilen Son 50 Plaka</h2>
+            <div class="compact-history-actions" aria-label="Son plaka listesi işlemleri">
+              <button id="clear-recent-plates" class="clear-history-btn" type="button">Temizle</button>
+              <button id="restore-recent-plates" class="restore-history-btn" type="button" disabled>Geri Getir</button>
+            </div>
+          </div>
+          <p>Seçtiğiniz kameradan gelen son 50 tespit burada listelenir.</p>
+          <select id="recent-camera-filter" class="recent-camera-filter" aria-label="Son tespitler kamera filtresi">
+            <option value="">Tüm kameralar</option>
+          </select>
+        </div>
+
+        <div class="panel-body">
+          <ul id="recent-plates" class="list"></ul>
+          <div id="recent-empty" class="empty">
+            Henüz tespit edilen plaka yok. Kameralar açılışta otomatik başlatılır; tespitler burada görünecek.
+          </div>
+        </div>
+      </aside>
+
+      <section class="panel">
+        <div class="panel-header">
+          <div class="panel-header-row">
+            <div>
+              <h2>Canlı Kamera İzleme</h2>
+              <p>Program açılırken mevcut kameralar otomatik yerleşir ve görüntü kendiliğinden açılır. İstersen her pencerede alttaki seçim listesinden kamerayı değiştirebilirsin.</p>
+            </div>
+
+            <div class="window-actions">
+              <button id="add-camera-window" type="button">Pencere Ekle</button>
+              <button id="remove-camera-window" class="manager-danger" type="button">Son Pencereyi Sil</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-body">
+          <div id="camera-grid" class="camera-grid"></div>
+        </div>
+      </section>
+    </main>
+
+    <div id="camera-manager-overlay" class="camera-manager-overlay hidden">
+      <div class="camera-manager-modal">
+        <div class="camera-manager-header">
+          <div>
+            <h2>Kamera Yönetimi</h2>
+            <p>IP kamera ekleme, aktif/pasif yapma ve silme işlemleri buradan yapılır.</p>
+          </div>
+
+          <div class="button-row" style="width: 210px;">
+            <button id="camera-manager-refresh" type="button">Yenile</button>
+            <button id="camera-manager-close" class="manager-secondary" type="button">Kapat</button>
+          </div>
+        </div>
+
+        <div class="camera-manager-body">
+          <div class="manager-box">
+            <h3>Kayıtlı IP Kameralar</h3>
+            <div id="camera-manager-list" class="manager-list"></div>
+          </div>
+
+          <div class="manager-box">
+            <h3>Yeni IP Kamera Ekle</h3>
+
+            <div class="manager-form">
+              <div class="manager-form-row">
+                <label>
+                  Kamera ID
+                  <input id="manager-camera-id" type="text" placeholder="ip_cam_3" />
+                </label>
+
+                <label>
+                  Kamera No
+                  <input id="manager-camera-number" type="number" min="1" placeholder="3" />
+                </label>
+              </div>
+
+              <div class="manager-form-row">
+                <label>
+                  Kısa Ad
+                  <input id="manager-camera-name" type="text" placeholder="GİRİŞ 2" />
+                </label>
+
+                <label>
+                  Ekran Etiketi
+                  <input id="manager-camera-label" type="text" placeholder="3 Nolu Kamera (GİRİŞ 2)" />
+                </label>
+              </div>
+
+              <label>
+                RTSP URL
+                <input id="manager-camera-url" type="text" placeholder="rtsp://admin:SIFRE@192.168.50.11:554/Streaming/Channels/101" />
+              </label>
+
+              <label>
+                Durum
+                <select id="manager-camera-enabled">
+                  <option value="true">Aktif</option>
+                  <option value="false">Pasif</option>
+                </select>
+              </label>
+
+              <div class="manager-camera-actions">
+                <button id="manager-camera-add" type="button">Kamerayı Ekle</button>
+                <button id="manager-camera-cancel" class="manager-secondary" type="button" style="display:none">İptal</button>
+              </div>
+
+              <div id="camera-manager-status" class="manager-status">
+                Yeni kameranın RTSP adresini kendi bilgisayarında gir. Şifreyi burada kimseyle paylaşma.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="configuration-overlay" class="camera-manager-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="configuration-title">
+      <div class="camera-manager-modal configuration-modal">
+        <div class="camera-manager-header">
+          <div>
+            <h2 id="configuration-title">Yapılandırma</h2>
+            <p>Tespit hızını ve aynı plakanın tekrar kayıt süresini güncelleyin.</p>
+          </div>
+          <button id="configuration-close" class="manager-secondary" type="button">Kapat</button>
+        </div>
+
+        <div class="configuration-body">
+          <div class="configuration-grid">
+            <label>
+              Her N Karede Tespit
+              <input id="configuration-detect-every-n" type="number" min="1" max="30" step="1" />
+            </label>
+
+            <label>
+              USB İşleme Aralığı (ms)
+              <input id="configuration-usb-interval-ms" type="number" min="100" max="60000" step="100" />
+            </label>
+
+            <label>
+              RTSP İşleme Aralığı (ms)
+              <input id="configuration-rtsp-interval-ms" type="number" min="100" max="60000" step="100" />
+            </label>
+
+            <label>
+              Aynı Plaka / Kamera Bekleme Süresi (sn)
+              <input id="configuration-camera-cooldown-seconds" type="number" min="0" max="3600" step="1" />
+            </label>
+          </div>
+
+          <p class="configuration-help">
+            Okunan ilk sonuç doğru veya yanlış formatlı olmasına bakılmadan
+            anında gösterilir ve kaydedilir. İşleme aralıklarında yüksek değer
+            daha düşük CPU kullanımı sağlar. USB için 1200 ms, RTSP için
+            1600 ms varsayılandır. Aynı okuma aynı kamerada varsayılan olarak
+            60 saniye yeniden kaydedilmez; bu süre aşağıdan değiştirilebilir.
+          </p>
+
+          <div id="configuration-status" class="manager-status" aria-live="polite"></div>
+
+          <div class="configuration-actions">
+            <button id="configuration-cancel" class="manager-secondary" type="button">İptal</button>
+            <button id="configuration-save" type="button">Kaydet ve Uygula</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      Plaka verileri KVKK kapsamında kişisel veri niteliği taşıyabilir.
+      <button id="footer-camera-manager" class="footer-camera-manager-btn" type="button">Kamera Yönetimi</button> ·
+      <a id="footer-version-link" href="/version" target="_blank">Sürüm v1.0.7</a>
+    </footer>
+  </div>
+
+  <script>
+    (() => {
+      const listCamerasBtn = document.getElementById("list-cameras");
+      const startAllCamerasBtn = document.getElementById("start-all-cameras");
+      const stopAllCamerasBtn = document.getElementById("stop-all-cameras");
+      const openConfigurationBtn = document.getElementById("open-configuration");
+      const addCameraWindowBtn = document.getElementById("add-camera-window");
+      const removeCameraWindowBtn = document.getElementById("remove-camera-window");
+      const cameraGrid = document.getElementById("camera-grid");
+      const recentPlatesEl = document.getElementById("recent-plates");
+      const recentEmptyEl = document.getElementById("recent-empty");
+      const recentCameraFilterSelect = document.getElementById("recent-camera-filter");
+      const clearRecentPlatesBtn = document.getElementById("clear-recent-plates");
+      const restoreRecentPlatesBtn = document.getElementById("restore-recent-plates");
+      const autoStartStatusEl = document.getElementById("auto-start-status");
+
+      const searchPlateInput = document.getElementById("search-plate");
+      const searchDateInput = document.getElementById("search-date");
+      const searchCameraSelect = document.getElementById("search-camera");
+      const searchButton = document.getElementById("search-button");
+      const searchClearButton = document.getElementById("search-clear");
+      const searchSummary = document.getElementById("search-summary");
+      const searchResultsEl = document.getElementById("search-results");
+
+      const cameraWindowsStorageKey = "anpr_camera_windows_v2";
+      const recentDetections = [];
+      let clearedRecentDetections = [];
+      const cameras = {};
+      let temporalVotingSettings = {
+        window: 8,
+        minDwell: 5,
+        topK: 3,
+        detectEveryN: 3,
+        usbProcessingIntervalMs: 1200,
+        rtspProcessingIntervalMs: 1600,
+        cameraCooldownSeconds: 60
+      };
+      const cameraResultLimit = 3;
+      const recentResultLimit = 50;
+      const cameraDetectionCooldowns = new Map();
+      const pendingDetectionEventIds = new Map();
+      const inFlightDetectionKeys = new Set();
+      let cachedUsbSources = [];
+      let cachedRtspSources = [];
+      let initialAutoStartDone = false;
+      let editingManagedCameraId = null;
+      let activeInterfaceDate = todayDateInputValue();
+      const currentUiVersion = "1.0.7";
+
+      function fixText(value) {
+        // Bazı eski kayıtlar veya eski config dosyaları hatalı karakterlerle gelebilir.
+        // Bu fonksiyon ekrana basmadan önce metni güvenli şekilde Türkçeye yaklaştırır.
+        const replacements = [
+          ["\u00c4\u00b0", "İ"],
+          ["\u00c4\u00b1", "ı"],
+          ["\u00c4\u009f", "ğ"],
+          ["\u00c4\u009e", "Ğ"],
+          ["\u00c5\u009f", "ş"],
+          ["\u00c5\u009e", "Ş"],
+          ["\u00c3\u00bc", "ü"],
+          ["\u00c3\u009c", "Ü"],
+          ["\u00c3\u00b6", "ö"],
+          ["\u00c3\u0096", "Ö"],
+          ["\u00c3\u00a7", "ç"],
+          ["\u00c3\u0087", "Ç"],
+          ["\u00c2", ""]
+        ];
+
+        let text = String(value || "");
+
+        for (const [broken, fixed] of replacements) {
+          text = text.replaceAll(broken, fixed);
+        }
+
+        return text;
+      }
+
+      function setAutoStartStatus(message, type = "") {
+        if (!autoStartStatusEl) {
+          return;
+        }
+
+        autoStartStatusEl.className = "auto-start-status";
+
+        if (type) {
+          autoStartStatusEl.classList.add(type);
+        }
+
+        autoStartStatusEl.textContent = message;
+      }
+
+      function setConfigurationStatus(message, type = "") {
+        const status = document.getElementById("configuration-status");
+        status.className = "manager-status";
+        if (type) {
+          status.classList.add(type);
+        }
+        status.textContent = message;
+      }
+
+      function resetTemporalHistories() {
+        Object.values(cameras).forEach(cam => {
+          resetCameraTemporalState(cam);
+        });
+      }
+
+      function resetCameraTemporalState(cam) {
+        if (!cam) {
+          return;
+        }
+        cam.temporalReads = [];
+        cam.provisionalDetection = null;
+        cam.provisionalLastSeenAt = 0;
+        cam.temporalCurrentPlate = "";
+        cam.temporalChallengerPlate = "";
+        cam.temporalChallengerStreak = 0;
+        cam.temporalFinalized = false;
+        cam.temporalDifferentStreak = 0;
+      }
+
+      function applyTemporalSettings(data) {
+        temporalVotingSettings = {
+          window: Number(data.window),
+          minDwell: Number(data.min_dwell),
+          topK: Number(data.top_k),
+          detectEveryN: Number(data.detect_every_n),
+          usbProcessingIntervalMs: Number(data.usb_processing_interval_ms),
+          rtspProcessingIntervalMs: Number(data.rtsp_processing_interval_ms),
+          cameraCooldownSeconds: Number(data.camera_cooldown_seconds)
+        };
+        resetTemporalHistories();
+      }
+
+      async function loadTemporalSettings() {
+        try {
+          const response = await fetch("/api/v1/configuration/temporal-voting", {
+            cache: "no-store"
+          });
+          if (!response.ok) {
+            throw new Error(`Ayarlar alınamadı (${response.status})`);
+          }
+          applyTemporalSettings(await response.json());
+          return true;
+        } catch (error) {
+          console.error(error);
+          return false;
+        }
+      }
+
+      async function openConfiguration() {
+        document.getElementById("configuration-overlay").classList.remove("hidden");
+        setConfigurationStatus("Ayarlar yükleniyor...");
+        const loaded = await loadTemporalSettings();
+        document.getElementById("configuration-detect-every-n").value =
+          String(temporalVotingSettings.detectEveryN);
+        document.getElementById("configuration-usb-interval-ms").value =
+          String(temporalVotingSettings.usbProcessingIntervalMs);
+        document.getElementById("configuration-rtsp-interval-ms").value =
+          String(temporalVotingSettings.rtspProcessingIntervalMs);
+        document.getElementById("configuration-camera-cooldown-seconds").value =
+          String(temporalVotingSettings.cameraCooldownSeconds);
+        setConfigurationStatus(
+          loaded
+            ? `Aynı plaka/kamera bekleme süresi: ${temporalVotingSettings.cameraCooldownSeconds} sn.`
+            : "Ayarlar alınamadı; mevcut değerler gösteriliyor.",
+          loaded ? "" : "error"
+        );
+      }
+
+      function closeConfiguration() {
+        document.getElementById("configuration-overlay").classList.add("hidden");
+      }
+
+      async function saveConfiguration() {
+        const windowSize = temporalVotingSettings.window;
+        const minDwell = temporalVotingSettings.minDwell;
+        const topK = temporalVotingSettings.topK;
+        const detectEveryN = Number(
+          document.getElementById("configuration-detect-every-n").value
+        );
+        const usbProcessingIntervalMs = Number(
+          document.getElementById("configuration-usb-interval-ms").value
+        );
+        const rtspProcessingIntervalMs = Number(
+          document.getElementById("configuration-rtsp-interval-ms").value
+        );
+        const cameraCooldownSeconds = Number(
+          document.getElementById("configuration-camera-cooldown-seconds").value
+        );
+
+        if (!Number.isInteger(detectEveryN) || detectEveryN < 1 || detectEveryN > 30) {
+          setConfigurationStatus("Her N Karede Tespit 1 ile 30 arasında olmalıdır.", "error");
+          return;
+        }
+        if (!Number.isInteger(usbProcessingIntervalMs) || usbProcessingIntervalMs < 100 || usbProcessingIntervalMs > 60000) {
+          setConfigurationStatus("USB İşleme Aralığı 100 ile 60000 ms arasında olmalıdır.", "error");
+          return;
+        }
+        if (!Number.isInteger(rtspProcessingIntervalMs) || rtspProcessingIntervalMs < 100 || rtspProcessingIntervalMs > 60000) {
+          setConfigurationStatus("RTSP İşleme Aralığı 100 ile 60000 ms arasında olmalıdır.", "error");
+          return;
+        }
+        if (!Number.isInteger(cameraCooldownSeconds) || cameraCooldownSeconds < 0 || cameraCooldownSeconds > 3600) {
+          setConfigurationStatus("Kamera bekleme süresi 0 ile 3600 saniye arasında olmalıdır.", "error");
+          return;
+        }
+
+        const saveButton = document.getElementById("configuration-save");
+        saveButton.disabled = true;
+        setConfigurationStatus("Ayarlar uygulanıyor...");
+        try {
+          const response = await fetch("/api/v1/configuration/temporal-voting", {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              window: windowSize,
+              min_dwell: minDwell,
+              top_k: topK,
+              detect_every_n: detectEveryN,
+              usb_processing_interval_ms: usbProcessingIntervalMs,
+              rtsp_processing_interval_ms: rtspProcessingIntervalMs,
+              camera_cooldown_seconds: cameraCooldownSeconds
+            })
+          });
+          if (!response.ok) {
+            throw new Error(`Kaydetme başarısız (${response.status})`);
+          }
+          applyTemporalSettings(await response.json());
+          Object.values(cameras)
+            .filter(cam => cam.activeType)
+            .forEach(cam => startDetectionLoop(cam.key));
+          setConfigurationStatus(
+            `Uygulandı: her ${temporalVotingSettings.detectEveryN} karede tespit, USB ${temporalVotingSettings.usbProcessingIntervalMs} ms, RTSP ${temporalVotingSettings.rtspProcessingIntervalMs} ms, aynı plaka/kamera bekleme ${temporalVotingSettings.cameraCooldownSeconds} sn.`,
+            "ok"
+          );
+        } catch (error) {
+          console.error(error);
+          setConfigurationStatus(String(error.message || error), "error");
+        } finally {
+          saveButton.disabled = false;
+        }
+      }
+
+      function formatConfidence(value) {
+        const num = Number(value || 0);
+
+        if (!Number.isFinite(num) || num <= 0) {
+          return "%0";
+        }
+
+        return `%${Math.round(num * 100)}`;
+      }
+
+      function nowTimeText() {
+        return new Date().toLocaleTimeString("tr-TR", {
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+          hour12: false
+        });
+      }
+
+      function nowDateText() {
+        return new Date().toLocaleDateString("tr-TR", {
+          day: "2-digit",
+          month: "2-digit",
+          year: "numeric"
+        });
+      }
+
+      function todayDateInputValue() {
+        const now = new Date();
+        const year = now.getFullYear();
+        const month = String(now.getMonth() + 1).padStart(2, "0");
+        const day = String(now.getDate()).padStart(2, "0");
+        return `${year}-${month}-${day}`;
+      }
+
+      function getConfidence(raw) {
+        return (
+          raw.ocr_confidence ??
+          raw.detection_confidence ??
+          raw.confidence ??
+          raw.score ??
+          0
+        );
+      }
+
+      function getDetectionConfidence(raw) {
+        return Number(raw?.detection_confidence ?? raw?.confidence ?? raw?.score ?? 0);
+      }
+
+      function getOcrConfidence(raw) {
+        return Number(raw?.ocr_confidence ?? raw?.confidence ?? raw?.score ?? 0);
+      }
+
+      function getCanonicalPlate(raw) {
+        return (
+          raw.confirmed ||
+          raw.plate ||
+          raw.canonical ||
+          raw?.parsed?.canonical ||
+          raw?.parsed?.plate ||
+          null
+        );
+      }
+
+      function getRawText(raw) {
+        return String(
+          raw.raw_text ||
+          raw.text ||
+          raw.ocr_text ||
+          raw.read ||
+          ""
+        ).trim();
+      }
+
+      function normalizeDetection(raw, cameraLabel) {
+        if (!raw || typeof raw !== "object") {
+          return null;
+        }
+
+        const confirmedPlate = getCanonicalPlate(raw);
+        const rawText = getRawText(raw);
+        const province = fixText(
+          raw?.parsed?.province_name ||
+          raw.province_name ||
+          raw.city ||
+          raw.province_code ||
+          "İl bilgisi yok"
+        );
+
+        const detectionConfidenceValue = getDetectionConfidence(raw);
+        const ocrConfidenceValue = getOcrConfidence(raw);
+        const confidence = formatConfidence(ocrConfidenceValue);
+
+        if (confirmedPlate) {
+          return {
+            id: `${cameraLabel}|${confirmedPlate}`,
+            camera: fixText(cameraLabel),
+            plate: confirmedPlate,
+            city: province,
+            date: nowDateText(),
+            time: nowTimeText(),
+            confidence,
+            confidenceValue: ocrConfidenceValue,
+            detectionConfidence: formatConfidence(detectionConfidenceValue),
+            detectionConfidenceValue,
+            ocrConfidence: formatConfidence(ocrConfidenceValue),
+            ocrConfidenceValue,
+            rawText,
+            status: "PLAKA BULUNDU",
+            badgeClass: "success"
+          };
+        }
+
+        if (rawText) {
+          const visibleRawText = rawText.toUpperCase();
+          return {
+            id: `${cameraLabel}|ham|${visibleRawText}`,
+            camera: fixText(cameraLabel),
+            plate: visibleRawText,
+            city: "İl bilgisi yok",
+            date: nowDateText(),
+            time: nowTimeText(),
+            confidence,
+            confidenceValue: ocrConfidenceValue,
+            detectionConfidence: formatConfidence(detectionConfidenceValue),
+            detectionConfidenceValue,
+            ocrConfidence: formatConfidence(ocrConfidenceValue),
+            ocrConfidenceValue,
+            rawText,
+            status: "HAM OKUMA",
+            badgeClass: "warning"
+          };
+        }
+
+        return null;
+      }
+
+      function chooseBestDetection(items, cameraLabel) {
+        if (!Array.isArray(items) || !items.length) {
+          return null;
+        }
+
+        const sorted = [...items].sort((a, b) => {
+          const aScore =
+            (getCanonicalPlate(a) ? 1000 : 0) +
+            (getRawText(a) ? 100 : 0) +
+            Number(getConfidence(a) || 0);
+
+          const bScore =
+            (getCanonicalPlate(b) ? 1000 : 0) +
+            (getRawText(b) ? 100 : 0) +
+            Number(getConfidence(b) || 0);
+
+          return bScore - aScore;
+        });
+
+        for (const item of sorted) {
+          const normalized = normalizeDetection(item, cameraLabel);
+
+          if (normalized) {
+            return normalized;
+          }
+        }
+
+        return null;
+      }
+
+      function rankTemporalCandidates(reads) {
+        const candidates = new Map();
+
+        reads.forEach(item => {
+          const ocrConfidence = Math.max(0, Math.min(1, item.ocrConfidenceValue || 0));
+          const detectionConfidence = Math.max(
+            0,
+            Math.min(1, item.detectionConfidenceValue || 0)
+          );
+          const qualityWeight = (ocrConfidence * 0.65) + (detectionConfidence * 0.35);
+          const current = candidates.get(item.plate) || {
+            plate: item.plate,
+            count: 0,
+            weightTotal: 0,
+            ocrTotal: 0,
+            detectionTotal: 0,
+            representative: item,
+            representativeWeight: qualityWeight
+          };
+          current.count += 1;
+          current.weightTotal += qualityWeight;
+          current.ocrTotal += ocrConfidence;
+          current.detectionTotal += detectionConfidence;
+          if (qualityWeight > current.representativeWeight) {
+            current.representative = item;
+            current.representativeWeight = qualityWeight;
+          }
+          candidates.set(item.plate, current);
+        });
+
+        return [...candidates.values()].sort((a, b) => {
+          if (b.count !== a.count) {
+            return b.count - a.count;
+          }
+          return b.weightTotal - a.weightTotal;
+        });
+      }
+
+      function observeTemporalDetections(cam, detections) {
+        const validDetections = detections.filter(
+          detection =>
+            detection &&
+            detection.plate !== "PLAKA OKUNAMADI"
+        );
+        if (!validDetections.length) {
+          return { state: "collecting", detection: null };
+        }
+
+        cam.temporalReads.push(...validDetections);
+        const decisionWindow = Math.max(1, temporalVotingSettings.window);
+        const minimumReads = Math.min(
+          decisionWindow,
+          Math.max(1, temporalVotingSettings.minDwell)
+        );
+        cam.temporalReads = cam.temporalReads.slice(-decisionWindow);
+        const observedCount = cam.temporalReads.length;
+        if (observedCount < minimumReads) {
+          return { state: "collecting", detection: null };
+        }
+
+        const topReads = [...cam.temporalReads]
+          .sort((a, b) => Number(b.ocrConfidenceValue || 0) - Number(a.ocrConfidenceValue || 0))
+          .slice(0, Math.max(1, temporalVotingSettings.topK));
+        const maxLength = Math.max(...topReads.map(item => item.plate.length));
+        let votedPlate = "";
+        for (let index = 0; index < maxLength; index += 1) {
+          const weights = new Map();
+          topReads.forEach(item => {
+            if (index >= item.plate.length) {
+              return;
+            }
+            const character = item.plate[index];
+            const weight = Math.max(0.0001, Number(item.ocrConfidenceValue || 0));
+            weights.set(character, (weights.get(character) || 0) + weight);
+          });
+          let winningCharacter = "";
+          let winningWeight = -1;
+          weights.forEach((weight, character) => {
+            if (weight > winningWeight) {
+              winningCharacter = character;
+              winningWeight = weight;
+            }
+          });
+          if (winningCharacter) {
+            votedPlate += winningCharacter;
+          }
+        }
+
+        if (!votedPlate) {
+          cam.temporalReads = [];
+          return { state: "rejected", detection: null };
+        }
+
+        const representative =
+          topReads.find(item => item.plate === votedPlate) || topReads[0];
+        const averageOcrConfidence =
+          topReads.reduce((total, item) => total + Number(item.ocrConfidenceValue || 0), 0) /
+          topReads.length;
+        const averageDetectionConfidence =
+          topReads.reduce((total, item) => total + Number(item.detectionConfidenceValue || 0), 0) /
+          topReads.length;
+        const decision = {
+          ...representative,
+          id: `${representative.camera}|${votedPlate}`,
+          plate: votedPlate,
+          confidence: formatConfidence(averageOcrConfidence),
+          detectionConfidence: formatConfidence(averageDetectionConfidence),
+          detectionConfidenceValue: averageDetectionConfidence,
+          ocrConfidence: formatConfidence(averageOcrConfidence),
+          ocrConfidenceValue: averageOcrConfidence,
+          decisionAt: observedCount,
+          status: "PLAKA BULUNDU",
+          badgeClass: "success"
+        };
+
+        cam.temporalReads = [];
+        return { state: "confirmed", detection: decision };
+      }
+
+      function getCooldownPlateKey(detection) {
+        if (!detection) {
+          return "";
+        }
+
+        const plate = String(detection.plate || "").trim().toUpperCase();
+
+        if (!plate || plate === "PLAKA OKUNAMADI") {
+          return "";
+        }
+
+        return plate.replace(/\s+/g, "").replace(/-/g, "");
+      }
+
+      function createDetectionEventId() {
+        if (window.crypto && typeof window.crypto.randomUUID === "function") {
+          return window.crypto.randomUUID();
+        }
+
+        const bytes = new Uint8Array(16);
+
+        if (window.crypto && typeof window.crypto.getRandomValues === "function") {
+          window.crypto.getRandomValues(bytes);
+        } else {
+          for (let index = 0; index < bytes.length; index += 1) {
+            bytes[index] = Math.floor(Math.random() * 256);
+          }
+        }
+
+        bytes[6] = (bytes[6] & 0x0f) | 0x40;
+        bytes[8] = (bytes[8] & 0x3f) | 0x80;
+        const hex = Array.from(bytes, value => value.toString(16).padStart(2, "0"));
+
+        return [
+          hex.slice(0, 4).join(""),
+          hex.slice(4, 6).join(""),
+          hex.slice(6, 8).join(""),
+          hex.slice(8, 10).join(""),
+          hex.slice(10, 16).join("")
+        ].join("-");
+      }
+
+      function getDetectionRequestKey(cam, detection) {
+        const plateKey = getCooldownPlateKey(detection);
+        const cameraKey = cam && (cam.activeSourceId || cam.key);
+
+        if (plateKey) {
+          return `${cameraKey || "unknown-camera"}|${plateKey}`;
+        }
+
+        return `unreadable:${cameraKey || "unknown-camera"}`;
+      }
+
+      function shouldAddDetection(cam, detection) {
+        const plateKey = getCooldownPlateKey(detection);
+
+        if (!plateKey) {
+          return true;
+        }
+
+        const cooldownKey = getDetectionRequestKey(cam, detection);
+        const cooldown = cameraDetectionCooldowns.get(cooldownKey);
+        const now = Date.now();
+        const cooldownMs = Math.max(
+          0,
+          Number(temporalVotingSettings.cameraCooldownSeconds) || 0
+        ) * 1000;
+        const withinCooldown = cooldown && (now - cooldown.at) < cooldownMs;
+
+        return !withinCooldown;
+      }
+
+      function markDetectionCooldown(cam, detection) {
+        const plateKey = getCooldownPlateKey(detection);
+
+        if (!plateKey) {
+          return;
+        }
+
+        const cooldownKey = getDetectionRequestKey(cam, detection);
+        const committedAt = Number(detection.createdAt);
+        cameraDetectionCooldowns.set(cooldownKey, {
+          at: Number.isFinite(committedAt) && committedAt > 0
+            ? Math.min(committedAt, Date.now())
+            : Date.now()
+        });
+      }
+
+      function markDetectionCooldownForRetry(cam, detection, retryAfterMs) {
+        const plateKey = getCooldownPlateKey(detection);
+        const retryMs = Number(retryAfterMs);
+
+        if (!plateKey || !Number.isFinite(retryMs) || retryMs <= 0) {
+          return;
+        }
+
+        const cooldownMs = Math.max(
+          0,
+          Number(temporalVotingSettings.cameraCooldownSeconds) || 0
+        ) * 1000;
+        const remainingMs = Math.min(Math.max(retryMs, 0), cooldownMs);
+        const cooldownKey = getDetectionRequestKey(cam, detection);
+        cameraDetectionCooldowns.set(cooldownKey, {
+          at: Date.now() - (cooldownMs - remainingMs)
+        });
+      }
+
+      function createResultItem(item, showCameraName) {
+        const li = document.createElement("li");
+        li.className = "result-item";
+
+        li.innerHTML = `
+          ${showCameraName ? `<div class="camera-name">${fixText(item.camera)}</div>` : ""}
+          <div class="result-head">
+            <div class="plate">${fixText(item.plate)}</div>
+            <span class="badge ${item.badgeClass}">${fixText(item.status)}</span>
+          </div>
+          <div class="meta">
+            <span><b>İl:</b> ${fixText(item.city)}</span>
+            <span><b>Tarih:</b> ${item.date}</span>
+            <span><b>Saat:</b> ${item.time}</span>
+            <span><b>Tespit:</b> ${item.detectionConfidence || "—"}</span>
+            <span><b>OCR:</b> ${item.ocrConfidence || item.confidence || "—"}</span>
+          </div>
+        `;
+
+        return li;
+      }
+
+      function renderCameraResults(cam) {
+        cam.reads.innerHTML = "";
+
+        const visibleResults = cam.provisionalDetection
+          ? [cam.provisionalDetection, ...cam.results]
+          : cam.results;
+
+        if (!visibleResults.length) {
+          cam.empty.style.display = "block";
+          return;
+        }
+
+        cam.empty.style.display = "none";
+
+        visibleResults.slice(0, cameraResultLimit).forEach(item => {
+          cam.reads.appendChild(createResultItem(item, false));
+        });
+      }
+
+      function showInstantDetection(cam, detection) {
+        if (!cam || !detection) {
+          return;
+        }
+
+        cam.provisionalDetection = {
+          ...detection,
+          status: "PLAKA BULUNDU",
+          badgeClass: "success",
+          provisional: true
+        };
+        cam.provisionalLastSeenAt = Date.now();
+        renderCameraResults(cam);
+      }
+
+      function clearStaleInstantDetection(cam) {
+        if (!cam?.provisionalDetection || !cam.provisionalLastSeenAt) {
+          return;
+        }
+
+        const configuredInterval = cam.activeType === "rtsp"
+          ? temporalVotingSettings.rtspProcessingIntervalMs
+          : temporalVotingSettings.usbProcessingIntervalMs;
+        const staleAfterMs = Math.max(2500, Number(configuredInterval || 0) * 2);
+        if (Date.now() - cam.provisionalLastSeenAt < staleAfterMs) {
+          return;
+        }
+
+        cam.provisionalDetection = null;
+        cam.provisionalLastSeenAt = 0;
+        renderCameraResults(cam);
+      }
+
+      function detectionMatchesRecentFilter(detection) {
+        const selectedCameraId = recentCameraFilterSelect.value || "";
+
+        if (!selectedCameraId) {
+          return true;
+        }
+
+        return detection.cameraId === selectedCameraId;
+      }
+
+      function renderRecentResults() {
+        recentPlatesEl.innerHTML = "";
+
+        if (!recentDetections.length) {
+          recentEmptyEl.style.display = "block";
+          return;
+        }
+
+        recentEmptyEl.style.display = "none";
+
+        recentDetections.forEach(item => {
+          recentPlatesEl.appendChild(createResultItem(item, true));
+        });
+      }
+
+      function clearRecentResults() {
+        clearedRecentDetections = recentDetections.slice();
+        recentDetections.length = 0;
+        restoreRecentPlatesBtn.disabled = clearedRecentDetections.length === 0;
+        renderRecentResults();
+      }
+
+      function restoreRecentResults() {
+        if (!clearedRecentDetections.length) {
+          return;
+        }
+
+        const currentDetections = recentDetections.slice();
+        recentDetections.length = 0;
+        const restoredIdentities = new Set();
+        [...currentDetections, ...clearedRecentDetections].forEach(item => {
+          const identity = getDetectionIdentity(item);
+          if (identity && restoredIdentities.has(identity)) {
+            return;
+          }
+          if (identity) {
+            restoredIdentities.add(identity);
+          }
+          if (recentDetections.length < recentResultLimit) {
+            recentDetections.push(item);
+          }
+        });
+        clearedRecentDetections = [];
+        restoreRecentPlatesBtn.disabled = true;
+        renderRecentResults();
+      }
+
+      function clearCameraResults(cam) {
+        cam.clearedResults = cam.results.slice();
+        cam.results.length = 0;
+        cam.provisionalDetection = null;
+        cam.restoreResultsBtn.disabled = cam.clearedResults.length === 0;
+        renderCameraResults(cam);
+      }
+
+      function restoreCameraResults(cam) {
+        if (!cam.clearedResults.length) {
+          return;
+        }
+
+        const currentResults = cam.results.slice();
+        cam.results.length = 0;
+        const restoredIdentities = new Set();
+        [...currentResults, ...cam.clearedResults].forEach(item => {
+          const identity = getDetectionIdentity(item);
+          if (identity && restoredIdentities.has(identity)) {
+            return;
+          }
+          if (identity) {
+            restoredIdentities.add(identity);
+          }
+          if (cam.results.length < cameraResultLimit) {
+            cam.results.push(item);
+          }
+        });
+        cam.clearedResults = [];
+        cam.restoreResultsBtn.disabled = true;
+        renderCameraResults(cam);
+      }
+
+      async function saveDetectionLog(cam, detection, eventId) {
+        if (!cam || !detection || !eventId) {
+          return null;
+        }
+
+        try {
+          const payload = {
+            event_id: eventId,
+            camera_id: cam.activeSourceId || cam.key || "",
+            camera_number: cam.number || null,
+            camera_name: cam.label || "",
+            plate_text: detection.plate || "",
+            province: detection.city || "",
+            confidence: Number(detection.ocrConfidenceValue || 0),
+            confidence_text:
+              `Tespit: ${detection.detectionConfidence || "—"} | OCR: ${detection.ocrConfidence || detection.confidence || "—"}`,
+            status: detection.status || "PLAKA BULUNDU",
+            raw_text: detection.rawText || "",
+            source_type: cam.activeType || ""
+          };
+
+          const response = await fetch("/api/v1/detection-logs", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify(payload)
+          });
+          let result = null;
+
+          try {
+            result = await response.json();
+          } catch (parseError) {
+            console.warn("Tespit DB yanıtı okunamadı:", parseError);
+          }
+
+          if (!response.ok) {
+            if (result && result.outcome === "cooldown_suppressed") {
+              return result;
+            }
+
+            console.warn("Tespit DB kaydı başarısız:", response.status);
+            return null;
+          }
+
+          if (!result || typeof result !== "object") {
+            return null;
+          }
+
+          if (typeof result.outcome === "string") {
+            return result;
+          }
+
+          // Eski yerel API ile kısa geçiş döneminde de kayıt sonrası UI akışı çalışsın.
+          if (result.id) {
+            return {
+              outcome: "created",
+              event_id: eventId,
+              sync_status: "pending",
+              retry_after_ms: 0,
+              record: result
+            };
+          }
+
+          return null;
+        } catch (err) {
+          console.warn("Tespit DB kaydı hatası:", err);
+          return null;
+        }
+      }
+
+      function getDetectionIdentity(detection) {
+        if (!detection || typeof detection !== "object") {
+          return "";
+        }
+
+        if (detection.dbId !== null && detection.dbId !== undefined && detection.dbId !== "") {
+          return `db:${detection.dbId}`;
+        }
+
+        if (detection.eventId) {
+          return `event:${detection.eventId}`;
+        }
+
+        return detection.id ? `item:${detection.id}` : "";
+      }
+
+      function upsertDetection(collection, detection, limit) {
+        const identity = getDetectionIdentity(detection);
+
+        if (identity) {
+          const existingIndex = collection.findIndex(
+            item => getDetectionIdentity(item) === identity
+          );
+
+          if (existingIndex >= 0) {
+            collection.splice(existingIndex, 1);
+          }
+        }
+
+        collection.unshift(detection);
+        collection.splice(limit);
+      }
+
+      function addCommittedDetectionToUi(fallbackCam, detection) {
+        const canonicalCam = Object.values(cameras).find(candidate => {
+          const candidateId = candidate.activeSourceId || candidate.key || "";
+          return candidateId === detection.cameraId;
+        }) || fallbackCam;
+
+        canonicalCam.provisionalDetection = null;
+        canonicalCam.provisionalLastSeenAt = 0;
+        upsertDetection(canonicalCam.results, detection, cameraResultLimit);
+        renderCameraResults(canonicalCam);
+
+        if (detectionMatchesRecentFilter(detection)) {
+          upsertDetection(recentDetections, detection, recentResultLimit);
+          renderRecentResults();
+        }
+      }
+
+      async function pushDetection(cam, detection) {
+        if (!cam || !detection) {
+          return { outcome: "invalid" };
+        }
+
+        if (!shouldAddDetection(cam, detection)) {
+          return { outcome: "client_cooldown" };
+        }
+
+        const requestKey = getDetectionRequestKey(cam, detection);
+
+        if (inFlightDetectionKeys.has(requestKey)) {
+          return { outcome: "in_flight" };
+        }
+
+        const eventId = pendingDetectionEventIds.get(requestKey) || createDetectionEventId();
+        pendingDetectionEventIds.set(requestKey, eventId);
+        inFlightDetectionKeys.add(requestKey);
+
+        try {
+          const result = await saveDetectionLog(cam, detection, eventId);
+
+          if (!result) {
+            return { outcome: "local_error" };
+          }
+
+          if (result.outcome === "cooldown_suppressed") {
+            pendingDetectionEventIds.delete(requestKey);
+            markDetectionCooldownForRetry(cam, detection, result.retry_after_ms);
+            return result;
+          }
+
+          if (result.outcome !== "created" && result.outcome !== "idempotent_replay") {
+            console.warn("Beklenmeyen tespit kayıt sonucu:", result.outcome);
+            return { outcome: "local_error" };
+          }
+
+          pendingDetectionEventIds.delete(requestKey);
+          const committedDetection = dbRowToDetection(result.record);
+          markDetectionCooldown(cam, committedDetection || detection);
+
+          if (!committedDetection) {
+            console.warn("Yerel kayıt başarılı fakat kayıt verisi eksik.");
+            return result;
+          }
+
+          committedDetection.eventId = String(result.event_id || eventId);
+          addCommittedDetectionToUi(cam, committedDetection);
+          return { ...result, uiDetection: committedDetection };
+        } finally {
+          inFlightDetectionKeys.delete(requestKey);
+        }
+      }
+
+      function dbRowToDetection(row) {
+        if (!row || typeof row !== "object") {
+          return null;
+        }
+
+        const createdAt = row.created_at ? new Date(row.created_at) : new Date();
+        const validDate = !Number.isNaN(createdAt.getTime());
+
+        const dateText = validDate
+          ? createdAt.toLocaleDateString("tr-TR", {
+              day: "2-digit",
+              month: "2-digit",
+              year: "numeric"
+            })
+          : nowDateText();
+
+        const timeText = validDate
+          ? createdAt.toLocaleTimeString("tr-TR", {
+              hour: "2-digit",
+              minute: "2-digit",
+              second: "2-digit",
+              hour12: false
+            })
+          : nowTimeText();
+
+        const plateText = row.plate_text || "PLAKA OKUNAMADI";
+        const status = row.status || (
+          plateText === "PLAKA OKUNAMADI"
+            ? "PLAKA OKUNAMADI"
+            : "PLAKA BULUNDU"
+        );
+
+        const confidenceText = String(
+          row.confidence_text || formatConfidence(row.confidence) || ""
+        );
+        const confidenceParts = confidenceText.match(
+          /Tespit:\s*([^|]+)\|\s*OCR:\s*(.+)$/i
+        );
+
+        return {
+          id: `db|${row.id || ""}|${row.camera_id || ""}|${plateText}`,
+          dbId: row.id || null,
+          eventId: row.event_id || "",
+          createdAt: validDate ? createdAt.getTime() : null,
+          cameraId: row.camera_id || "",
+          cameraNumber: row.camera_number || null,
+          camera: fixText(row.camera_name || row.camera_id || "Bilinmeyen Kamera"),
+          plate: fixText(plateText),
+          city: fixText(row.province || "İl bilgisi yok"),
+          date: dateText,
+          time: timeText,
+          confidence: confidenceText,
+          detectionConfidence: confidenceParts ? confidenceParts[1].trim() : "",
+          ocrConfidence: confidenceParts
+            ? confidenceParts[2].trim()
+            : confidenceText,
+          status: fixText(status),
+          badgeClass: status === "PLAKA OKUNAMADI" ? "warning" : "success"
+        };
+      }
+
+      async function loadRecentDetectionsFromDb() {
+        try {
+          const params = new URLSearchParams();
+          params.set("limit", String(recentResultLimit));
+          params.set("date", todayDateInputValue());
+
+          if (recentCameraFilterSelect.value) {
+            params.set("camera_id", recentCameraFilterSelect.value);
+          }
+
+          const response = await fetch(`/api/v1/detection-logs/recent?${params.toString()}`);
+
+          if (!response.ok) {
+            console.warn("DB son tespitler alınamadı:", response.status);
+            return;
+          }
+
+          const rows = await response.json();
+
+          if (!Array.isArray(rows)) {
+            return;
+          }
+
+          recentDetections.length = 0;
+
+          rows.forEach(row => {
+            const item = dbRowToDetection(row);
+
+            if (!item) {
+              return;
+            }
+
+            recentDetections.push(item);
+          });
+
+          renderRecentResults();
+        } catch (err) {
+          console.warn("DB son tespitler yüklenemedi:", err);
+        }
+      }
+
+      async function loadSingleCameraResultsFromDb(cam) {
+        const cameraId = cam.activeSourceId || cam.preferredSourceId || cam.key;
+        cam.results = [];
+
+        try {
+          const params = new URLSearchParams({
+            limit: String(cameraResultLimit),
+            camera_id: cameraId,
+            date: todayDateInputValue()
+          });
+          const response = await fetch(`/api/v1/detection-logs/recent?${params.toString()}`);
+
+          if (response.ok) {
+            const rows = await response.json();
+            cam.results = Array.isArray(rows)
+              ? rows.map(row => dbRowToDetection(row)).filter(Boolean).slice(0, cameraResultLimit)
+              : [];
+          }
+        } catch (err) {
+          console.warn(`${cam.label} son tespitleri yüklenemedi:`, err);
+        }
+
+        renderCameraResults(cam);
+      }
+
+      async function loadCameraResultsFromDb() {
+        await Promise.all(Object.values(cameras).map(cam => loadSingleCameraResultsFromDb(cam)));
+      }
+
+      async function resetInterfaceForNewDay() {
+        const currentDate = todayDateInputValue();
+        if (currentDate === activeInterfaceDate) {
+          return;
+        }
+
+        activeInterfaceDate = currentDate;
+        searchPlateInput.value = "";
+        searchDateInput.value = currentDate;
+        searchCameraSelect.value = "";
+        searchResultsEl.innerHTML = "";
+        searchSummary.textContent = "Geçmiş plaka kayıtlarını arayabilirsiniz.";
+
+        recentDetections.length = 0;
+        cameraDetectionCooldowns.clear();
+        renderRecentResults();
+        Object.values(cameras).forEach(cam => {
+          cam.results = [];
+          resetCameraTemporalState(cam);
+          renderCameraResults(cam);
+        });
+
+        await Promise.all([
+          loadRecentDetectionsFromDb(),
+          loadCameraResultsFromDb()
+        ]);
+      }
+
+      function renderSearchResults(items) {
+        searchResultsEl.innerHTML = "";
+
+        if (!items.length) {
+          searchSummary.textContent = "Arama sonucu bulunamadı.";
+          return;
+        }
+
+        searchSummary.textContent = `${items.length} kayıt bulundu.`;
+
+        items.forEach(item => {
+          searchResultsEl.appendChild(createResultItem(item, true));
+        });
+      }
+
+      async function searchDetectionLogs() {
+        const plate = (searchPlateInput.value || "").trim();
+        const detectionDate = searchDateInput.value || "";
+        const cameraId = searchCameraSelect.value || "";
+
+        const params = new URLSearchParams();
+        params.set("limit", "50");
+
+        if (plate) {
+          params.set("plate", plate);
+        }
+
+        if (cameraId) {
+          params.set("camera_id", cameraId);
+        }
+
+        if (detectionDate) {
+          params.set("date", detectionDate);
+        }
+
+        searchSummary.textContent = "Aranıyor...";
+        searchResultsEl.innerHTML = "";
+
+        try {
+          const response = await fetch(`/api/v1/detection-logs/search?${params.toString()}`);
+
+          if (!response.ok) {
+            searchSummary.textContent = "Arama isteği başarısız.";
+            return;
+          }
+
+          const rows = await response.json();
+
+          if (!Array.isArray(rows)) {
+            searchSummary.textContent = "Arama sonucu okunamadı.";
+            return;
+          }
+
+          const items = rows
+            .map(row => dbRowToDetection(row))
+            .filter(Boolean);
+
+          renderSearchResults(items);
+        } catch (err) {
+          console.warn("Plaka arama hatası:", err);
+          searchSummary.textContent = "Plaka arama hatası.";
+        }
+      }
+
+      function clearSearchResults() {
+        searchPlateInput.value = "";
+        searchDateInput.value = todayDateInputValue();
+        searchCameraSelect.value = "";
+        searchResultsEl.innerHTML = "";
+        searchSummary.textContent = "Geçmiş plaka kayıtlarını arayabilirsiniz.";
+      }
+
+      async function requestCameraPermissionOnce() {
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({
+            video: true,
+            audio: false
+          });
+
+          stream.getTracks().forEach(track => track.stop());
+        } catch (err) {
+          console.warn("USB kamera izni alınamadı:", err);
+        }
+      }
+
+      async function fetchRtspSources() {
+        try {
+          const response = await fetch(`/api/v1/camera-sources?t=${Date.now()}`, {
+            cache: "no-store"
+          });
+
+          if (!response.ok) {
+            return [];
+          }
+
+          const items = await response.json();
+
+          if (!Array.isArray(items)) {
+            return [];
+          }
+
+          return items.map(item => ({
+            type: "rtsp",
+            id: item.id,
+            number: item.number || null,
+            label: fixText(item.label || item.name || item.id),
+            enabled: Boolean(item.enabled)
+          }));
+        } catch (err) {
+          console.warn("RTSP kamera kaynakları alınamadı:", err);
+          return [];
+        }
+      }
+
+      async function fetchBrowserUsbLabels() {
+        // Tarayıcı izin verirse gerçek webcam adlarını alırız.
+        // İzin çıkmazsa sistem yine backend/OpenCV üzerinden çalışmaya devam eder.
+        try {
+          if (!navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) {
+            return [];
+          }
+
+          await requestCameraPermissionOnce();
+
+          const devices = await navigator.mediaDevices.enumerateDevices();
+          return devices
+            .filter(device => device.kind === "videoinput")
+            .map((device, index) => ({
+              id: device.deviceId,
+              deviceId: device.deviceId,
+              index,
+              label: device.label || `USB Kamera ${index + 1}`
+            }));
+        } catch (err) {
+          console.warn("Tarayıcı USB kamera adı alınamadı:", err);
+          return [];
+        }
+      }
+
+      async function fetchBackendUsbSources() {
+        // USB/webcam kameraları backend tarafında OpenCV ile listeler.
+        // Böylece kamera görüntüsü tarayıcı iznine bağlı kalmadan otomatik açılır.
+        try {
+          const response = await fetch("/api/v1/usb-cameras", {
+            method: "GET",
+            cache: "no-store"
+          });
+
+          if (!response.ok) {
+            return [];
+          }
+
+          const items = await response.json();
+
+          if (!Array.isArray(items)) {
+            return [];
+          }
+
+          return items.map((item, index) => {
+            return {
+              type: "usb",
+              id: item.id || `usb_${item.index ?? index}`,
+              deviceId: "",
+              index: Number(item.index ?? index),
+              number: Number(item.number || index + 1),
+              label: fixText(item.label || `USB Kamera ${index + 1}`),
+              enabled: item.enabled !== false,
+              captureMode: "backend"
+            };
+          });
+        } catch (err) {
+          console.warn("Backend USB kamera kaynakları alınamadı:", err);
+          return [];
+        }
+      }
+
+      async function fetchBrowserUsbSources() {
+        // Backend USB listesi alınamazsa eski tarayıcı yöntemi yedek olarak kullanılır.
+        try {
+          const labels = await fetchBrowserUsbLabels();
+
+          return labels.map((device, index) => ({
+            type: "usb",
+            id: device.deviceId,
+            deviceId: device.deviceId,
+            index,
+            number: index + 1,
+            label: fixText(device.label || `USB Kamera ${index + 1}`),
+            enabled: true,
+            captureMode: "browser"
+          }));
+        } catch (err) {
+          console.warn("Tarayıcı USB kamera kaynakları alınamadı:", err);
+          return [];
+        }
+      }
+
+      async function fetchUsbSources() {
+        // Önce tek ve işletim sisteminden bağımsız backend taraması yapılır. Eski
+        // akış Windows'ta getUserMedia ile tarayıp sonra OpenCV ile ikinci kez
+        // taradığı için kamera pencereleri geç oluşuyor ve bazı sürücüler kilitleniyordu.
+        const backendSources = await fetchBackendUsbSources();
+        if (backendSources.length) {
+          return backendSources;
+        }
+
+        // Backend gerçekten kamera bulamazsa tarayıcı yöntemi yalnızca bir kez
+        // yedek olarak çalışır.
+        return fetchBrowserUsbSources();
+      }
+
+      function sourceOptionValue(source) {
+        return JSON.stringify(source);
+      }
+
+      function selectedSourceFromValue(value) {
+        if (!value) {
+          return null;
+        }
+
+        try {
+          return JSON.parse(value);
+        } catch (err) {
+          console.error(err);
+          return null;
+        }
+      }
+
+      function safeCameraKey(prefix, value, fallback) {
+        const safe = String(value || fallback || "")
+          .toLowerCase()
+          .replace(/[^a-z0-9_-]+/g, "_")
+          .replace(/^_+|_+$/g, "");
+
+        return `${prefix}_${safe || fallback || Date.now()}`;
+      }
+
+      function buildAutoCameraWindowsFromSources() {
+        const windows = [];
+        const usedKeys = new Set();
+
+        const enabledRtsp = cachedRtspSources
+          .filter(source => source.enabled)
+          .sort((a, b) => Number(a.number || 9999) - Number(b.number || 9999));
+
+        enabledRtsp.forEach((source, index) => {
+          const number = Number(source.number || index + 1);
+          let key = safeCameraKey("rtsp", source.id, number);
+
+          if (usedKeys.has(key)) {
+            key = `${key}_${index + 1}`;
+          }
+
+          usedKeys.add(key);
+          windows.push({
+            key,
+            number,
+            label: fixText(source.label || `${number} Nolu Kamera`),
+            preferredType: "rtsp",
+            preferredSourceId: source.id
+          });
+        });
+
+        cachedUsbSources.forEach((source, index) => {
+          const number = enabledRtsp.length + index + 1;
+          let key = safeCameraKey("usb", source.id, number);
+
+          if (usedKeys.has(key)) {
+            key = `${key}_${index + 1}`;
+          }
+
+          usedKeys.add(key);
+          windows.push({
+            key,
+            number,
+            label: fixText(source.label || `USB Kamera ${index + 1}`),
+            preferredType: "usb",
+            preferredSourceId: source.id
+          });
+        });
+
+        return windows;
+      }
+
+      function mergeSavedAndAutoWindows(savedWindows, autoWindows) {
+        const result = [];
+        const usedSourceKeys = new Set();
+        const usedKeys = new Set();
+
+        (savedWindows || []).forEach(item => {
+          result.push(item);
+          usedKeys.add(item.key);
+
+          if (item.preferredType && item.preferredSourceId) {
+            usedSourceKeys.add(`${item.preferredType}|${item.preferredSourceId}`);
+          }
+        });
+
+        autoWindows.forEach(item => {
+          const sourceKey = `${item.preferredType || ""}|${item.preferredSourceId || ""}`;
+
+          if (item.preferredSourceId && usedSourceKeys.has(sourceKey)) {
+            return;
+          }
+
+          let key = item.key;
+          let counter = 2;
+
+          while (usedKeys.has(key)) {
+            key = `${item.key}_${counter}`;
+            counter += 1;
+          }
+
+          usedKeys.add(key);
+          result.push({ ...item, key });
+        });
+
+        return result.sort((a, b) => Number(a.number || 0) - Number(b.number || 0));
+      }
+
+      function syncCameraWindowsWithDetectedSources() {
+        const autoWindows = buildAutoCameraWindowsFromSources();
+        const detectedWindows = autoWindows.filter(item => item.preferredSourceId);
+        const savedWindows = loadCameraWindows() || [];
+        const manualSavedWindows = savedWindows.filter(item => !item.preferredSourceId);
+
+        // Ana kural: sistemde kamera varsa pencere düzeni eski localStorage
+        // kayıtlarına bırakılmaz. Her kamera için otomatik pencere oluşturulur.
+        // Böylece önceki sürümden kalan boş seçimler açılışta görüntüyü engellemez.
+        let windows = detectedWindows.length
+          ? detectedWindows
+          : (manualSavedWindows.length ? manualSavedWindows : defaultCameraWindows());
+
+        // Kullanıcı elle fazladan pencere oluşturduysa, kaynak pencerelerinin sonuna eklenir.
+        // Eski sürümden kalmış ve bir kaynağa bağlı olmayan boş pencereler ise kamera varsa
+        // otomatik görüntüyü bozmasın diye yalnızca fazlalık olarak korunur.
+        if (detectedWindows.length && savedWindows.length > detectedWindows.length) {
+          const usedKeys = new Set(windows.map(item => item.key));
+          const extras = savedWindows
+            .filter(item => !item.preferredSourceId)
+            .slice(detectedWindows.length)
+            .map((item, index) => {
+              let key = item.key || `manual_${index + 1}`;
+              let counter = 2;
+
+              while (usedKeys.has(key)) {
+                key = `${item.key || "manual"}_${counter}`;
+                counter += 1;
+              }
+
+              usedKeys.add(key);
+              return { ...item, key };
+            });
+
+          windows = windows.concat(extras);
+        }
+
+        Object.keys(cameras).forEach(key => {
+          stopCamera(key, false);
+        });
+
+        cameraGrid.innerHTML = "";
+        Object.keys(cameras).forEach(key => {
+          delete cameras[key];
+        });
+
+        windows.forEach(config => {
+          createCameraCard(config);
+        });
+
+        saveCameraWindows();
+        return windows;
+      }
+
+      function populateCameraSelect(cam) {
+        const oldValue = cam.select.value;
+        cam.select.innerHTML = '<option value="">Kamera kaynağı seçin</option>';
+
+        cachedUsbSources.forEach(source => {
+          const option = document.createElement("option");
+          option.value = sourceOptionValue(source);
+          option.textContent = `USB Kamera - ${fixText(source.label)}`;
+          cam.select.appendChild(option);
+        });
+
+        cachedRtspSources.forEach(source => {
+          const option = document.createElement("option");
+          option.value = sourceOptionValue(source);
+          option.textContent = `IP Kamera - ${fixText(source.label)}`;
+
+          if (!source.enabled) {
+            option.textContent += " (pasif)";
+            option.disabled = true;
+          }
+
+          cam.select.appendChild(option);
+        });
+
+        const oldStillExists = Boolean(oldValue) && Array.from(cam.select.options).some(option => option.value === oldValue && !option.disabled);
+
+        if (oldStillExists) {
+          cam.select.value = oldValue;
+          return;
+        }
+
+        const preferredExact = Array.from(cam.select.options).find(option => {
+          if (!option.value || option.disabled) {
+            return false;
+          }
+
+          const source = selectedSourceFromValue(option.value);
+          return source && cam.preferredType && cam.preferredSourceId &&
+            source.type === cam.preferredType && source.id === cam.preferredSourceId;
+        });
+
+        const preferredRtsp = Array.from(cam.select.options).find(option => {
+          if (!option.value || option.disabled) {
+            return false;
+          }
+
+          const source = selectedSourceFromValue(option.value);
+          return source && source.type === "rtsp" && Number(source.number) === Number(cam.number);
+        });
+
+        const firstRtsp = Array.from(cam.select.options).find(option => {
+          if (!option.value || option.disabled) {
+            return false;
+          }
+
+          const source = selectedSourceFromValue(option.value);
+          return source && source.type === "rtsp";
+        });
+
+        const firstUsb = Array.from(cam.select.options).find(option => {
+          if (!option.value || option.disabled) {
+            return false;
+          }
+
+          const source = selectedSourceFromValue(option.value);
+          return source && source.type === "usb";
+        });
+
+        if (preferredExact) {
+          cam.select.value = preferredExact.value;
+        } else if (preferredRtsp) {
+          cam.select.value = preferredRtsp.value;
+        } else if (firstRtsp) {
+          cam.select.value = firstRtsp.value;
+        } else if (firstUsb) {
+          cam.select.value = firstUsb.value;
+        }
+      }
+
+      function populateSearchCameraSelect() {
+        const oldSearchValue = searchCameraSelect.value;
+        const oldRecentValue = recentCameraFilterSelect.value;
+        const filterSources = [];
+        const seenIds = new Set();
+
+        [...cachedRtspSources, ...cachedUsbSources].forEach(source => {
+          if (!source.id || seenIds.has(source.id)) {
+            return;
+          }
+
+          seenIds.add(source.id);
+          filterSources.push({ id: source.id, label: fixText(source.label || source.id) });
+        });
+
+        Object.values(cameras).forEach(cam => {
+          const id = cam.activeSourceId || cam.preferredSourceId || cam.key;
+
+          if (!id || seenIds.has(id)) {
+            return;
+          }
+
+          seenIds.add(id);
+          filterSources.push({ id, label: cam.label });
+        });
+
+        [searchCameraSelect, recentCameraFilterSelect].forEach(select => {
+          select.innerHTML = '<option value="">Tüm kameralar</option>';
+          filterSources.forEach(source => {
+            const option = document.createElement("option");
+            option.value = source.id;
+            option.textContent = source.label;
+            select.appendChild(option);
+          });
+        });
+
+        if (Array.from(searchCameraSelect.options).some(option => option.value === oldSearchValue)) {
+          searchCameraSelect.value = oldSearchValue;
+        }
+
+        if (Array.from(recentCameraFilterSelect.options).some(option => option.value === oldRecentValue)) {
+          recentCameraFilterSelect.value = oldRecentValue;
+        }
+      }
+
+      async function loadCameraDevices(syncWindows = false, autoStart = false) {
+        setAutoStartStatus("Kamera kaynakları aranıyor...");
+
+        // Discover both source types before building windows. Previously an enabled
+        // but unreachable RTSP source made auto-start finish before a working USB
+        // camera was added to the page.
+        [cachedRtspSources, cachedUsbSources] = await Promise.all([
+          fetchRtspSources(),
+          fetchUsbSources()
+        ]);
+
+        if (syncWindows || !Object.keys(cameras).length) {
+          syncCameraWindowsWithDetectedSources();
+        }
+
+        Object.values(cameras).forEach(cam => {
+          populateCameraSelect(cam);
+          if (!cam.activeType) {
+            cam.status.textContent = "Kamera kaynağı hazır";
+          }
+        });
+
+        populateSearchCameraSelect();
+
+        const sourceCount = [...cachedUsbSources, ...cachedRtspSources].length;
+
+        if (!sourceCount) {
+          Object.values(cameras).forEach(cam => {
+            cam.status.textContent = "Kamera kaynağı bulunamadı";
+          });
+          setAutoStartStatus("Kamera bulunamadı. IP kamera ekleyebilir veya USB kamera takabilirsin.", "warn");
+          return;
+        }
+
+        setAutoStartStatus(`${sourceCount} kamera kaynağı bulundu. Otomatik başlatma hazırlanıyor...`);
+
+        if (autoStart) {
+          await autoStartAllCameras();
+        }
+      }
+
+      function saveCameraWindows() {
+        const windows = Object.values(cameras)
+          .sort((a, b) => a.number - b.number)
+          .map(cam => ({
+            key: cam.key,
+            number: cam.number,
+            label: cam.label,
+            preferredType: cam.preferredType || null,
+            preferredSourceId: cam.preferredSourceId || null
+          }));
+
+        localStorage.setItem(cameraWindowsStorageKey, JSON.stringify(windows));
+      }
+
+      function loadCameraWindows() {
+        try {
+          const raw = localStorage.getItem(cameraWindowsStorageKey);
+
+          if (!raw) {
+            return null;
+          }
+
+          const items = JSON.parse(raw);
+
+          if (!Array.isArray(items) || !items.length) {
+            return null;
+          }
+
+          return items
+            .filter(item => item && item.key && item.number)
+            .map(item => ({
+              key: item.key,
+              number: Number(item.number),
+              label: fixText(item.label || `${item.number} Nolu Kamera`),
+              preferredType: item.preferredType || null,
+              preferredSourceId: item.preferredSourceId || null
+            }));
+        } catch {
+          return null;
+        }
+      }
+
+      function defaultCameraWindows() {
+        return [
+          { key: "cam1", number: 1, label: "1 Nolu Kamera", preferredType: null, preferredSourceId: null },
+          { key: "cam2", number: 2, label: "2 Nolu Kamera", preferredType: null, preferredSourceId: null }
+        ];
+      }
+
+      function getNextWindowNumber() {
+        const numbers = Object.values(cameras)
+          .map(cam => Number(cam.number || 0))
+          .filter(number => Number.isFinite(number));
+
+        return numbers.length ? Math.max(...numbers) + 1 : 1;
+      }
+
+      function createCameraCard(config) {
+        const key = config.key;
+        const number = Number(config.number);
+        const label = fixText(config.label || `${number} Nolu Kamera`);
+
+        const card = document.createElement("div");
+        card.className = "camera-card";
+        card.dataset.cameraKey = key;
+        const cameraColors = [
+          ["#2563eb", "#eff6ff"],
+          ["#0f766e", "#ecfdf5"],
+          ["#b45309", "#fffbeb"],
+          ["#7c3aed", "#f5f3ff"],
+          ["#be123c", "#fff1f2"]
+        ];
+        const [cameraAccent, cameraAccentSoft] = cameraColors[(Math.max(number, 1) - 1) % cameraColors.length];
+        card.style.setProperty("--camera-accent", cameraAccent);
+        card.style.setProperty("--camera-accent-soft", cameraAccentSoft);
+
+        card.innerHTML = `
+          <div class="camera-title">
+            <h3 data-role="title">${label}</h3>
+            <div class="camera-title-actions">
+              <div data-role="status" class="status-pill">Beklemede</div>
+              <button type="button" class="remove-window-btn" data-role="remove-window">Sil</button>
+            </div>
+          </div>
+
+          <div class="video-box" data-role="video-box">
+            <video data-role="video" autoplay muted playsinline></video>
+          </div>
+
+          <div class="camera-controls">
+            <select data-role="select">
+              <option value="">Kamera kaynağı seçin</option>
+            </select>
+
+            <div class="button-row">
+              <button data-role="start" type="button">Başlat</button>
+              <button data-role="stop" type="button" disabled>Durdur</button>
+            </div>
+          </div>
+
+          <div class="result-title result-toolbar">
+            <span>${number} Nolu Kamera - Son 3 Tespit</span>
+            <div class="compact-history-actions" aria-label="${label} plaka listesi işlemleri">
+              <button data-role="clear-results" class="clear-history-btn" type="button">Temizle</button>
+              <button data-role="restore-results" class="restore-history-btn" type="button" disabled>Geri Getir</button>
+            </div>
+          </div>
+
+          <div class="camera-results">
+            <ul data-role="reads" class="list camera-result-list"></ul>
+            <div data-role="empty" class="empty">Bu kamera için henüz plaka tespiti yok.</div>
+          </div>
+        `;
+
+        cameraGrid.appendChild(card);
+
+        const cam = {
+          key,
+          number,
+          label,
+          preferredType: config.preferredType || null,
+          preferredSourceId: config.preferredSourceId || null,
+          card,
+          title: card.querySelector('[data-role="title"]'),
+          videoBox: card.querySelector('[data-role="video-box"]'),
+          video: card.querySelector('[data-role="video"]'),
+          select: card.querySelector('[data-role="select"]'),
+          startBtn: card.querySelector('[data-role="start"]'),
+          stopBtn: card.querySelector('[data-role="stop"]'),
+          status: card.querySelector('[data-role="status"]'),
+          reads: card.querySelector('[data-role="reads"]'),
+          empty: card.querySelector('[data-role="empty"]'),
+          clearResultsBtn: card.querySelector('[data-role="clear-results"]'),
+          restoreResultsBtn: card.querySelector('[data-role="restore-results"]'),
+          removeBtn: card.querySelector('[data-role="remove-window"]'),
+          stream: null,
+          rtspImg: null,
+          rtspStatusTimer: null,
+          usbImg: null,
+          activeType: null,
+          activeSourceId: null,
+          captureMode: null,
+          timer: null,
+          canvas: document.createElement("canvas"),
+          clearedResults: [],
+          results: [],
+          temporalReads: [],
+          provisionalDetection: null,
+          provisionalLastSeenAt: 0,
+          temporalCurrentPlate: "",
+          temporalChallengerPlate: "",
+          temporalChallengerStreak: 0,
+          temporalFinalized: false,
+          temporalDifferentStreak: 0,
+          busy: false
+        };
+
+        cameras[key] = cam;
+
+        cam.startBtn.addEventListener("click", () => startCamera(key));
+        cam.stopBtn.addEventListener("click", () => stopCamera(key));
+        cam.clearResultsBtn.addEventListener("click", () => clearCameraResults(cam));
+        cam.restoreResultsBtn.addEventListener("click", () => restoreCameraResults(cam));
+        cam.removeBtn.addEventListener("click", () => removeCameraWindow(key));
+        cam.select.addEventListener("change", async () => {
+          const selected = selectedSourceFromValue(cam.select.value);
+          cam.preferredType = selected ? selected.type : null;
+          cam.preferredSourceId = selected ? selected.id : null;
+          cam.results = [];
+          resetCameraTemporalState(cam);
+          renderCameraResults(cam);
+          saveCameraWindows();
+
+          if (selected) {
+            cam.status.textContent = cam.activeType ? "Kamera değiştiriliyor..." : "Kamera başlatılıyor...";
+            try {
+              await startCamera(key);
+              await loadSingleCameraResultsFromDb(cam);
+            } catch (err) {
+              console.error(err);
+              cam.status.textContent = "Kamera değiştirilemedi";
+            }
+          } else {
+            stopCamera(key);
+          }
+        });
+
+        populateCameraSelect(cam);
+        renderCameraResults(cam);
+
+        return cam;
+      }
+
+      function addCameraWindow() {
+        const nextNumber = getNextWindowNumber();
+        const key = `cam${nextNumber}`;
+
+        if (cameras[key]) {
+          return;
+        }
+
+        createCameraCard({
+          key,
+          number: nextNumber,
+          label: `${nextNumber} Nolu Kamera`,
+          preferredType: null,
+          preferredSourceId: null
+        });
+
+        saveCameraWindows();
+        populateSearchCameraSelect();
+      }
+
+      function removeCameraWindow(key) {
+        const cam = cameras[key];
+
+        if (!cam) {
+          return;
+        }
+
+        if (Object.keys(cameras).length <= 1) {
+          alert("En az bir kamera penceresi kalmalı.");
+          return;
+        }
+
+        stopCamera(key, false);
+        cam.card.remove();
+        delete cameras[key];
+
+        saveCameraWindows();
+        populateSearchCameraSelect();
+      }
+
+      function removeLastCameraWindow() {
+        const ordered = Object.values(cameras).sort((a, b) => a.number - b.number);
+        const last = ordered[ordered.length - 1];
+
+        if (!last) {
+          return;
+        }
+
+        removeCameraWindow(last.key);
+      }
+
+      function initCameraWindows() {
+        cameraGrid.innerHTML = "";
+
+        Object.keys(cameras).forEach(key => {
+          delete cameras[key];
+        });
+
+        const windows = loadCameraWindows() || defaultCameraWindows();
+
+        windows.forEach(config => {
+          createCameraCard(config);
+        });
+
+        saveCameraWindows();
+      }
+
+      function clearCameraImages(cam) {
+        // IP ve backend USB kameralar <img> MJPEG akışıyla gösterilir.
+        // Kaynak değişince eski görüntü elemanlarını güvenli şekilde temizleriz.
+        [cam.rtspImg, cam.usbImg].forEach(img => {
+          if (img) {
+            img.src = "";
+            img.remove();
+          }
+        });
+
+        cam.rtspImg = null;
+        cam.usbImg = null;
+
+        if (cam.rtspStatusTimer) {
+          clearInterval(cam.rtspStatusTimer);
+          cam.rtspStatusTimer = null;
+        }
+
+        [`${cam.key}-rtsp-image`, `${cam.key}-usb-image`].forEach(id => {
+          const oldImg = document.getElementById(id);
+
+          if (oldImg) {
+            oldImg.src = "";
+            oldImg.remove();
+          }
+        });
+      }
+
+      async function getRtspSnapshotBlob(cam) {
+        // IP kamera tespiti tarayıcıdaki MJPEG <img> üzerinden yapılmaz.
+        // Backend, RTSP akışındaki son kareyi /snapshot endpoint'iyle verir.
+        const cameraId = cam.activeSourceId;
+
+        if (!cameraId) {
+          return null;
+        }
+
+        const response = await fetch(`/api/v1/rtsp-cameras/${encodeURIComponent(cameraId)}/snapshot?wait_ms=200&t=${Date.now()}`, {
+          method: "GET",
+          cache: "no-store"
+        });
+
+        if (!response.ok) {
+          return null;
+        }
+
+        const blob = await response.blob();
+        return blob && blob.size ? blob : null;
+      }
+
+      async function getBackendUsbSnapshotBlob(cam) {
+        // Backend/OpenCV ile çalışan USB kameranın son karesini alır.
+        const cameraId = cam.activeSourceId;
+
+        if (!cameraId) {
+          return null;
+        }
+
+        const response = await fetch(`/api/v1/usb-cameras/${encodeURIComponent(cameraId)}/snapshot?t=${Date.now()}`, {
+          method: "GET",
+          cache: "no-store"
+        });
+
+        if (!response.ok) {
+          return null;
+        }
+
+        const blob = await response.blob();
+        return blob && blob.size ? blob : null;
+      }
+
+      async function getBrowserUsbFrameBlob(cam) {
+        // Yedek yöntem: USB kamera tarayıcı <video> kaynağından canvas'a çizilir.
+        if (!cam.video.videoWidth || !cam.video.videoHeight) {
+          return null;
+        }
+
+        const canvas = cam.canvas;
+        canvas.width = cam.video.videoWidth;
+        canvas.height = cam.video.videoHeight;
+
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(cam.video, 0, 0, canvas.width, canvas.height);
+
+        return await new Promise(resolve => {
+          canvas.toBlob(resolve, "image/jpeg", 0.88);
+        });
+      }
+
+      async function getUsbFrameBlob(cam) {
+        if (cam.captureMode === "backend") {
+          return await getBackendUsbSnapshotBlob(cam);
+        }
+
+        return await getBrowserUsbFrameBlob(cam);
+      }
+
+      async function processFrame(camKey) {
+        const cam = cameras[camKey];
+
+        if (!cam || cam.busy) {
+          return;
+        }
+
+        cam.busy = true;
+
+        try {
+          let blob = null;
+
+          if (cam.activeType === "rtsp") {
+            blob = await getRtspSnapshotBlob(cam);
+          } else if (cam.activeType === "usb") {
+            blob = await getUsbFrameBlob(cam);
+          }
+
+          if (!blob) {
+            cam.status.textContent = cam.activeType === "rtsp" ? "IP kamera frame alınamadı" : "Frame alınamadı";
+            return;
+          }
+
+          const fd = new FormData();
+          fd.append("file", blob, "frame.jpg");
+
+          const response = await fetch("/api/v1/infer", {
+            method: "POST",
+            body: fd
+          });
+
+          if (!response.ok) {
+            cam.status.textContent = "Tespit isteği başarısız";
+            return;
+          }
+
+          const data = await response.json();
+          const detection = chooseBestDetection(data, cam.label);
+
+          if (detection) {
+            cam.provisionalDetection = null;
+            cam.provisionalLastSeenAt = 0;
+            const saveResult = await pushDetection(cam, detection);
+
+            if (
+              saveResult.outcome === "created" ||
+              saveResult.outcome === "idempotent_replay"
+            ) {
+              cam.status.textContent = saveResult.uiDetection
+                ? saveResult.uiDetection.status
+                : detection.status;
+            } else if (saveResult.outcome === "local_error") {
+              cam.status.textContent = "Yerel kayıt başarısız - tekrar denenecek";
+            } else if (
+              saveResult.outcome === "client_cooldown" ||
+              saveResult.outcome === "cooldown_suppressed"
+            ) {
+              cam.status.textContent =
+                `${detection.plate} aynı kamera için bekleme süresinde`;
+            } else {
+              cam.status.textContent =
+                cam.activeType === "rtsp"
+                  ? "IP canlı tespit aktif"
+                  : "USB canlı tespit aktif";
+            }
+          } else {
+            cam.status.textContent =
+              cam.activeType === "rtsp"
+                ? "IP canlı tespit aktif"
+                : "USB canlı tespit aktif";
+          }
+        } catch (err) {
+          console.error(err);
+          cam.status.textContent = "Canlı tespit hatası";
+        } finally {
+          cam.busy = false;
+        }
+      }
+
+      function startDetectionLoop(camKey) {
+        const cam = cameras[camKey];
+
+        if (!cam) {
+          return;
+        }
+
+        if (cam.timer) {
+          clearInterval(cam.timer);
+          cam.timer = null;
+        }
+
+        const configuredInterval = cam.activeType === "rtsp"
+          ? temporalVotingSettings.rtspProcessingIntervalMs
+          : temporalVotingSettings.usbProcessingIntervalMs;
+        const fallbackInterval = cam.activeType === "rtsp" ? 1600 : 1200;
+        const processingIntervalMs = Math.max(
+          100,
+          Number(configuredInterval) || fallbackInterval
+        );
+
+        const tick = async () => {
+          if (!cameras[camKey] || !cam.activeType) {
+            cam.timer = null;
+            return;
+          }
+
+          await processFrame(camKey);
+        };
+
+        cam.timer = setInterval(() => {
+          void tick();
+        }, processingIntervalMs);
+        setTimeout(() => void tick(), Math.min(1200, processingIntervalMs));
+      }
+
+      async function fetchSnapshotWithTimeout(url, timeoutMs = 7000) {
+        // Kamera gerçekten görüntü veriyor mu diye kısa snapshot testi yapar.
+        // Başarısız olursa otomatik başlatma siyah ekranda kalmasın diye yedek yönteme geçilir.
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), timeoutMs);
+
+        try {
+          const response = await fetch(url, {
+            method: "GET",
+            cache: "no-store",
+            signal: controller.signal
+          });
+
+          if (!response.ok) {
+            return null;
+          }
+
+          const blob = await response.blob();
+          return blob && blob.size ? blob : null;
+        } catch (err) {
+          console.warn("Snapshot testi başarısız:", err);
+          return null;
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+
+      async function startRtspCamera(camKey, selectedSource) {
+        const cam = cameras[camKey];
+
+        stopCamera(camKey, false);
+
+        const rtspCameraId = selectedSource.id;
+
+        if (!rtspCameraId) {
+          cam.status.textContent = "IP kamera ID eksik";
+          return;
+        }
+
+        cam.label = fixText(selectedSource.label || cam.label);
+        cam.title.textContent = cam.label;
+        cam.activeSourceId = rtspCameraId;
+        cam.captureMode = "backend";
+        cam.video.style.display = "none";
+        clearCameraImages(cam);
+
+        const img = document.createElement("img");
+        img.id = `${cam.key}-rtsp-image`;
+        img.className = "rtsp-image";
+        img.alt = `${cam.label} IP Kamera`;
+        img.src = `/api/v1/rtsp-cameras/${encodeURIComponent(rtspCameraId)}/mjpeg?t=${Date.now()}`;
+
+        img.onload = () => {
+          cam.status.textContent = "IP kamera görüntüsü geldi";
+        };
+
+        img.onerror = () => {
+          cam.status.textContent = "IP kamera görüntüsü alınamadı";
+        };
+
+        cam.videoBox.appendChild(img);
+        cam.rtspImg = img;
+        cam.activeType = "rtsp";
+
+        cam.startBtn.disabled = true;
+        cam.stopBtn.disabled = false;
+        cam.select.disabled = false;
+        cam.status.textContent = "IP kamera arka planda bağlanıyor";
+
+        const refreshRtspStatus = async () => {
+          if (cam.activeType !== "rtsp" || cam.activeSourceId !== rtspCameraId) {
+            return;
+          }
+
+          try {
+            const response = await fetch(
+              `/api/v1/rtsp-cameras/${encodeURIComponent(rtspCameraId)}/status?t=${Date.now()}`,
+              { cache: "no-store" }
+            );
+            if (!response.ok) {
+              return;
+            }
+
+            const state = await response.json();
+            if (state.ready) {
+              if (!cam.timer) {
+                startDetectionLoop(camKey);
+              }
+              if (cam.status.textContent.includes("bağlan") || cam.status.textContent.includes("yeniden")) {
+                cam.status.textContent = "IP kamera görüntüsü geldi";
+              }
+            } else {
+              cam.status.textContent = state.error
+                ? `${state.error} Yeniden deneniyor...`
+                : "IP kamera arka planda bağlanıyor";
+            }
+          } catch (err) {
+            console.warn("IP kamera durum bilgisi alınamadı:", err);
+          }
+        };
+
+        void refreshRtspStatus();
+        cam.rtspStatusTimer = setInterval(() => void refreshRtspStatus(), 1500);
+      }
+
+      async function startBackendUsbCamera(camKey, selectedSource) {
+        const cam = cameras[camKey];
+
+        stopCamera(camKey, false);
+
+        const usbCameraId = selectedSource.id;
+
+        if (!usbCameraId) {
+          cam.status.textContent = "USB kamera ID eksik";
+          return;
+        }
+
+        cam.label = fixText(selectedSource.label || `USB Kamera ${cam.number}`);
+        cam.title.textContent = cam.label;
+        cam.status.textContent = "USB kamera görüntüsü hazırlanıyor";
+
+        const snapshotUrl = `/api/v1/usb-cameras/${encodeURIComponent(usbCameraId)}/snapshot?t=${Date.now()}`;
+        const snapshot = await fetchSnapshotWithTimeout(snapshotUrl, 8000);
+
+        if (!snapshot) {
+          // İlk açılışta ikinci tarama yapılmaz. Backend gerçekten görüntü
+          // alamazsa tarayıcı kaynakları yalnız bu hata anında bir kez denenir.
+          let browserFallbackSource = selectedSource;
+          if (!browserFallbackSource.deviceId) {
+            const browserSources = await fetchBrowserUsbSources();
+            browserFallbackSource = browserSources.find(
+              source => Number(source.index) === Number(selectedSource.index)
+            ) || selectedSource;
+          }
+
+          if (browserFallbackSource.deviceId && navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+            cam.status.textContent = "Backend görüntü alamadı, tarayıcı yöntemi deneniyor";
+            try {
+              await fetch(`/api/v1/usb-cameras/${encodeURIComponent(usbCameraId)}/release`, {
+                method: "POST"
+              });
+            } catch (err) {
+              console.warn("Backend USB kamera bırakılamadı:", err);
+            }
+            await startBrowserUsbCamera(camKey, { ...browserFallbackSource, captureMode: "browser" });
+            return;
+          }
+
+          cam.status.textContent = "USB kamera görüntüsü alınamadı. Kamera başka uygulamada olabilir.";
+          cam.startBtn.disabled = false;
+          cam.stopBtn.disabled = true;
+          return;
+        }
+
+        cam.activeSourceId = usbCameraId;
+        cam.captureMode = "backend";
+        cam.video.style.display = "none";
+        cam.video.srcObject = null;
+        clearCameraImages(cam);
+
+        const img = document.createElement("img");
+        img.id = `${cam.key}-usb-image`;
+        img.className = "rtsp-image";
+        img.alt = `${cam.label} USB Kamera`;
+        img.src = `/api/v1/usb-cameras/${encodeURIComponent(usbCameraId)}/mjpeg?t=${Date.now()}`;
+
+        img.onload = () => {
+          cam.status.textContent = "USB kamera görüntüsü geldi";
+        };
+
+        img.onerror = () => {
+          cam.status.textContent = "USB kamera görüntüsü alınamadı";
+        };
+
+        cam.videoBox.appendChild(img);
+        cam.usbImg = img;
+        cam.activeType = "usb";
+
+        cam.startBtn.disabled = true;
+        cam.stopBtn.disabled = false;
+        cam.select.disabled = false;
+        cam.status.textContent = "USB canlı tespit aktif";
+
+        startDetectionLoop(camKey);
+      }
+
+      async function startBrowserUsbCamera(camKey, selectedSource) {
+        const cam = cameras[camKey];
+
+        stopCamera(camKey, false);
+
+        const deviceId = selectedSource.deviceId;
+
+        if (!deviceId) {
+          cam.status.textContent = "USB kamera bilgisi eksik";
+          return;
+        }
+
+        try {
+          cam.label = fixText(selectedSource.label || `USB Kamera ${cam.number}`);
+          cam.title.textContent = cam.label;
+          cam.activeSourceId = selectedSource.id;
+          cam.captureMode = "browser";
+          cam.video.style.display = "block";
+          clearCameraImages(cam);
+
+          cam.stream = await navigator.mediaDevices.getUserMedia({
+            video: {
+              deviceId: { exact: deviceId },
+              width: { ideal: 1280 },
+              height: { ideal: 720 }
+            },
+            audio: false
+          });
+
+          cam.video.srcObject = cam.stream;
+          await cam.video.play();
+
+          cam.activeType = "usb";
+          cam.startBtn.disabled = true;
+          cam.stopBtn.disabled = false;
+          cam.select.disabled = false;
+          cam.status.textContent = "USB canlı tespit aktif";
+
+          startDetectionLoop(camKey);
+        } catch (err) {
+          console.error(err);
+          cam.status.textContent = "USB kamera başlatılamadı";
+          stopCamera(camKey);
+        }
+      }
+
+      async function startUsbCamera(camKey, selectedSource) {
+        if (selectedSource.captureMode === "backend") {
+          await startBackendUsbCamera(camKey, selectedSource);
+          return;
+        }
+
+        await startBrowserUsbCamera(camKey, selectedSource);
+      }
+
+      async function startCamera(camKey) {
+        const cam = cameras[camKey];
+
+        if (!cam) {
+          return;
+        }
+
+        ensureCameraHasDefaultSelection(cam);
+        const selectedSource = selectedSourceFromValue(cam.select.value);
+
+        if (!selectedSource) {
+          cam.status.textContent = "Kamera kaynağı otomatik seçilemedi";
+          return;
+        }
+
+        if (cam.activeType === selectedSource.type &&
+            cam.activeSourceId === selectedSource.id &&
+            cam.captureMode === (selectedSource.captureMode || "backend")) {
+          return;
+        }
+
+        if (selectedSource.type === "rtsp") {
+          await startRtspCamera(camKey, selectedSource);
+          return;
+        }
+
+        if (selectedSource.type === "usb") {
+          await startUsbCamera(camKey, selectedSource);
+          return;
+        }
+
+        cam.status.textContent = "Bilinmeyen kamera tipi";
+      }
+
+      function stopCamera(camKey, resetStatus = true) {
+        const cam = cameras[camKey];
+
+        if (!cam) {
+          return;
+        }
+
+        if (cam.timer) {
+          clearInterval(cam.timer);
+          cam.timer = null;
+        }
+
+        if (cam.stream) {
+          cam.stream.getTracks().forEach(track => track.stop());
+          cam.stream = null;
+        }
+
+        clearCameraImages(cam);
+
+        cam.video.srcObject = null;
+        cam.video.style.display = "block";
+        cam.activeType = null;
+        cam.activeSourceId = null;
+        cam.captureMode = null;
+        resetCameraTemporalState(cam);
+        cam.busy = false;
+        cam.startBtn.disabled = false;
+        cam.stopBtn.disabled = true;
+        cam.select.disabled = false;
+
+        if (resetStatus) {
+          cam.status.textContent = "Beklemede";
+        }
+      }
+
+      function managerElement(id) {
+        return document.getElementById(id);
+      }
+
+      function setManagerStatus(message, type = "") {
+        const status = managerElement("camera-manager-status");
+
+        if (!status) {
+          return;
+        }
+
+        status.className = "manager-status";
+
+        if (type) {
+          status.classList.add(type);
+        }
+
+        status.textContent = message;
+      }
+
+      function getManagerFormPayload() {
+        const id = managerElement("manager-camera-id").value.trim();
+        const numberText = managerElement("manager-camera-number").value.trim();
+        const name = managerElement("manager-camera-name").value.trim();
+        const label = managerElement("manager-camera-label").value.trim();
+        const url = managerElement("manager-camera-url").value.trim();
+        const enabled = managerElement("manager-camera-enabled").value === "true";
+
+        return {
+          id,
+          number: numberText ? Number(numberText) : null,
+          name,
+          label,
+          url,
+          enabled
+        };
+      }
+
+      function clearManagerForm(nextNumber = null) {
+        const number = nextNumber || "";
+
+        editingManagedCameraId = null;
+        managerElement("manager-camera-id").value = number ? `ip_cam_${number}` : "";
+        managerElement("manager-camera-id").disabled = false;
+        managerElement("manager-camera-number").value = number || "";
+        managerElement("manager-camera-name").value = number ? `KAMERA ${number}` : "";
+        managerElement("manager-camera-label").value = number ? `${number} Nolu Kamera` : "";
+        managerElement("manager-camera-url").value = "";
+        managerElement("manager-camera-enabled").value = "true";
+        managerElement("manager-camera-add").textContent = "Kamerayı Ekle";
+        managerElement("manager-camera-cancel").style.display = "none";
+      }
+
+      function editManagedCamera(item) {
+        editingManagedCameraId = item.id;
+        managerElement("manager-camera-id").value = item.id || "";
+        managerElement("manager-camera-id").disabled = true;
+        managerElement("manager-camera-number").value = item.number ?? "";
+        managerElement("manager-camera-name").value = fixText(item.name || "");
+        managerElement("manager-camera-label").value = fixText(item.label || "");
+        managerElement("manager-camera-url").value = item.url || "";
+        managerElement("manager-camera-enabled").value = item.enabled ? "true" : "false";
+        managerElement("manager-camera-add").textContent = "Değişiklikleri Kaydet";
+        managerElement("manager-camera-cancel").style.display = "inline-flex";
+        setManagerStatus("Kamera bilgilerini düzenleyip kaydedebilirsin.");
+      }
+
+      function setNextCameraDefaults(items) {
+        const numbers = items
+          .map(item => Number(item.number || 0))
+          .filter(number => Number.isFinite(number));
+
+        const nextNumber = numbers.length ? Math.max(...numbers) + 1 : 1;
+
+        if (!managerElement("manager-camera-id").value.trim()) {
+          clearManagerForm(nextNumber);
+        }
+      }
+
+      function maskRtspUrl(url) {
+        const text = String(url || "");
+
+        if (!text.includes("://") || !text.includes("@")) {
+          return text;
+        }
+
+        return text.replace(/:\/\/([^:@/]+):([^@/]+)@/, "://$1:********@");
+      }
+
+      function createManagerCameraItem(item) {
+        const wrapper = document.createElement("div");
+        wrapper.className = "manager-camera-item";
+
+        const statusClass = item.enabled ? "success" : "warning";
+        const statusText = item.enabled ? "Aktif" : "Pasif";
+        const toggleText = item.enabled ? "Pasif Yap" : "Aktif Yap";
+
+        wrapper.innerHTML = `
+          <div class="manager-camera-top">
+            <div class="manager-camera-name">${fixText(item.label || item.name || item.id)}</div>
+            <span class="badge ${statusClass}">${statusText}</span>
+          </div>
+
+          <div class="manager-camera-meta">
+            <div><b>ID:</b> ${item.id}</div>
+            <div><b>No:</b> ${item.number ?? "-"}</div>
+            <div><b>URL:</b> ${maskRtspUrl(item.url || "-")}</div>
+          </div>
+
+          <div class="manager-camera-actions">
+            <button type="button" data-action="toggle">${toggleText}</button>
+            <button type="button" data-action="edit">Düzenle</button>
+            <button type="button" class="manager-danger" data-action="delete">Sil</button>
+          </div>
+        `;
+
+        wrapper.querySelector('[data-action="toggle"]').addEventListener("click", () => {
+          void toggleManagedCamera(item);
+        });
+
+        wrapper.querySelector('[data-action="edit"]').addEventListener("click", () => {
+          editManagedCamera(item);
+        });
+
+        wrapper.querySelector('[data-action="delete"]').addEventListener("click", () => {
+          void deleteManagedCamera(item);
+        });
+
+        return wrapper;
+      }
+
+      async function loadCameraManagerList() {
+        const list = managerElement("camera-manager-list");
+
+        if (!list) {
+          return;
+        }
+
+        list.innerHTML = "";
+        setManagerStatus("Kamera listesi yükleniyor...");
+
+        try {
+          const response = await fetch(`/api/v1/camera-sources/manage?t=${Date.now()}`, {
+            cache: "no-store"
+          });
+
+          if (!response.ok) {
+            setManagerStatus("Kamera listesi alınamadı.", "error");
+            return;
+          }
+
+          const items = await response.json();
+
+          if (!Array.isArray(items) || !items.length) {
+            list.innerHTML = '<div class="empty">Kayıtlı IP kamera yok.</div>';
+            setManagerStatus("Yeni kamera ekleyebilirsin.");
+            clearManagerForm(1);
+            return;
+          }
+
+          items.forEach(item => {
+            list.appendChild(createManagerCameraItem(item));
+          });
+
+          setNextCameraDefaults(items);
+          setManagerStatus(`${items.length} kamera listelendi.`, "ok");
+        } catch (err) {
+          console.error(err);
+          setManagerStatus("Kamera listesi yüklenemedi.", "error");
+        }
+      }
+
+      function syncManagedRtspWindows() {
+        const enabledSources = cachedRtspSources.filter(source => source.enabled);
+        const enabledIds = new Set(enabledSources.map(source => source.id));
+
+        // Remove only cards belonging to a disabled/deleted IP camera. Working
+        // USB cards and manually created windows keep their streams alive.
+        Object.values(cameras).forEach(cam => {
+          if (cam.preferredType === "rtsp" &&
+              cam.preferredSourceId &&
+              !enabledIds.has(cam.preferredSourceId)) {
+            stopCamera(cam.key, false);
+            cam.card.remove();
+            delete cameras[cam.key];
+          }
+        });
+
+        enabledSources.forEach(source => {
+          let cam = Object.values(cameras).find(item =>
+            item.preferredType === "rtsp" && item.preferredSourceId === source.id
+          );
+
+          if (!cam) {
+            const number = Number(source.number || (Object.keys(cameras).length + 1));
+            let key = safeCameraKey("rtsp", source.id, number);
+            let counter = 2;
+            while (cameras[key]) {
+              key = `${safeCameraKey("rtsp", source.id, number)}_${counter}`;
+              counter += 1;
+            }
+            createCameraCard({
+              key,
+              number,
+              label: fixText(source.label || `${number} Nolu Kamera`),
+              preferredType: "rtsp",
+              preferredSourceId: source.id
+            });
+            cam = cameras[key];
+          } else {
+            cam.label = fixText(source.label || cam.label);
+            cam.title.textContent = cam.label;
+          }
+        });
+
+        saveCameraWindows();
+      }
+
+      async function refreshManagedCameraDevices() {
+        // Management changes affect only RTSP sources. Update those cards in
+        // place instead of destroying and restarting every USB/RTSP window.
+        cachedRtspSources = await fetchRtspSources();
+        syncManagedRtspWindows();
+        Object.values(cameras).forEach(cam => populateCameraSelect(cam));
+        populateSearchCameraSelect();
+
+        const rtspCameras = Object.values(cameras).filter(
+          cam => cam.preferredType === "rtsp" && cam.preferredSourceId
+        );
+        await Promise.all(rtspCameras.map(async cam => {
+          const source = cachedRtspSources.find(item =>
+            item.enabled && item.id === cam.preferredSourceId
+          );
+          if (source) {
+            await startRtspCamera(cam.key, source);
+          }
+        }));
+      }
+
+      async function saveManagedCamera() {
+        const payload = getManagerFormPayload();
+        const isEditing = Boolean(editingManagedCameraId);
+
+        if (!payload.id) {
+          setManagerStatus("Kamera ID boş olamaz.", "error");
+          return;
+        }
+
+        if (!payload.name) {
+          setManagerStatus("Kısa ad boş olamaz.", "error");
+          return;
+        }
+
+        if (!payload.label) {
+          payload.label = payload.number ? `${payload.number} Nolu Kamera (${payload.name})` : payload.name;
+        }
+
+        const maskedExistingUrl = isEditing && payload.url.includes("********");
+        if (!payload.url || (!maskedExistingUrl && !payload.url.toLowerCase().startsWith("rtsp://"))) {
+          setManagerStatus("Geçerli bir RTSP URL gir.", "error");
+          return;
+        }
+
+        let response;
+
+        try {
+          const endpoint = isEditing
+            ? `/api/v1/camera-sources/${encodeURIComponent(editingManagedCameraId)}`
+            : "/api/v1/camera-sources";
+          const requestPayload = { ...payload };
+          if (isEditing) {
+            delete requestPayload.id;
+          }
+          response = await fetch(endpoint, {
+            method: isEditing ? "PUT" : "POST",
+            headers: {
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify(requestPayload)
+          });
+        } catch (err) {
+          console.error(err);
+          setManagerStatus(`Sunucuya ulaşılamadı: ${err?.message || "bağlantı hatası"}`, "error");
+          return;
+        }
+
+        if (!response.ok) {
+          const errorData = await response.json().catch(() => ({}));
+          setManagerStatus(errorData.detail || (isEditing ? "Kamera güncellenemedi." : "Kamera eklenemedi."), "error");
+          return;
+        }
+
+        setManagerStatus(isEditing ? "Kamera güncellendi." : "Kamera eklendi.", "ok");
+        clearManagerForm();
+
+        try {
+          await loadCameraManagerList();
+          setManagerStatus(
+            isEditing
+              ? "Kamera güncellendi. Bağlantı arka planda yenileniyor..."
+              : "Kamera eklendi. Bağlantı arka planda kuruluyor...",
+            "ok"
+          );
+          void refreshManagedCameraDevices()
+            .then(() => {
+              setManagerStatus(
+                isEditing ? "Kamera güncellendi ve uygulandı." : "Kamera eklendi ve uygulandı.",
+                "ok"
+              );
+            })
+            .catch(err => {
+              console.error("Kamera kaydedildi ancak bağlantı henüz kurulamadı:", err);
+              setManagerStatus("Kamera kaydedildi; bağlantı arka planda yeniden denenecek.", "ok");
+            });
+        } catch (err) {
+          console.error("Kamera kaydedildi ancak yönetim listesi yenilenemedi:", err);
+          setManagerStatus("Kamera kaydedildi. Yönetim listesinden Yenile'ye basabilirsin.", "ok");
+        }
+      }
+
+      async function toggleManagedCamera(item) {
+        try {
+          const response = await fetch(`/api/v1/camera-sources/${encodeURIComponent(item.id)}`, {
+            method: "PUT",
+            headers: {
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+              enabled: !item.enabled
+            })
+          });
+
+          if (!response.ok) {
+            const errorData = await response.json().catch(() => ({}));
+            setManagerStatus(errorData.detail || "Kamera durumu güncellenemedi.", "error");
+            return;
+          }
+
+          setManagerStatus("Kamera durumu güncellendi.", "ok");
+          await loadCameraManagerList();
+          await refreshManagedCameraDevices();
+        } catch (err) {
+          console.error(err);
+          setManagerStatus("Kamera durumu güncelleme hatası.", "error");
+        }
+      }
+
+      async function deleteManagedCamera(item) {
+        const ok = confirm(`${fixText(item.label || item.id)} silinsin mi?`);
+
+        if (!ok) {
+          return;
+        }
+
+        try {
+          const response = await fetch(`/api/v1/camera-sources/${encodeURIComponent(item.id)}`, {
+            method: "DELETE"
+          });
+
+          if (!response.ok) {
+            const errorData = await response.json().catch(() => ({}));
+            setManagerStatus(errorData.detail || "Kamera silinemedi.", "error");
+            return;
+          }
+
+          setManagerStatus("Kamera silindi.", "ok");
+          if (editingManagedCameraId === item.id) {
+            clearManagerForm();
+          }
+          await loadCameraManagerList();
+          await refreshManagedCameraDevices();
+        } catch (err) {
+          console.error(err);
+          setManagerStatus("Kamera silme hatası.", "error");
+        }
+      }
+
+      function openCameraManager() {
+        const overlay = managerElement("camera-manager-overlay");
+
+        if (!overlay) {
+          return;
+        }
+
+        overlay.classList.remove("hidden");
+        void loadCameraManagerList();
+      }
+
+      function closeCameraManager() {
+        const overlay = managerElement("camera-manager-overlay");
+
+        if (!overlay) {
+          return;
+        }
+
+        overlay.classList.add("hidden");
+      }
+
+      function ensureCameraHasDefaultSelection(cam) {
+        populateCameraSelect(cam);
+
+        if (cam.select.value) {
+          return true;
+        }
+
+        const usableOption = Array.from(cam.select.options).find(option => option.value && !option.disabled);
+
+        if (!usableOption) {
+          return false;
+        }
+
+        cam.select.value = usableOption.value;
+        const selected = selectedSourceFromValue(usableOption.value);
+        cam.preferredType = selected ? selected.type : null;
+        cam.preferredSourceId = selected ? selected.id : null;
+        saveCameraWindows();
+        return true;
+      }
+
+      async function startAllCameras() {
+        const ordered = Object.values(cameras).sort((a, b) => a.number - b.number);
+        const results = await Promise.all(ordered.map(async cam => {
+          const hasSource = ensureCameraHasDefaultSelection(cam);
+
+          if (!hasSource) {
+            cam.status.textContent = "Kamera kaynağı bulunamadı";
+            return false;
+          }
+
+          try {
+            await startCamera(cam.key);
+            return Boolean(cam.activeType);
+          } catch (err) {
+            console.error(err);
+            cam.status.textContent = "Kamera başlatılamadı";
+            return false;
+          }
+        }));
+
+        return results.filter(Boolean).length;
+      }
+
+      async function autoStartAllCameras() {
+        if (initialAutoStartDone) {
+          return;
+        }
+
+        initialAutoStartDone = true;
+        setAutoStartStatus("Kameralar otomatik başlatılıyor...");
+
+        let startedCount = await startAllCameras();
+
+        // USB kamera hazır olsa bile ağ kartı/RTSP kamera açılışta birkaç saniye
+        // geç gelebilir. Önceki koşul yalnız hiçbir kamera başlamadıysa yeniden
+        // deniyor, bu yüzden çalışan USB yanında Linux IP kamera boş kalıyordu.
+        const hasPendingSelectedCamera = Object.values(cameras).some(
+          cam => !cam.activeType && Boolean(cam.select.value)
+        );
+        if (hasPendingSelectedCamera) {
+          await new Promise(resolve => setTimeout(resolve, 3000));
+          startedCount = await startAllCameras();
+        }
+
+        if (startedCount > 0) {
+          setAutoStartStatus(`${startedCount} kamera otomatik başlatıldı. İstersen pencere altındaki listeden kamerayı değiştirebilirsin.`, "ok");
+        } else {
+          setAutoStartStatus("Kamera bulundu ancak görüntü otomatik açılamadı. Kamera başka uygulamada olabilir veya izin gerekebilir.", "warn");
+        }
+      }
+
+      function stopAllCameras() {
+        Object.keys(cameras).forEach(key => stopCamera(key));
+      }
+
+      searchButton.addEventListener("click", searchDetectionLogs);
+      searchClearButton.addEventListener("click", clearSearchResults);
+      clearRecentPlatesBtn.addEventListener("click", clearRecentResults);
+      restoreRecentPlatesBtn.addEventListener("click", restoreRecentResults);
+      recentCameraFilterSelect.addEventListener("change", () => {
+        clearedRecentDetections = [];
+        restoreRecentPlatesBtn.disabled = true;
+        void loadRecentDetectionsFromDb();
+      });
+
+      searchPlateInput.addEventListener("keydown", event => {
+        if (event.key === "Enter") {
+          searchDetectionLogs();
+        }
+      });
+
+      listCamerasBtn.addEventListener("click", () => {
+        initialAutoStartDone = false;
+        void loadCameraDevices(true, true);
+      });
+      if (startAllCamerasBtn) {
+        startAllCamerasBtn.addEventListener("click", () => {
+          void startAllCameras();
+        });
+      }
+      stopAllCamerasBtn.addEventListener("click", stopAllCameras);
+      openConfigurationBtn.addEventListener("click", () => {
+        void openConfiguration();
+      });
+      document.getElementById("configuration-close").addEventListener("click", closeConfiguration);
+      document.getElementById("configuration-cancel").addEventListener("click", closeConfiguration);
+      document.getElementById("configuration-save").addEventListener("click", () => {
+        void saveConfiguration();
+      });
+      document.getElementById("configuration-overlay").addEventListener("click", event => {
+        if (event.target === document.getElementById("configuration-overlay")) {
+          closeConfiguration();
+        }
+      });
+      addCameraWindowBtn.addEventListener("click", addCameraWindow);
+      removeCameraWindowBtn.addEventListener("click", removeLastCameraWindow);
+
+      managerElement("camera-manager-close").addEventListener("click", closeCameraManager);
+      managerElement("camera-manager-refresh").addEventListener("click", () => {
+        void loadCameraManagerList();
+      });
+      managerElement("manager-camera-add").addEventListener("click", () => {
+        void saveManagedCamera();
+      });
+      managerElement("manager-camera-cancel").addEventListener("click", () => {
+        clearManagerForm();
+        void loadCameraManagerList();
+      });
+      managerElement("camera-manager-overlay").addEventListener("click", event => {
+        if (event.target === managerElement("camera-manager-overlay")) {
+          closeCameraManager();
+        }
+      });
+
+      const footerCameraManagerBtn = document.getElementById("footer-camera-manager");
+
+      if (footerCameraManagerBtn) {
+        footerCameraManagerBtn.addEventListener("click", openCameraManager);
+      }
+
+      async function loadFooterVersion() {
+        const link = document.getElementById("footer-version-link");
+
+        if (!link) {
+          return;
+        }
+
+        try {
+          const response = await fetch(`/version?t=${Date.now()}`, { cache: "no-store" });
+          const data = await response.json();
+          const version = data.version || currentUiVersion;
+          link.textContent = `Sürüm v${version}`;
+          link.href = `/version?t=${Date.now()}`;
+        } catch {
+          link.textContent = `Sürüm v${currentUiVersion}`;
+        }
+      }
+
+      window.addEventListener("beforeunload", () => {
+        Object.keys(cameras).forEach(key => {
+          stopCamera(key, false);
+        });
+      });
+
+      window.setInterval(() => {
+        void resetInterfaceForNewDay();
+      }, 30000);
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) {
+          void resetInterfaceForNewDay();
+        }
+      });
+
+      async function initializeDashboard() {
+        searchDateInput.value = todayDateInputValue();
+        renderRecentResults();
+        void loadFooterVersion();
+        await loadTemporalSettings();
+        await loadCameraDevices(true, true);
+        await Promise.all([
+          loadRecentDetectionsFromDb(),
+          loadCameraResultsFromDb()
+        ]);
+      }
+
+      void initializeDashboard();
+    })();
+  </script>
+  {% if window_bound_lifecycle %}
+  <script>
+    (() => {
+      let presenceSocket = null;
+      let reconnectTimer = null;
+      let pageClosing = false;
+
+      function connectWindowPresence() {
+        if (pageClosing) {
+          return;
+        }
+        const protocol = window.location.protocol === "https:" ? "wss:" : "ws:";
+        presenceSocket = new WebSocket(
+          `${protocol}//${window.location.host}/api/v1/system/window-presence`
+        );
+        presenceSocket.addEventListener("close", () => {
+          presenceSocket = null;
+          if (!pageClosing) {
+            window.clearTimeout(reconnectTimer);
+            reconnectTimer = window.setTimeout(connectWindowPresence, 1000);
+          }
+        });
+      }
+
+      window.addEventListener("pagehide", () => {
+        pageClosing = true;
+        window.clearTimeout(reconnectTimer);
+        if (presenceSocket) {
+          presenceSocket.close(1000, "window closed");
+        }
+      });
+
+      window.addEventListener("pageshow", event => {
+        if (event.persisted && !presenceSocket) {
+          pageClosing = false;
+          connectWindowPresence();
+        }
+      });
+
+      connectWindowPresence();
+    })();
+  </script>
+  {% endif %}
+</body>
+</html>

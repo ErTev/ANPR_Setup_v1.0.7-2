@@ -1,0 +1,28 @@
+2026-09-12 23:37:34.831: [INFO] CurrentProfilePath: C:\Users\ertug\Desktop\ANPR_Setup_v1.0.7(2)\ANPR_Setup_v1.0.7\data\browser-profile\Default
+2026-09-12 23:37:34.831: [INFO] Profiles total count: 1
+2026-09-12 23:37:34.831: [INFO] Profile: name=Profil 1 path=C:\Users\ertug\Desktop\ANPR_Setup_v1.0.7(2)\ANPR_Setup_v1.0.7\data\browser-profile\Default lastActive=2026-09-12T23:37:34.793Z
+2026-09-12 23:37:34.831: [INFO] LastUsedProfileDir: C:\Users\ertug\Desktop\ANPR_Setup_v1.0.7(2)\ANPR_Setup_v1.0.7\data\browser-profile\Default
+2026-09-12 23:37:34.831: [INFO] MostRecentlyActiveProfile: name=Profil 1 path=C:\Users\ertug\Desktop\ANPR_Setup_v1.0.7(2)\ANPR_Setup_v1.0.7\data\browser-profile\Default lastActive=2026-09-12T23:37:34.793Z
+2026-09-12 23:37:34.831: [INFO] OnDoneLoading sync enabled: 0
+2026-09-12 23:37:34.831: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-09-12 23:37:34.831: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-09-12 23:37:34.831: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-09-12 23:37:34.834: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
+2026-09-12 23:37:36.686: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
+2026-09-12 23:37:36.688: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 3
+2026-09-12 23:37:36.689: [INFO] Primary account changed.
+2026-09-12 23:37:36.689: [INFO] OnPrimaryAccountChanged PrimaryAccountChangeEvent::Type::kSet
+2026-09-12 23:37:36.694: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 3
+2026-09-12 23:37:39.570: [INFO] BookmarkNodeAdded, ABU: 0
+2026-09-12 23:37:39.571: [INFO] BookmarkNodeAdded, ABU: 0
+2026-09-12 23:37:39.571: [INFO] BookmarkNodeAdded, ABU: 0
+2026-09-12 23:37:39.571: [INFO] BookmarkNodeAdded, ABU: 0
+2026-09-12 23:37:39.572: [INFO] BookmarkNodeAdded, ABU: 0
+2026-09-12 23:37:39.572: [INFO] BookmarkNodeAdded, ABU: 0
+2026-09-12 23:37:39.572: [INFO] BookmarkNodeAdded, ABU: 0
+2026-09-12 23:37:39.572: [INFO] BookmarkNodeAdded, ABU: 0
+2026-09-12 23:37:39.572: [INFO] BookmarkNodeAdded, ABU: 0
+2026-09-12 23:37:39.573: [INFO] BookmarkNodeAdded, ABU: 0
+2026-09-12 23:37:39.580: [INFO] BookmarkBarPrefChanged showBar=0 showBarNTP=1
+2026-09-12 23:37:39.770: [INFO] Sync initialization duration: 2962ms
+2026-09-12 23:38:16.223: [INFO] BookmarksSnapshot Shutdown total=10 bar=8 other=2 mobile=0 showBar=0 showBarNTP=1

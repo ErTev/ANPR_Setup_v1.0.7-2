@@ -1,0 +1,884 @@
+PLAKA TESPİT SİSTEMİ - KURULUM KILAVUZU
+Sürüm: v1.0.7
+
+Bu kılavuz; programın Windows ve Linux'a kurulmasını, kurulum sırasında
+yerel veya uzak sunucu kullanımının seçilmesini ve IP kameraların ilk ağ
+ayarlarının hazırlanmasını anlatır.
+
+Program kurulduktan ve kameralar hazırlandıktan sonra günlük işlemler için
+KULLANIM_KILAVUZU.txt dosyasını kullanın.
+
+======================================================================
+İLK KURULUM
+======================================================================
+
+WINDOWS'A İLK KEZ KURULUM:
+
+Kuruluma başlamadan önce:
+
+- Yerel kullanım için internet, Python, pip veya ayrıca kurulacak bir program
+  gerekmez. Çalışma ortamı ve modeller ZIP paketinin içindedir.
+- İndirdiğiniz ZIP dosyasını doğrudan ZIP'in içinden çalıştırmayın.
+- Uzak sunucu kullanılacaksa yetkili kişiden tam HTTP POST adresini kurulumdan
+  önce isteyin. Uzak sunucu kullanılmayacaksa herhangi bir adres gerekmez.
+
+Kurulum adımları:
+
+1) İndirdiğiniz ANPR_Setup_v1.0.7 ZIP dosyasına sağ tıklayın.
+
+2) "Tümünü Ayıkla" veya "Buraya Çıkart" seçeneğine basın.
+
+3) Çıkarılan ANPR_Setup_v1.0.7 klasörünü açın.
+
+4) Klasörün içindeki ANPR_KURULUM_WINDOWS.bat dosyasına çift tıklayın.
+
+5) Windows izin sorarsa "Evet" seçeneğine basın.
+
+6) Siyah veya mavi kurulum penceresi açılır. Kurulum tamamlanana kadar bu
+   pencereyi kapatmayın.
+
+7) Kurulum sırasında "Remote server synchronization" başlıklı bölüm gelir.
+   Ekranda şu soru görülür:
+
+   Remote HTTP POST URL (Enter = local only):
+
+   Bu noktada aşağıdaki iki seçenekten yalnız birini uygulayın.
+
+   A) UZAK SUNUCU KULLANILMAYACAKSA - NORMAL/YEREL KULLANIM (Sistem mühendisi ile iletişime geçmeden yinede hareket etmeyin):
+
+      Hiçbir şey yazmadan yalnız Enter tuşuna basın.
+
+      Ekranda şuna benzer bir onay görülür:
+
+      Local-only mode selected. Remote HTTP POST is disabled.
+
+      Bu seçimde:
+
+      - Program normal şekilde çalışır.
+      - Plaka tespitleri bilgisayardaki yerel veritabanına kaydedilir.
+      - Program uzak sunucuya tespit kaydı göndermeye çalışmaz.
+      - İnternet veya uzak sunucu olmadan yerel kullanım devam eder.
+
+   B) UZAK SUNUCUYA KAYIT GÖNDERİLECEKSE:
+
+      Yetkili kişinin verdiği tam HTTP POST adresini yazıp Enter'a basın.
+
+      Adres biçimi şu şekilde olmalıdır:
+
+      https://SUNUCU_ADI/API_YOLU
+
+      Örnek biçimler:
+
+      https://sunucu.firma.com/api/anpr/detections
+      https://anpr.firma.com/api/v1/plate-events
+      http://192.168.1.200:8080/api/anpr/detections
+
+      Bunlar yalnız biçim örneğidir; gerçek sunucu adresi değildir.
+      Örnekleri aynen kullanmayın.
+
+      Yetkili kişiye şu şekilde sorun:
+
+      "ANPR uygulamasının plaka kayıtlarını göndereceği tam HTTP veya HTTPS
+      POST adresini paylaşır mısınız? Adres; protokol, sunucu adı veya IP,
+      gerekiyorsa port ve tam API yolunu içermelidir."
+
+      Yetkiliden yalnız "192.168.1.200" veya "sunucu.firma.com" bilgisini
+      almak yeterli olmayabilir. Kurulum ekranına tam adres girilmelidir.
+
+      DOĞRU BİÇİM:
+
+      https://sunucu.firma.com/api/anpr/detections
+
+      EKSİK BİÇİMLER:
+
+      sunucu.firma.com
+      192.168.1.200
+      /api/anpr/detections
+
+      Adres `http://` veya `https://` ile başlamazsa kurulum kabul etmez ve
+      tekrar sorar.
+
+      Sunucu Bearer token, API anahtarı, VPN veya özel sertifika istiyorsa
+      bunları da yetkili kişiden öğrenin. Kurulum ekranı yalnız URL'yi sorar.
+      Gerekli güvenlik bilgileri yetkili teknik personel tarafından
+      C:\ANPR_SYSTEM\.env dosyasında yapılandırılmalıdır. Token veya şifreyi
+      kullanım kılavuzuna yazmayın ve yetkisiz kişilerle paylaşmayın.
+
+8) Kurucu pakette bulunan taşınabilir Python 3.11 ortamını, tüm bağımlılıkları
+   ve plaka modellerini C:\ANPR_SYSTEM klasörüne kopyalayıp doğrular. İnternetten
+   Python, paket veya model indirmez.
+
+9) Kurulum tamamlandığında sistem C:\ANPR_SYSTEM klasörüne kurulmuş olur.
+
+10) Masaüstünde "Plaka Tespit Sistemi" isimli bir kısayol oluşur.
+
+11) Kurulum sonunda program otomatik açılacaktır. Biraz bekleyin. Açılmazsa
+    masaüstündeki "Plaka Tespit Sistemi" kısayoluna çift tıklayın.
+
+12) Program penceresi açıldığında kurulum tamamlanmıştır.
+
+ÖNEMLİ:
+
+- ANPR_KURULUM_WINDOWS.bat dosyası günlük kullanım için değildir. Bu dosya
+  yalnızca kurulum sırasında çalıştırılır.
+- Kurulumu C:\ANPR_SYSTEM klasörünün içinden başlatmayın.
+- Dosyalar kopyalanırken bilgisayarı yeniden başlatmayın.
+- Windows güvenlik programı soru sorarsa dosyanın bu kurulum paketinden
+  geldiğini doğruladıktan sonra çalışmasına izin verin.
+
+
+WINDOWS KURULUM SONRASI KONTROLÜ:
+
+1) Kurulumdan sonra uygulama penceresini kapattıysanız masaüstündeki
+   "Plaka Tespit Sistemi" kısayoluna çift tıklayın.
+2) Program penceresinin açılmasını bekleyin.
+3) Sayfanın altındaki sürüm bilgisinin v1.0.7 olduğunu kontrol edin.
+4) USB kamera kullanacaksanız kamerayı takın ve "Kameraları Yenile" düğmesine
+   basın.
+5) IP kamera kullanacaksanız bu kılavuzdaki
+   "WINDOWS'TA IP KAMERAYI İLK KEZ HAZIRLAMA" bölümünü tamamlayın.
+   Ardından KULLANIM_KILAVUZU.txt dosyasındaki
+   "3. IP KAMERA EKLEME - ADIM ADIM" bölümünü uygulayın.
+
+WINDOWS KURULUMUNDA HATA OLURSA:
+
+- Kurulum penceresindeki hata yazısının ekran görüntüsünü alın.
+- Bilgisayarı yeniden başlatıp kurulumu tekrar deneyin.
+- ZIP dosyasını yeniden çıkarıp kurulumu çıkarılan klasörden başlatın.
+- C:\ANPR_SYSTEM\logs\backend_error.log ve launcher.log dosyalarını kontrol edin.
+- Sorun devam ederse kurulum ekranı görüntüsünü teknik personele gönderin.
+
+======================================================================
+WINDOWS'TA IP KAMERAYI İLK KEZ HAZIRLAMA
+======================================================================
+
+Bu bölüm, daha önce IP kamera kurmamış bir kullanıcı içindir. İşlemleri
+atlamadan ve verilen sırayı bozmadan uygulayın.
+
+ÇOK ÖNEMLİ - IP ADRESİ KURALI:
+
+- Bilgisayar ve kamera aynı IP adresine sahip OLMAMALIDIR.
+- Bilgisayar ve kamera aynı ağda olacaksa ağ bölümleri aynı, cihaz bölümleri
+  farklı olmalıdır.
+- Aşağıdaki örneklerde alt ağ maskesi 255.255.255.0'dır. Bu maskede ilk üç
+  sayı ağ bölümüdür.
+
+DOĞRU ÖRNEK:
+
+Bilgisayar : 192.168.50.1
+Kamera 1   : 192.168.50.10
+Kamera 2   : 192.168.50.11
+Alt ağ     : 255.255.255.0
+
+İlk üç bölüm aynıdır: 192.168.50
+Son bölüm her cihazda farklıdır: 1, 10 ve 11
+
+YANLIŞ ÖRNEKLER:
+
+Bilgisayar : 192.168.50.1
+Kamera     : 192.168.50.1
+
+Bu yanlıştır. İki cihazda aynı IP kullanılırsa IP çakışması olur.
+
+Bilgisayar : 192.168.1.25
+Kamera     : 192.168.50.10
+
+Alt ağ maskesi 255.255.255.0 ise bu iki cihaz farklı ağdadır. Arada bu
+ağları yönlendiren bir router yoksa birbirlerini göremezler.
+
+Alt ağ maskesi 255.255.255.0 olan ayrı kamera ağı örneğinde bilgisayar
+192.168.50.1 ise kameralar 192.168.50.10, 192.168.50.11 ve
+192.168.50.12 şeklinde numaralandırılabilir. Son sayı her cihazda farklı
+olmalıdır. `.0` ağ adresi, `.255` yayın adresidir ve cihazlara verilmez ama 
+bu aralıktaki değerler herhangi bir cihaz tarafından kullanılmıyorsa verilebilir.
+
+----------------------------------------------------------------------
+A. BAŞLAMADAN ÖNCE GEREKLİ BİLGİLER
+----------------------------------------------------------------------
+
+Şunları hazırlayın:
+
+- IP kamera
+- Kameranın adaptörü veya uygun PoE güç kaynağı
+- Ethernet ağ kablosu
+- Windows bilgisayar
+- Kameranın marka ve model bilgisi
+- Kameranın fabrika IP adresi
+- Kamera kullanıcı adı ve şifresi
+- Kameranın RTSP yayın yolu
+
+NOTLAR:
+
+- PoE kamera, elektrik enerjisini ağ kablosundan alabilir. Bunun için PoE
+  switch veya uygun PoE enjektör gerekir.
+- Bilgisayarın normal Ethernet girişi çoğu durumda kameraya elektrik vermez.
+- Kameranın ışıklarının yanması yalnızca enerji aldığını gösterir; ağ
+  ayarlarının doğru olduğunu göstermez.
+- Fabrika IP'si, kullanıcı adı ve ilk şifre bilgisi kameranın etiketi,
+  kutusu, kitapçığı veya üreticinin cihaz bulma programında olabilir.
+- Kamera daha önce kullanıldıysa mevcut ayarları bilinmiyor olabilir.
+  Fabrika ayarına sıfırlama bütün eski kamera ayarlarını silebilir. Yetkili
+  kişinin onayı olmadan sıfırlama yapmayın.
+
+----------------------------------------------------------------------
+B. KAMERANIN FİZİKSEL BAĞLANTISINI YAPMA
+----------------------------------------------------------------------
+
+Bu noktada henüz IP yöntemi seçmeyin. Önce bütün yöntemlerde ortak olan
+fiziksel kontrolleri tamamlayın:
+
+1) Kameranın adaptörünü bağlayın veya kamerayı uygun bir PoE switch/PoE
+   enjektöre bağlayın.
+
+2) Kamera ile bilgisayarın aynı fiziksel ağ yolunda olduğundan emin olun.
+   Bağlantı daha sonra iki yöntemden biriyle tamamlanacaktır:
+
+   - Ayrı kamera ağı
+   - Mevcut modem/router ağı
+
+3) Kamera, switch ve bilgisayar Ethernet girişlerindeki bağlantı ışıklarını
+   kontrol edin.
+
+4) Bilgisayarın normal Ethernet girişi çoğu kameraya elektrik vermez. PoE
+   kamera kullanılıyorsa PoE switch veya enjektör olmadan yalnız ağ kablosu
+   bağlamak yeterli değildir.
+
+5) Kamera açıldıktan sonra başlaması için 1-2 dakika bekleyin beklerkende bir sonraki maddeyi yapın .
+
+Önce aşağıdaki ortak IP öğrenme adımlarını tamamlayın. Daha sonra
+"1. YÖNTEM - AYRI KAMERA AĞI" veya
+"2. YÖNTEM - MODEM/ROUTER AĞI" bölümlerinden yalnız size uygun olanı
+uygulayın.
+
+----------------------------------------------------------------------
+C. WINDOWS'TA BİLGİSAYARIN IP ADRESİNİ ÖĞRENME
+----------------------------------------------------------------------
+
+1) Kamera kablosunu bağlayın.
+
+2) Başlat düğmesine (bilgisayar ekranınızda altta bulunan Ara bölümüne) basın.
+
+3) "PowerShell" yazın ve Windows PowerShell'i açın. Yönetici olarak açmanız
+   gerekmez.
+
+4) Aşağıdaki komutu yazıp Enter tuşuna basın:
+
+   ipconfig
+
+5) Kamera Ethernet kablosuyla bağlıysa "Ethernet adapter Ethernet" veya
+   "Ethernet bağdaştırıcısı Ethernet" başlığını bulun.
+
+Örnek çıktı:
+
+   Ethernet adapter Ethernet:
+
+      IPv4 Address. . . . . . . . . . : 192.168.1.25
+      Subnet Mask . . . . . . . . . . : 255.255.255.0
+      Default Gateway . . . . . . . . : 192.168.1.1
+
+Türkçe Windows'ta satır adları şöyle görünebilir:
+
+   IPv4 Adresi          : 192.168.1.25
+   Alt Ağ Maskesi       : 255.255.255.0
+   Varsayılan Ağ Geçidi : 192.168.1.1
+
+Bu örnekte:
+
+- Bilgisayar IP'si 192.168.1.25'tir.
+- Alt ağ maskesi 255.255.255.0'dır.
+- Mevcut ağ 192.168.1.x ağıdır.
+- Router adresi büyük olasılıkla 192.168.1.1'dir.
+
+
+DİKKAT:
+
+- "Media disconnected" veya "Medya bağlantısı kesildi" yazan ağ kartını
+  kullanmayın.
+- 127.0.0.1 adresi kamera ağı değildir.
+- 169.254 ile başlayan adres, Windows'un geçerli bir DHCP adresi alamadığını
+  gösterir. Doğrudan kamera bağlantısında elle IP verilmeden önce bu adresin
+  görülmesi normal olabilir.
+- Birden fazla Ethernet veya Wi-Fi başlığı varsa kamera kablosunun bağlı
+  olduğu etkin Ethernet kartını seçin.
+
+----------------------------------------------------------------------
+D. ORTAK IP KURALLARI
+----------------------------------------------------------------------
+
+Bağlantı yöntemi ne olursa olsun şu kurallar değişmez:
+
+- Bilgisayar, router, switch ve kameraların her biri farklı IP kullanmalıdır.
+- Aynı IP iki farklı cihaza verilmez.
+- Alt ağ maskesi 255.255.255.0 ise `.0` ağ adresi ve `.255` yayın adresidir;
+  cihazlara verilmez.
+- Router veya bilgisayarın kullandığı adres kameraya verilmez.
+- Her kameranın numarası, konumu ve IP adresi bir listeye yazılmalıdır.
+- Boş olduğu doğrulanmayan bir IP rastgele kullanılmamalıdır.
+
+Örnek kayıt tablosu:
+
+Kamera No | Yer       | IP Adresi
+----------+-----------+---------------
+1         | Giriş     | Kurulumda belirlenecek
+2         | Çıkış     | Kurulumda belirlenecek
+3         | Otopark   | Kurulumda belirlenecek
+
+Kamera IP'sini bulmak için aşağıdaki son ortak adımı da tamamlayın.
+
+----------------------------------------------------------------------
+E. KAMERANIN MEVCUT VEYA FABRİKA IP'SİNİ BULMA
+----------------------------------------------------------------------
+
+Aşağıdaki yöntemleri sırayla deneyin:
+
+1) Kameranın IP adresini kutusundaki bilgilerden veya kamerayla birlikte
+   verilen kullanım kılavuzundan bulun. Bulduğunuz IP adresini not edin.
+
+   IP adresinin çalışıp çalışmadığını kontrol etmek için PowerShell veya
+   CMD'yi açın ve `ping` komutundan sonra bulduğunuz kamera IP'sini yazın.
+
+   Örnek olarak kutuda veya kullanım kılavuzunda kamera IP'si
+   192.168.1.64 yazıyorsa:
+
+   ping 192.168.1.64
+
+   Ekranda `192.168.1.64 yanıtı` veya `Reply from 192.168.1.64` görülürse
+   kamera bu IP adresinden cevap veriyor demektir. `İstek zaman aşımına
+   uğradı` veya `Request timed out` görülürse kamera bu IP'den cevap
+   vermiyordur.
+
+2) Kameranın üreticisine ait resmi cihaz bulma/yapılandırma programını
+   kullanın.
+
+   Bu programlar aynı fiziksel ağdaki kamerayı, bilgisayar farklı IP
+   bloğunda olsa bile bulabilir. Yalnızca kamera üreticisinin resmi
+   sitesinden indirilen aracı kullanın.
+
+3) Kamera router'a bağlıysa router'ın yönetim ekranındaki "Bağlı Cihazlar",
+   "DHCP İstemcileri" veya benzer listeyi kontrol edin.
+
+4) PowerShell'de bilinen ağ komşularını görmek için şunu çalıştırın:
+
+   arp -a
+
+Örnek çıktı:
+
+   Interface: 192.168.1.34 --- 0x9
+     Internet Address      Physical Address      Type
+     192.168.1.1           aa-bb-cc-dd-ee-ff     dynamic
+     192.168.1.50          11-22-33-44-55-66     dynamic
+     192.168.1.64          22-33-44-55-66-77     dynamic
+
+`arp -a` yalnız Windows'un yakın zamanda iletişim kurduğu cihazları
+gösterebilir. Listede kameranın marka adı yazmayabilir ve kameranın listede
+olmaması kameranın bozuk olduğu anlamına gelmez.
+
+
+6) Kameranın ip adresini tarayıcıda deneyin:
+
+   http://192.168.1.64
+
+veya kamera HTTPS kullanıyorsa:
+
+   https://192.168.1.64
+
+Kamera giriş ekranı açılırsa doğru IP bulunmuştur. Tarayıcı sertifika
+uyarısı gösterebilir. Yalnız adresin kendi kameranıza ait olduğundan
+eminseniz devam edin.
+
+ORTAK ADIMLAR TAMAMLANDI - ŞİMDİ YÖNTEM SEÇİN:
+
+- Kameralar bilgisayara ait ayrı bir switch/ağ kullanacaksa 1. Yöntemi
+  baştan sona uygulayın; 2. Yöntemi uygulamayın.
+- Kameralar mevcut modem/router ağına katılacaksa 1. Yöntemi atlayın ve
+  2. Yöntemi baştan sona uygulayın.
+
+======================================================================
+1. YÖNTEM - AYRI KAMERA AĞI
+======================================================================
+
+Bu yöntem, kameraların modem/router ağına katılmadığı; bilgisayar ve
+kameraların ayrı bir Ethernet/PoE switch ağı kullandığı kurulum içindir.
+
+Önerilen örnek IP planı:
+
+Bilgisayar Ethernet : 192.168.50.1
+Kamera 1            : 192.168.50.10
+Kamera 2            : 192.168.50.11
+Kamera 3            : 192.168.50.12
+Kamera 4            : 192.168.50.13
+Kamera 5            : 192.168.50.14
+Alt ağ maskesi      : 255.255.255.0
+Ağ geçidi           : Boş
+DNS                  : Boş
+
+Kamera numaralandırma örneği:
+
+Kamera No | Yer       | IP Adresi
+----------+-----------+---------------
+1         | Giriş     | 192.168.50.10
+2         | Çıkış     | 192.168.50.11
+3         | Otopark   | 192.168.50.12
+4         | Yan Kapı  | 192.168.50.13
+
+Yeni kamera eklendikçe son sayı bir artırılır. Daha önce kullanılan bir
+adres tekrar verilmez.
+
+Bu örneği kullanmadan önce bilgisayarın Wi-Fi veya başka bir ağ kartının
+192.168.50.x ağını kullanmadığını `ipconfig` ile kontrol edin. Kullanıyorsa
+aynı ağı seçmeyin; teknik yetkili başka bir özel ağ belirlemelidir.
+
+PoE switch yönetilebilir bir modelse switch'in yönetim IP'si olabilir.
+192.168.50.1 adresini bilgisayara vermeden önce bu adresin switch, router
+veya başka bir cihaz tarafından kullanılmadığını doğrulayın.
+
+----------------------------------------------------------------------
+1.1. FABRİKA IP'SİNDEKİ KAMERAYA İLK KEZ ULAŞMA
+----------------------------------------------------------------------
+
+BU İŞLEMİN AMACI:
+
+Bu işlem kameranın IP adresini değiştirmez. Yalnızca bilgisayarın Ethernet
+kartını geçici olarak kameranın bulunduğu ağa alır. Bilgisayar zaten
+kamera ile aynı ağdaysa bu bölümde IP değişikliği yapılmaz.
+
+Önce kameranın kutusundan veya kullanım kılavuzundan şu bilgileri bulun:
+
+- Kameranın mevcut/fabrika IP adresi
+- Kameranın alt ağ maskesi
+
+Ardından PowerShell'de `ipconfig` komutunu çalıştırıp bilgisayarın Ethernet
+IPv4 adresini ve alt ağ maskesini öğrenin.
+
+Alt ağ maskesi 255.255.255.0 ise karşılaştırma şöyle yapılır:
+
+Kamera IP'si     : 192.168.1.64
+Bilgisayar IP'si : 192.168.1.25
+
+İlk üç bölüm aynı olduğu için iki cihaz aynı ağdadır. Bilgisayar IP'sini
+değiştirmeden doğrudan kameraya ping atın.
+
+ping KAMERANIN_IP_ADRESI komutu ıle PowerShellde yapılır.
+
+Kamera IP'si     : 192.168.1.64
+Bilgisayar IP'si : 192.168.50.25
+
+İlk üç bölüm farklı olduğu için iki cihaz aynı ağda değildir. Kameraya
+doğrudan/ayrı switch üzerinden ulaşabilmek için bilgisayarın Ethernet
+kartına geçici olarak kamerayla aynı ağdan boş bir IP verilmelidir.
+
+GEÇİCİ IP NASIL SEÇİLİR?
+
+Alt ağ maskesi 255.255.255.0 ise bilgisayar için seçilen geçici IP'nin ilk
+üç bölümü kamera IP'siyle aynı, son bölümü farklı olmalıdır.
+
+Örnekler:
+
+Kamera IP'si 192.168.1.64 ise bilgisayar için 192.168.1.X
+Kamera IP'si 192.168.0.120 ise bilgisayar için 192.168.0.X
+Kamera IP'si 10.0.0.50 ise bilgisayar için 10.0.0.X
+
+`X` yerine 1 ile 254 arasında, kameranın son sayısından farklı ve başka bir
+cihaz tarafından kullanılmayan bir sayı seçilir. `.0` ve `.255` kullanılmaz.
+
+Örneğin kamera 192.168.1.64 ise 192.168.1.10 yalnızca uygun ve boş olduğu
+doğrulanmışsa kullanılabilir. Bu adres zorunlu değildir. Kamera ve bilgisayar
+ortak bir kurum/router ağındaysa boş IP'yi kendiniz seçmeyin; ağ
+yöneticisinden alın ve bu kılavuzdaki 2. Yöntemi uygulayın.
+
+Kamera bilgisayara doğrudan bağlıyken Wi-Fi de 192.168.1.x ağını kullanıyorsa
+Windows trafiği yanlış ağ kartına gönderebilir. İlk kamera ayarı sırasında
+Wi-Fi'yi geçici olarak kapatın. Kamera 192.168.50.x gibi kalıcı ayrı ağa
+alındıktan sonra Wi-Fi'yi yeniden açabilirsiniz.
+
+WINDOWS ARAYÜZÜNDEN ETHERNET IP'SİNİ DEĞİŞTİRME:
+
+1) Değişiklikten önce mevcut ayarların ekran görüntüsünü alın. Özellikle
+   "Otomatik olarak bir IP adresi al" seçiliyse bunu not edin.
+
+2) Klavyede Windows tuşu ile R tuşuna birlikte basın.
+
+3) Açılan "Çalıştır" kutusuna şunu yazıp Enter'a basın:
+
+   ncpa.cpl
+
+4) "Ağ Bağlantıları" ekranında kamera kablosunun bağlı olduğu "Ethernet"
+   simgesini bulun.
+
+5) Ethernet'e sağ tıklayıp "Özellikler" seçeneğine basın.
+
+6) Listeden "Internet Protokolü Sürüm 4 (TCP/IPv4)" satırını seçin.
+   Yanındaki işareti kaldırmayın.
+
+7) "Özellikler" düğmesine basın.
+
+8) "Aşağıdaki IP adresini kullan" seçeneğini işaretleyin.
+
+9) Yukarıdaki kurala göre belirlediğiniz değerleri girin:
+
+   IP adresi           : Kamera ile aynı ağdan seçilen boş geçici IP
+   Alt ağ maskesi      : Kameranın kutusunda/kılavuzunda yazan alt ağ maskesi
+   Varsayılan ağ geçidi: Boş
+   Tercih edilen DNS   : Boş
+   Diğer DNS           : Boş
+
+10) "Tamam" düğmesine, ardından "Kapat" düğmesine basın.
+
+Bu Ethernet bağlantısında ağ geçidi boş bırakıldığı için Windows "İnternet
+yok" yazabilir. Ayrı kamera ağında bu normaldir; kamera iletişimini
+engellemez.
+
+11) PowerShell'i açıp tekrar `ipconfig` çalıştırın.
+
+Beklenen Ethernet sonucu:
+
+   IPv4 Address : Seçtiğiniz geçici IP
+   Subnet Mask  : Kamerayla aynı alt ağ maskesi
+
+12) Kamerayı test edin:
+
+   ping KAMERANIN_IP_ADRESI
+
+Örnek olarak kamera IP'si 192.168.1.64 ise:
+
+   ping 192.168.1.64
+
+13) Cevap gelirse tarayıcıya şunu yazın:
+
+   http://KAMERANIN_IP_ADRESI
+
+Örnek:
+
+   http://192.168.1.64
+
+Kamera IP'si değiştirildiğinde tarayıcı bağlantısının kesilmesi normaldir.
+Yeni IP'ye ulaşmak için bilgisayar Ethernet IP'si de yeni kamera ağına
+alınmalıdır.
+
+----------------------------------------------------------------------
+1.2. Kameranın FABRİKA IP'SİNE PING TESTİ VE SONUÇLARIN ANLAMI
+----------------------------------------------------------------------
+
+1) PowerShell veya CMD açın.
+
+2) `ping` yazdıktan sonra bir boşluk ve kamera IP'sini yazın:
+
+   ping 192.168.1.64
+
+BAŞARILI ÖRNEK:
+
+   Pinging 192.168.1.64 with 32 bytes of data:
+   Reply from 192.168.1.64: bytes=32 time<1ms TTL=64
+   Reply from 192.168.1.64: bytes=32 time<1ms TTL=64
+
+Türkçe Windows'ta:
+
+   192.168.1.64 yanıtı: bayt=32 süre<1ms TTL=64
+
+Bu sonuç, bilgisayarın belirtilen IP'deki cihaza ağ üzerinden ulaşabildiğini
+gösterir.
+
+BAŞARISIZ ÖRNEK 1:
+
+   Request timed out.
+
+veya:
+
+   İstek zaman aşımına u…1418 tokens truncated…töre
+   bağlayın.
+
+2) Kameranın ağ kablosunu bilgisayarın kullandığı modem/router'a veya aynı
+   router'a bağlı switch'e bağlayın.
+
+3) Bilgisayarın da aynı router'a Ethernet veya Wi-Fi ile bağlı olduğunu
+   doğrulayın.
+
+4) Kamera ve switch bağlantı ışıklarını kontrol edin.
+
+5) Kameranın açılması için 1-2 dakika bekleyin.
+
+----------------------------------------------------------------------
+2.2. ROUTER'IN KULLANDIĞI IP ARALIĞINI ÖĞRENME
+----------------------------------------------------------------------
+
+1) Windows PowerShell'i açın.
+
+2) Şu komutu çalıştırın:
+
+   ipconfig
+
+3) İnternete/router'a bağlı etkin Ethernet veya Wi-Fi bölümünü bulun.
+
+Örnek:
+
+   IPv4 Address. . . . . . . . . . : 192.168.1.34
+   Subnet Mask . . . . . . . . . . : 255.255.255.0
+   Default Gateway . . . . . . . . : 192.168.1.1
+
+Bu örnekte:
+
+- Router IP'si 192.168.1.1'dir.
+- Bilgisayar IP'si 192.168.1.34'tür.
+- Alt ağ maskesi 255.255.255.0'dır.
+- Kamera için kullanılacak ağ 192.168.1.x ağıdır.
+
+Bilgisayar sonucu 192.168.0.25 ise kamera ağı 192.168.0.x olabilir.
+Bilgisayar sonucu 10.0.0.20 ise kamera ağı 10.0.0.x olabilir.
+Buradaki örneğe bakarak kendi ağınızı 192.168.1.x olarak değiştirmeyin;
+`ipconfig` sonucundaki gerçek ağı kullanın.
+
+Bu yöntemde bilgisayarın IPv4 ayarı genellikle:
+
+   Otomatik olarak bir IP adresi al
+
+şeklinde kalır. Bilgisayara 192.168.50.1 gibi farklı bir sabit IP vermeyin.
+
+----------------------------------------------------------------------
+2.3. KAMERAYA VERİLECEK ADRESİ BELİRLEME
+----------------------------------------------------------------------
+
+Kameraya IP vermeden önce router'ın yönetim ekranını veya ağ yöneticisinin
+verdiği bilgiyi kullanın.
+
+1) Router'ın "Bağlı Cihazlar", "DHCP İstemcileri", "LAN" veya "DHCP"
+   bölümünü açın.
+
+2) Router'ın otomatik dağıttığı DHCP aralığını öğrenin.
+
+Örnek:
+
+   Router IP'si : 192.168.1.1
+   DHCP aralığı : 192.168.1.20 - 192.168.1.199
+
+3) En güvenli yöntem, router'da kameranın MAC adresi için DHCP rezervasyonu
+   oluşturmaktır. Böylece router aynı kameraya her zaman aynı IP'yi verir.
+
+4) Sabit IP elle verilecekse ağ yöneticisinin ayırdığı ve başka cihazın
+   kullanmadığı adresleri kullanın.
+
+Örnek plan:
+
+Router             : 192.168.1.1
+Bilgisayar          : DHCP ile 192.168.1.34
+Kamera 1            : 192.168.1.210
+Kamera 2            : 192.168.1.211
+Kamera 3            : 192.168.1.212
+Alt ağ maskesi      : 255.255.255.0
+Kamera ağ geçidi    : 192.168.1.1
+Kamera DNS          : 192.168.1.1
+
+Bu adresler yalnız örnektir. Router veya başka bir cihaz .210, .211 ya da
+.212 adresini kullanıyorsa bu adresleri kameraya vermeyin.
+
+Kamera numaralandırma örneği:
+
+Kamera No | Yer       | IP Adresi
+----------+-----------+---------------
+1         | Giriş     | 192.168.1.210
+2         | Çıkış     | 192.168.1.211
+3         | Otopark   | 192.168.1.212
+
+Bir adrese ping gelmemesi o adresin kesin boş olduğu anlamına gelmez.
+Boş adresi yalnız ping sonucuna göre seçmeyin; router kaydı veya ağ
+yöneticisiyle doğrulayın.
+
+----------------------------------------------------------------------
+2.4. KAMERAYI BULMA VE ROUTER AĞINA ALMA
+----------------------------------------------------------------------
+
+1) Önce kameranın üreticisine ait resmi cihaz bulma/yapılandırma aracını
+   çalıştırın.
+
+2) Araç kamerayı gösteriyorsa kamerayı seçin ve 2.3 bölümünde belirlenen
+   sabit/rezerve IP bilgilerini girin.
+
+3) Kamera fabrika IP'si bilgisayarın ağıyla zaten uyumluysa tarayıcıdan
+   doğrudan açabilirsiniz.
+
+Örnek:
+
+   Bilgisayar : 192.168.1.34
+   Kamera     : 192.168.1.64
+   Tarayıcı   : http://192.168.1.64
+
+4) Kamera fabrika IP'si farklı ağdaysa ve üretici aracıyla değiştirilemiyorsa
+   ilk ayar için kamerayı geçici olarak bilgisayara/ayrı switch'e bağlayın.
+
+Örnek:
+
+   Kamera fabrika IP'si : 192.168.1.64
+   Bilgisayar geçici IP : 192.168.1.10
+   Alt ağ maskesi       : 255.255.255.0
+   Ağ geçidi            : Boş
+
+Bu değerler örnektir. Kameranızın gerçek fabrika IP'si farklıysa
+bilgisayara aynı ağdan, kamera ve başka cihazlarla çakışmayan farklı bir
+geçici IP verin.
+
+5) Bilgisayara geçici IP vermek gerekirse:
+
+   - Windows + R tuşlarına basın.
+   - `ncpa.cpl` yazıp Enter'a basın.
+   - Kamera kablosunun bağlı olduğu Ethernet'e sağ tıklayın.
+   - "Özellikler" seçeneğini açın.
+   - "Internet Protokolü Sürüm 4 (TCP/IPv4)" satırını seçin.
+   - "Özellikler" düğmesine basın.
+   - "Aşağıdaki IP adresini kullan" seçeneğini işaretleyin.
+   - IP adresine 192.168.1.10 yazın.
+   - Alt ağ maskesine 255.255.255.0 yazın.
+   - Ağ geçidi ve DNS alanlarını boş bırakın.
+   - "Tamam" ve "Kapat" düğmelerine basın.
+
+6) Tarayıcıdan kameranın fabrika IP'sini açın:
+
+   http://192.168.1.64
+
+7) Kamera web arayüzünde "Network", "TCP/IP", "IPv4" veya "Ağ" bölümünü
+   açın.
+
+8) Router ağı için ayrılan değerleri girin.
+
+Örnek:
+
+   Kamera IP'si  : 192.168.1.210
+   Alt ağ maskesi: 255.255.255.0
+   Ağ geçidi     : 192.168.1.1
+   DNS            : 192.168.1.1
+
+9) Ayarı kaydedin. Kamera yeniden başlayabilir ve eski IP'deki tarayıcı
+   sayfası kapanabilir.
+
+10) Kamera kablosunu tekrar modem/router ağına bağlayın.
+
+11) Bilgisayara geçici IP verdiyseniz `ncpa.cpl` ekranına geri dönün ve:
+
+   - "Otomatik olarak bir IP adresi al"
+   - "DNS sunucu adresini otomatik olarak al"
+
+   seçeneklerini yeniden işaretleyin.
+
+12) Wi-Fi'yi geçici kapattıysanız yeniden açın.
+
+----------------------------------------------------------------------
+2.5. MODEM/ROUTER AĞINDA KAMERAYI TEST ETME
+----------------------------------------------------------------------
+
+1) PowerShell'de bilgisayarın tekrar doğru router adresini aldığını kontrol
+   edin:
+
+   ipconfig
+
+2) Kameraya ping gönderin:
+
+   ping 192.168.1.210
+
+Başarılı örnek:
+
+   Reply from 192.168.1.210: bytes=32 time<1ms TTL=64
+
+Türkçe Windows'ta:
+
+   192.168.1.210 yanıtı: bayt=32 süre<1ms TTL=64
+
+3) Kamera web arayüzünü yeni IP'den açın:
+
+   http://192.168.1.210
+
+4) Kamera arayüzünde RTSP hizmetini etkinleştirin ve RTSP portunu öğrenin.
+   Varsayılan port çoğu kamerada 554'tür.
+
+5) RTSP portunu test edin:
+
+   Test-NetConnection 192.168.1.210 -Port 554
+
+Başarılı sonuç:
+
+   TcpTestSucceeded : True
+
+6) Sonuç False ise kamera RTSP ayarını, kullanılan portu, router güvenlik
+   ayarını ve kamera IP'sini kontrol edin.
+
+7) Router'da "AP Isolation", "Client Isolation", "İstemci Yalıtımı" veya
+   benzer özellik açıksa bilgisayar kameraya ulaşamayabilir. Ağ yöneticisine
+   kontrol ettirin.
+
+2. YÖNTEM burada tamamlanır. Şimdi son kontrol listesini uygulayın.
+
+----------------------------------------------------------------------
+WINDOWS IP KAMERA İLK KURULUM SON KONTROL LİSTESİ
+----------------------------------------------------------------------
+
+Aşağıdaki maddelerin hepsi tamamlanmadan kamerayı programa eklemeyin:
+
+[ ] Kamera enerji alıyor.
+[ ] Kamera ve bilgisayar aynı switch/router veya doğru Ethernet bağlantısında.
+[ ] Bilgisayarın Ethernet IP'si `ipconfig` ile doğrulandı.
+[ ] Kamera IP'si öğrenildi.
+[ ] Bilgisayar ve kamera aynı IP'yi kullanmıyor.
+[ ] Alt ağ maskesi 255.255.255.0 ise ilk üç IP bölümü uyumlu.
+[ ] Her kameraya farklı ve kayıt altına alınmış bir IP verildi.
+[ ] `ping KAMERA_IP` testi yapıldı.
+[ ] Kamera web giriş ekranı yeni IP'den açılıyor.
+[ ] Kamera kullanıcı adı ve şifresi doğrulandı.
+[ ] RTSP hizmeti etkin.
+[ ] `Test-NetConnection KAMERA_IP -Port 554` sonucu True.
+[ ] Kameranın doğru RTSP yayın yolu öğrenildi.
+
+Bu kontroller tamamlandıktan sonra KULLANIM_KILAVUZU.txt dosyasındaki
+"3. IP KAMERA EKLEME - ADIM ADIM" bölümüne geçin.
+
+LINUX'A İLK KEZ KURULUM:
+
+1) İndirdiğiniz ZIP dosyasını bir klasöre çıkarın.
+
+2) Çıkarılan ANPR_Setup_v1.0.7 klasörünü açın.
+
+3) Klasörün boş bir yerine sağ tıklayıp "Terminalde Aç" seçeneğine basın.
+
+4) Aşağıdaki komutu yazıp Enter tuşuna basın:
+
+   chmod +x ANPR_KURULUM_LINUX.sh
+
+5) Ardından aşağıdaki komutu yazıp Enter tuşuna basın:
+
+   ./ANPR_KURULUM_LINUX.sh
+
+6) Şifre istenirse Linux kullanıcı şifrenizi yazıp Enter tuşuna basın.
+   Şifreyi yazarken ekranda karakter görünmemesi normaldir.
+
+7) Kurulum tamamlanana kadar terminal penceresini kapatmayın.
+
+8) Sistem /opt/anpr-system klasörüne kurulur. Masaüstü kurulumunda program
+   Windows'taki gibi uygulama penceresiyle birlikte başlatılır ve pencere
+   kapatılınca backend güvenli şekilde kapanır. Grafik oturumu olmayan sunucu
+   kurulumunda anpr.service başlatılır.
+
+9) Kurulum tamamlandıktan sonra masaüstü kısayolundan programı açın. Kısayol
+   yoksa ANPR_BASLAT_LINUX.sh dosyasını çalıştırın.
+
+10) USB kamera kullanacaksanız kurulumdan sonra oturumu kapatıp yeniden açmanız
+    gerekebilir.
+
+LINUX MASAÜSTÜ KURULUM KONTROLÜ:
+
+Masaüstü kısayoluna tıklayın. Program Chromium, Chrome, Edge veya Brave
+bulursa ayrı uygulama penceresinde açılır. Bunlar yoksa varsayılan tarayıcı
+kullanılır. Aynı anda yalnızca bir program penceresi açılır.
+
+Sorun olursa aşağıdaki günlükleri kontrol edin:
+
+/opt/anpr-system/logs/launcher.log
+/opt/anpr-system/logs/backend.log
+/opt/anpr-system/logs/backend_error.log
+
+Grafik oturumu olmayan sunucu kurulumunda şu komutu kullanın:
+
+sudo systemctl status anpr.service
+
+Ekranda servisin "active (running)" olduğu görülüyorsa sunucu modu çalışıyor
+demektir. Çıkmak için Q tuşuna basın.
+
+VirtualBox kullanıyorsanız USB kamerayı ayrıca sanal makineye bağlayın:
+Aygıtlar > Web Kameraları > Kullanmak istediğiniz kamera
+
+Belge sonu.

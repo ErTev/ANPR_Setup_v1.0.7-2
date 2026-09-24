@@ -1,0 +1,476 @@
+24 OZET - ANPR WINDOWS OFFLINE KURULUM CALISMASI
+Tarih: 29.07.2026
+Calisma klasoru: C:\Users\ertug\Desktop\ANPR_Setup_v1.0.7(2)
+Ana paket klasoru: C:\Users\ertug\Desktop\ANPR_Setup_v1.0.7(2)\ANPR_Setup_v1.0.7
+
+Bu dosya, bu oturumda konusulan ve yapilan tum islerin detayli ozetidir.
+Amac: ANPR / Plaka Tespit Sistemi paketinin baska Windows bilgisayarlarda hicbir ek bagimlilik kurmadan, internet gerektirmeden, Python/pip/GitHub istemeden, sadece klasor ziplenip acildiktan sonra ANPR_KURULUM_WINDOWS.bat calistirilinca sorunsuz kurulmasi ve calismasi.
+
+
+1. KULLANICININ ANA ISTEGI
+
+Kullanici, hazirlanan ANPR_Setup_v1.0.7 klasorunu kendisi zipleyip baska Windows bilgisayara tasimak istedigini soyledi.
+Beklenen davranis:
+
+- Kullanici klasoru ziplesin.
+- Diger bilgisayarda zip tamamen cikarilsin.
+- ANPR_KURULUM_WINDOWS.bat yonetici olarak calistirilsin.
+- Kurulum internet istemesin.
+- Python kurulu olmasini istemesin.
+- pip, GitHub veya baska bir dis kaynak istemesin.
+- Eksik model, eksik runtime veya eksik DLL hatasi vermesin.
+- Windows 10 Pro 64-bit uzerinde calissin.
+
+Kullanici ozellikle "hicbir bagimliligi olmamali", "kurulum.bat calistirinca sorunsuz calismali", "sorun istemiyorum", "diger bilgisayarlarda da ayni sekilde hata almak istemiyorum" dedi.
+
+
+2. ILK GORULEN HATA
+
+Diger Windows bilgisayarda kurulumdan sonra arayuz acilmadi.
+Ekranda su hata goruldu:
+
+ANPR backend could not become ready after 3 attempts: unknown startup error.
+See C:\ANPR_SYSTEM\logs\backend_error.log
+Log: C:\ANPR_SYSTEM\logs\launcher.log
+
+Bu hata, arayuzun baslamak istedigi ama backend servisinin hazir hale gelemedigi anlamina geliyor.
+Ilk kok neden: uygulama ilk acilista model dosyalarini veya bazi parcalari disaridan indirmeye calisiyordu. Diger bilgisayarda bu kaynaklar hazir olmadigi icin backend ayaga kalkamadi.
+
+
+3. ILK DUZELTME: MODELLERIN PAKETE ALINMASI
+
+Model dosyalari paketin icine eklendi.
+Konum:
+C:\Users\ertug\Desktop\ANPR_Setup_v1.0.7(2)\ANPR_Setup_v1.0.7\assets\models
+
+Eklenen modeller:
+
+- yolo-v9-t-384-license-plates-end2end.onnx
+  Boyut: 7,771,218 byte
+
+- cct_s_v2_global.onnx
+  Boyut: 5,262,230 byte
+
+- cct_s_v2_global_plate_config.yaml
+  Boyut: 1,725 byte
+
+Yapilan kod degisiklikleri:
+
+- src\anpr\detector\fast_alpr.py
+  Model artik disaridan indirme mantigina bagli degil.
+  Paket icindeki ONNX modeli dogrudan kullaniyor.
+
+- src\anpr\ocr\fast_plate.py
+  OCR modeli ve config dosyasi paket icindeki assets\models altindan kullaniliyor.
+  Ilk calistirmada internetten indirme davranisi kaldirildi.
+
+Sonuc:
+Model eksikligi ve ilk acilista internet ihtiyaci ortadan kaldirildi.
+
+
+4. IKINCI GORULEN HATA: RUNTIME EKSIK
+
+Kullanici paketi diger bilgisayarda calistirdiginda su hata goruldu:
+
+Offline setup payload is incomplete:
+C:\Users\user\Desktop\ANPR_Setup_v1.0.7...\runtime\python\python.exe
+
+Bu hata, ziplenen veya tasinan klasorde portable Python runtime klasorunun bulunmadigini gosteriyordu.
+Yani kurulum scripti artik internetten Python/pip kurmaya calismayacak sekilde duzenlenmisti, fakat gerekli runtime klasorde yoktu.
+
+Bu sebeple portable Python runtime ana paketin icine yerlestirildi.
+
+Konum:
+C:\Users\ertug\Desktop\ANPR_Setup_v1.0.7(2)\ANPR_Setup_v1.0.7\runtime\python\python.exe
+
+Eklenen/duzenlenen runtime yapisi:
+
+- runtime\python\python.exe
+- runtime\python\Lib\site-packages
+- gerekli Python paketleri
+- uygulamanin src klasorunu runtime tarafindan gorebilmesi icin:
+  runtime\python\Lib\site-packages\anpr_portable.pth
+
+anpr_portable.pth icerigi:
+..\..\..\..\src
+
+Sonuc:
+Diger bilgisayarda Python kurulu olmasa bile paket kendi icindeki Python ile calisacak hale getirildi.
+
+
+5. UCUNCU GORULEN HATA: ONNXRUNTIME DLL LOAD FAILED
+
+Kullanici Windows 10 Pro icin kullanilabilir mi diye sordu ve yeni hata ekranini paylasti.
+Hata:
+
+ImportError: DLL load failed while importing onnxruntime_pybind11_state:
+Belirtilen modul bulunamadi.
+
+Devaminda:
+Bundled offline runtime verification failed.
+No existing installation was changed.
+
+Bu hata, Python veya model dosyasi bulunamadigi icin degil, ONNX Runtime'in calismasi icin gereken Microsoft Visual C++ runtime DLL'lerinden biri hedef bilgisayarda eksik oldugu icin olusuyordu.
+
+Yani sorun:
+- onnxruntime paketi var.
+- python.exe var.
+- model dosyalari var.
+- ama Windows tarafinda gereken VC runtime DLL zinciri eksik.
+
+
+6. ONNXRUNTIME DLL ANALIZI
+
+ONNX Runtime dosyalari incelendi.
+Ozellikle:
+
+- runtime\python\Lib\site-packages\onnxruntime\capi\onnxruntime_pybind11_state.pyd
+- runtime\python\Lib\site-packages\onnxruntime\capi\onnxruntime.dll
+
+ONNX Runtime surumu:
+1.27.0
+
+Tespit edilen gerekli Visual C++ runtime DLL'leri:
+
+- msvcp140.dll
+- msvcp140_1.dll
+- vcruntime140.dll
+- vcruntime140_1.dll
+
+Ayrica genel guvenlik icin runtime\python altina Microsoft imzali ek VC DLL'ler de eklendi.
+
+
+7. VC DLL DOSYALARI PAKETE EKLENDI
+
+Asagidaki Microsoft imzali DLL dosyalari pakete yerlestirildi:
+
+Konum:
+C:\Users\ertug\Desktop\ANPR_Setup_v1.0.7(2)\ANPR_Setup_v1.0.7\runtime\python
+
+Eklenen DLL'ler:
+
+- concrt140.dll
+- msvcp140.dll
+- msvcp140_1.dll
+- msvcp140_2.dll
+- msvcp140_atomic_wait.dll
+- msvcp140_codecvt_ids.dll
+- vcomp140.dll
+- vcruntime140.dll
+- vcruntime140_1.dll
+- vcruntime140_threads.dll
+
+Bu dosyalar C:\Windows\System32 icinden alindi.
+Hepsinin Authenticode imzasi kontrol edildi.
+Hepsi Microsoft imzali ve gecerli olarak dogrulandi.
+
+Amac:
+Hedef bilgisayarda Visual C++ runtime kurulu olmasa bile ONNX Runtime'in once paket icindeki yerel DLL'leri kullanabilmesi.
+
+
+8. OFFLINE VC REDISTRIBUTABLE PAKETE EKLENDI
+
+Ek olarak, Microsoft imzali offline Visual C++ Redistributable paketi eklendi.
+
+Konum:
+C:\Users\ertug\Desktop\ANPR_Setup_v1.0.7(2)\ANPR_Setup_v1.0.7\runtime\prerequisites\VC_redist.x64.exe
+
+Dosya bilgisi:
+
+- Boyut: 18,537,912 byte
+- Urun/dosya surumu: 14.50.35710.0
+- Imza: Microsoft Corporation
+- Imza durumu: Gecerli
+
+Bu dosya yerel sistemde bulunan Microsoft imzali tam VC redistributable paketinden alindi.
+Kaynak:
+C:\Program Files\Common Files\Fortinet\FortiClient\VC_redist.x64.exe
+
+Kurulum scriptine sunlar eklendi:
+
+- Once paket icindeki runtime ve modeller test ediliyor.
+- ONNX Runtime DLL hatasi alinirsa paket icindeki VC_redist.x64.exe imzasi kontrol ediliyor.
+- Imza Microsoft Corporation degilse calistirilmiyor.
+- Imza gecerliyse sessiz sekilde kuruluyor:
+  /install /quiet /norestart
+- Sonra runtime ve model testi tekrar deneniyor.
+- Hala hata varsa mevcut kurulum degistirilmiyor.
+
+Bu sayede hedef bilgisayarda VC runtime eksikse kurulum kendi icinden onarim yapabiliyor.
+
+
+9. WINDOWS INSTALLER SCRIPTINDE YAPILANLAR
+
+Duzenlenen dosya:
+C:\Users\ertug\Desktop\ANPR_Setup_v1.0.7(2)\ANPR_Setup_v1.0.7\installer\windows\install_windows.ps1
+
+Yapilan ana degisiklikler:
+
+- Internetten Python arama/kurma davranisi kaldirildi.
+- .venv olusturma kaldirildi.
+- pip install kaldirildi.
+- Kurulum artik runtime\python\python.exe dosyasini zorunlu kabul ediyor.
+- Paket eksikse net hata veriyor.
+- Mevcut calisan ANPR varsa once durduruyor.
+- Yeni paketi kurmadan once offline payload dogrulaniyor.
+- Model dosyalari kontrol ediliyor.
+- Runtime dogrulaniyor.
+- Gercek model yukleme testi yapiliyor.
+- FastAlprDetector testi yapiliyor.
+- FastPlateOcr(device='cpu') testi yapiliyor.
+- Windows'un 64-bit olmasi kontrol ediliyor.
+- VC DLL varligi kontrol ediliyor.
+- VC_redist.x64.exe imzasi kontrol ediliyor.
+- Gerekiyorsa offline VC redist sessiz kuruluyor.
+- Test basarisiz olursa mevcut kurulum bozulmadan birakiliyor.
+
+Bu onemli:
+Kurulum artik "yarim kurulum" yapmamaya daha dikkatli. Eger paket eksikse veya runtime calismiyorsa, mevcut kurulu sistemi bozmayacak sekilde duruyor.
+
+
+10. WINDOWS BASLATMA SCRIPTINDE YAPILANLAR
+
+Duzenlenen dosya:
+C:\Users\ertug\Desktop\ANPR_Setup_v1.0.7(2)\ANPR_Setup_v1.0.7\installer\windows\start_anpr_windows.ps1
+
+Yapilan ana degisiklikler:
+
+- .venv yerine paket icindeki runtime\python\python.exe kullaniliyor.
+- Backend bu portable Python ile baslatiliyor.
+- Tarayici acma tarafinda Edge veya Chrome yoksa Windows'un varsayilan HTTP handler'i deneniyor.
+
+Sonuc:
+Hedef bilgisayarda sistem Python'u veya belirli bir tarayici olmadan da baslatma daha dayanikli hale getirildi.
+
+
+11. BUILD SCRIPT GUNCELLEMESI
+
+Duzenlenen dosya:
+C:\Users\ertug\Desktop\ANPR_Setup_v1.0.7(2)\ANPR_Setup_v1.0.7\installer\package\build_release.ps1
+
+Yapilanlar:
+
+- Paketleme scripti once runtime\python\python.exe kullanacak sekilde ayarlandi.
+- Eger runtime yoksa gelistirme ortami icin .venv fallback olarak duruyor.
+- Site-packages kaynagi secilen Python runtime uzerinden aliniyor.
+- VC DLL'lerin pakette bulunmasi kontrol ediliyor.
+- VC_redist.x64.exe dosyasinin pakette bulunmasi kontrol ediliyor.
+
+Not:
+Kullanici bu asamada "sen zipleme" dedigi icin zipleme islemi yapilmadi.
+Sadece klasor ziplenmeye hazir hale getirildi.
+
+
+12. DOKUMANTASYON GUNCELLEMELERI
+
+Guncellenen dosyalar:
+
+- README.md
+- KURULUM_KILAVUZU.txt
+- ANPR_KURULUM_WINDOWS.bat
+
+Yapilan aciklamalar:
+
+- Windows paketinin tam offline calisacak sekilde hazirlandigi belirtildi.
+- Python, pip, GitHub ve internet gerektirmedigi belirtildi.
+- Modellerin paket icinde geldigi belirtildi.
+- VC DLL'lerin paket icinde geldigi belirtildi.
+- Gerekirse Microsoft imzali VC redist ile sessiz onarim yapildigi belirtildi.
+- ANPR_KURULUM_WINDOWS.bat ekran mesajinda "Cevrimdisi paket ve sistem denetimi" ifadesi kullanildi.
+
+
+13. EKLENEN REGRESYON TESTI
+
+Eklenen test dosyasi:
+C:\Users\ertug\Desktop\ANPR_Setup_v1.0.7(2)\ANPR_Setup_v1.0.7\tests\test_windows_offline_runtime.py
+
+Testlerin kapsami:
+
+- Manuel ziplenip tasinacak klasorde runtime\python\python.exe var mi?
+- assets\models altinda zorunlu ONNX model dosyalari ve YAML config var mi?
+- ONNX Runtime'in ihtiyac duydugu VC DLL'leri runtime\python altinda var mi?
+- installer\windows\install_windows.ps1 icinde imzali VC redist onarim mantigi var mi?
+- Paket offline kurulum icin gerekli temel dosyalari eksiksiz tasiyor mu?
+
+
+14. YAPILAN DOGRULAMALAR
+
+Portable runtime ile test calistirildi:
+
+runtime\python\python.exe -m pytest
+
+Sonuc:
+
+- 64 test basarili
+- 30 subtest basarili
+
+Ayrica gercek model yukleme ve runtime preflight yapildi.
+Sonuc:
+
+FINAL MANUAL FOLDER PREFLIGHT OK
+
+Bu su anlama geliyor:
+
+- Paket icindeki Python calisiyor.
+- Paket icindeki site-packages goruluyor.
+- Uygulama src klasoru runtime tarafindan goruluyor.
+- Detection modeli yuklenebiliyor.
+- OCR modeli yuklenebiliyor.
+- ONNX Runtime import edilebiliyor.
+- Gerekli yerel VC DLL'ler mevcut.
+
+
+15. PAKETIN SON DURUMU
+
+Ana klasor:
+C:\Users\ertug\Desktop\ANPR_Setup_v1.0.7(2)\ANPR_Setup_v1.0.7
+
+Durum:
+
+- Manuel ziplenmeye hazir.
+- Paket icinde runtime var.
+- Paket icinde modeller var.
+- Paket icinde VC DLL'ler var.
+- Paket icinde Microsoft imzali VC_redist.x64.exe var.
+- Paket internet gerektirmeden kurulacak sekilde hazirlandi.
+- .venv ana paketin icinde degil.
+- Gecici dist build klasoru temizlendi.
+- Ana paket yaklasik 428 MB.
+- Dosya sayisi yaklasik 14,223.
+
+.venv klasoru ana paketten disari tasindi:
+C:\Users\ertug\Desktop\ANPR_Setup_v1.0.7(2)\ANPR_BUILD_ENV_UNUSED
+
+Bu klasor paketin parcasi degil.
+Kullanici ziplerken ANPR_Setup_v1.0.7 klasorunu ziplemeli.
+ANPR_BUILD_ENV_UNUSED klasoru ziplenmemeli.
+
+
+16. WINDOWS 10 PRO UYUMLULUK DURUMU
+
+Kullanici "bu Windows 10 Pro icin kullanilabilir mi" diye sordu.
+Cevap:
+
+Evet, bu paket Windows 10 Pro 64-bit icin kullanilabilir olacak sekilde hazirlandi.
+
+Onemli sinir:
+
+- 64-bit Windows gerekir.
+- 32-bit Windows desteklenmez.
+- Cok eski veya guncellemesiz Windows kurulumlarinda sistem DLL'leriyle ilgili ekstrem durumlar olabilir, fakat gorulen ONNX Runtime / VC DLL hatasi icin gerekli onlemler pakete eklendi.
+
+
+17. KULLANICININ DIGER BILGISAYARDA YAPMASI GEREKENLER
+
+Kullanici zip olusturacaksa sadece su klasoru ziplemeli:
+
+C:\Users\ertug\Desktop\ANPR_Setup_v1.0.7(2)\ANPR_Setup_v1.0.7
+
+Diger bilgisayarda:
+
+1. Eski zip veya eski cikarilmis ANPR_Setup_v1.0.7 klasoru silinmeli veya karistirilmamali.
+2. Yeni zip tamamen cikarilmali.
+3. Zip icinden direkt calistirmamali; once klasore tamamen cikarmali.
+4. ANPR_KURULUM_WINDOWS.bat dosyasi yonetici olarak calistirilmali.
+5. Kurulum penceresinde hata gorulurse ekrandaki son hata satiri veya su loglar kontrol edilmeli:
+   C:\ANPR_SYSTEM\logs\backend_error.log
+   C:\ANPR_SYSTEM\logs\launcher.log
+
+
+18. COZULEN HATALARIN OZETI
+
+Hata 1:
+Backend hazir olamadi, arayuz gelmedi.
+
+Sebep:
+Model veya runtime tarafi eksikti / ilk calistirmada dis bagimliliklara ihtiyac vardi.
+
+Cozum:
+Modeller assets\models altina eklendi ve kod paket icindeki modelleri kullanacak sekilde degistirildi.
+
+
+Hata 2:
+Offline setup payload is incomplete: runtime\python\python.exe
+
+Sebep:
+Ziplenen/tasinan klasorde portable Python runtime yoktu.
+
+Cozum:
+runtime\python klasoru ana pakete eklendi. Kurulum scripti bu runtime'i kullanacak hale getirildi.
+
+
+Hata 3:
+ImportError: DLL load failed while importing onnxruntime_pybind11_state
+Belirtilen modul bulunamadi.
+
+Sebep:
+Hedef Windows bilgisayarda ONNX Runtime icin gereken Visual C++ runtime DLL'leri eksikti.
+
+Cozum:
+Gerekli VC DLL'ler runtime\python altina eklendi.
+Ek olarak Microsoft imzali VC_redist.x64.exe pakete eklendi ve installer tarafina sessiz onarim mantigi eklendi.
+
+
+19. DEGISTIRILEN / ONEMLI DOSYALAR
+
+Kod:
+
+- src\anpr\detector\fast_alpr.py
+- src\anpr\ocr\fast_plate.py
+
+Windows kurulum/baslatma:
+
+- installer\windows\install_windows.ps1
+- installer\windows\start_anpr_windows.ps1
+- ANPR_KURULUM_WINDOWS.bat
+
+Paketleme:
+
+- installer\package\build_release.ps1
+
+Test:
+
+- tests\test_windows_offline_runtime.py
+
+Dokumantasyon:
+
+- README.md
+- KURULUM_KILAVUZU.txt
+
+Runtime/model/prerequisite:
+
+- runtime\python\python.exe
+- runtime\python\Lib\site-packages
+- runtime\python\*.dll
+- runtime\prerequisites\VC_redist.x64.exe
+- assets\models\*.onnx
+- assets\models\*.yaml
+
+
+20. SONUC
+
+Bu calismanin sonunda ANPR_Setup_v1.0.7 klasoru manuel ziplenip baska Windows 10 Pro 64-bit bilgisayara tasinmaya hazir hale getirildi.
+Kurulumun hedefi artik:
+
+- Python istememek
+- pip istememek
+- internet istememek
+- GitHub istememek
+- model indirmemek
+- ONNX Runtime icin VC DLL hatasi vermemek
+- eksik payload varsa kurulumu durdurup net hata gostermek
+- mevcut calisan kurulumu gereksiz yere bozmamak
+
+Son dogrulama sonucu:
+
+- 64 test passed
+- 30 subtests passed
+- FINAL MANUAL FOLDER PREFLIGHT OK
+
+Kullanici bu asamada zipi kendisi olusturacak.
+Ziplenmesi gereken klasor:
+C:\Users\ertug\Desktop\ANPR_Setup_v1.0.7(2)\ANPR_Setup_v1.0.7
+
+Ziplenmemesi gereken klasor:
+C:\Users\ertug\Desktop\ANPR_Setup_v1.0.7(2)\ANPR_BUILD_ENV_UNUSED
+

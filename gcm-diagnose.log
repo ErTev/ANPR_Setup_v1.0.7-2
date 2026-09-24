@@ -1,0 +1,218 @@
+﻿Diagnose log at 2026-09-24T19:13:20Z
+
+AppPath: C:\Program Files\Git\mingw64\bin\git-credential-manager.exe
+InstallDir: C:\Program Files\Git\mingw64\bin\
+Version: 2.6.0+3c28096588f549cb46f36b552390514356830abe
+
+------------
+Diagnostic: Environment
+Skipped: False
+Success: True
+Exception: None
+Log:
+OSType: Windows
+OSVersion: 10.0 (build 26200)
+Reading environment variables... OK
+ Variables:
+VBOX_MSI_INSTALL_PATH=C:\Program Files\Oracle\VirtualBox\
+VSCODE_IPC_HOOK=\\.\pipe\bff7eaa1-1.138.0-main-sock
+PUBLIC=C:\Users\Public
+ALLUSERSPROFILE=C:\ProgramData
+LOGONSERVER=\\ERTUGRUL
+LOCALAPPDATA=C:\Users\ertug\AppData\Local
+CODEX_CI=1
+ProgramData=C:\ProgramData
+GATEWAY_VM_OPTIONS=C:\JetBrains PyCharm Pro 2024.1_2\JetBrains PyCharm Pro 2024.1\JetBrains PyCharmPro 2024.1\Crack\ja-netfilter-all\vmoptions\gateway.vmoptions
+APPCODE_VM_OPTIONS=C:\JetBrains PyCharm Pro 2024.1_2\JetBrains PyCharm Pro 2024.1\JetBrains PyCharmPro 2024.1\Crack\ja-netfilter-all\vmoptions\appcode.vmoptions
+TMPDIR=C:\Users\ertug\AppData\Local\Temp
+EnableLog=INFO
+PyCharm=C:\Program Files\JetBrains\PyCharm 2024.1\bin;
+PROCESSOR_REVISION=8d01
+ACSvcPort=17532
+COLORTERM=
+ProgramW6432=C:\Program Files
+PAGER=cat
+RlsSvcPort=22112
+ZES_ENABLE_SYSMAN=1
+GIT_EXEC_PATH=C:/Program Files/Git/mingw64/libexec/git-core
+DATASPELL_VM_OPTIONS=C:\JetBrains PyCharm Pro 2024.1_2\JetBrains PyCharm Pro 2024.1\JetBrains PyCharmPro 2024.1\Crack\ja-netfilter-all\vmoptions\dataspell.vmoptions
+SystemDrive=C:
+MSYSTEM=MINGW64
+STUDIO_VM_OPTIONS=C:\JetBrains PyCharm Pro 2024.1_2\JetBrains PyCharm Pro 2024.1\JetBrains PyCharmPro 2024.1\Crack\ja-netfilter-all\vmoptions\studio.vmoptions
+DATAGRIP_VM_OPTIONS=C:\JetBrains PyCharm Pro 2024.1_2\JetBrains PyCharm Pro 2024.1\JetBrains PyCharmPro 2024.1\Crack\ja-netfilter-all\vmoptions\datagrip.vmoptions
+OS=Windows_NT
+PROCESSOR_ARCHITECTURE=x86
+PROCESSOR_ARCHITEW6432=AMD64
+VSCODE_ESM_ENTRYPOINT=vs/workbench/api/node/extensionHostProcess
+PATHEXT=.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC;.PY;.PYW;.CPL
+VSCODE_CWD=C:\WINDOWS\system32
+DEBUG=release
+CommonProgramW6432=C:\Program Files\Common Files
+ProgramFiles(x86)=C:\Program Files (x86)
+GOLAND_VM_OPTIONS=C:\JetBrains PyCharm Pro 2024.1_2\JetBrains PyCharm Pro 2024.1\JetBrains PyCharmPro 2024.1\Crack\ja-netfilter-all\vmoptions\goland.vmoptions
+USERNAME=ertug
+WEBIDE_VM_OPTIONS=C:\JetBrains PyCharm Pro 2024.1_2\JetBrains PyCharm Pro 2024.1\JetBrains PyCharmPro 2024.1\Crack\ja-netfilter-all\vmoptions\webide.vmoptions
+CommonProgramFiles=C:\Program Files (x86)\Common Files
+LC_ALL=C.UTF-8
+TERM=dumb
+LANG=C.UTF-8
+ProgramFiles=C:\Program Files (x86)
+JETBRAINSCLIENT_VM_OPTIONS=C:\JetBrains PyCharm Pro 2024.1_2\JetBrains PyCharm Pro 2024.1\JetBrains PyCharmPro 2024.1\Crack\ja-netfilter-all\vmoptions\jetbrainsclient.vmoptions
+JETBRAINS_CLIENT_VM_OPTIONS=C:\JetBrains PyCharm Pro 2024.1_2\JetBrains PyCharm Pro 2024.1\JetBrains PyCharmPro 2024.1\Crack\ja-netfilter-all\vmoptions\jetbrains_client.vmoptions
+NO_COLOR=1
+OneDrive=C:\Users\ertug\OneDrive
+PSModulePath=C:\Users\ertug\Documents\WindowsPowerShell\Modules;C:\Program Files\WindowsPowerShell\Modules;C:\WINDOWS\system32\WindowsPowerShell\v1.0\Modules;C:\Program Files (x86)\Microsoft SQL Server\160\Tools\PowerShell\Modules\
+ACSetupSvcPort=23210
+VSCODE_HANDLES_UNCAUGHT_ERRORS=true
+CODEX_SESSION_ID=01a0d4cc-e00b-7222-a63d-24ce0966c77f
+IDEA_VM_OPTIONS=C:\JetBrains PyCharm Pro 2024.1_2\JetBrains PyCharm Pro 2024.1\JetBrains PyCharmPro 2024.1\Crack\ja-netfilter-all\vmoptions\idea.vmoptions
+DEVECOSTUDIO_VM_OPTIONS=C:\JetBrains PyCharm Pro 2024.1_2\JetBrains PyCharm Pro 2024.1\JetBrains PyCharmPro 2024.1\Crack\ja-netfilter-all\vmoptions\devecostudio.vmoptions
+CODEX_VERSION=0.155.0-alpha.16.3
+COMPUTERNAME=ERTUGRUL
+RIDER_VM_OPTIONS=C:\JetBrains PyCharm Pro 2024.1_2\JetBrains PyCharm Pro 2024.1\JetBrains PyCharmPro 2024.1\Crack\ja-netfilter-all\vmoptions\rider.vmoptions
+TEMP=C:\Users\ertug\AppData\Local\Temp
+PATH=C:/Program Files/Git/mingw64/libexec/git-core;C:\Program Files\Git\mingw64\bin;C:\Program Files\Git\usr\bin;C:\Users\ertug\bin;C:\Users\ertug\.codex\tmp\arg0\codex-arg0nLqsfq;C:\Program Files\Python311\Scripts\;C:\Program Files\Python311\;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files\Microsoft SQL Server\150\Tools\Binn\;C:\Program Files\Microsoft SQL Server\Client SDK\ODBC\170\Tools\Binn\;C:\Program Files\dotnet\;C:\Program Files (x86)\Microsoft SQL Server\160\Tools\Binn\;C:\Program Files\Microsoft SQL Server\160\Tools\Binn\;C:\Program Files\Microsoft SQL Server\160\DTS\Binn\;C:\Program Files\Git\cmd;C:\Program Files\MATLAB\R2025b\runtime\win64;C:\Program Files\MATLAB\R2025b\bin;C:\Program Files\cursor\resources\app\bin;C:\Program Files (x86)\Microsoft SQL Server\160\DTS\Binn\;C:\Program Files\nodejs\;C:\Program Files\GitHub CLI\;C:\Users\ertug\AppData\Local\Programs\OpenAI\Codex\bin;C:\Users\ertug\.cargo\bin;C:\Users\ertug\AppData\Local\Programs\Python\Python311\Scripts\;C:\Users\ertug\AppData\Local\Programs\Python\Python311\;C:\Users\ertug\AppData\Local\Programs\Python\Python313\Scripts\;C:\Users\ertug\AppData\Local\Programs\Python\Python313\;C:\Users\ertug\AppData\Local\Programs\Python\Launcher\;C:\Users\ertug\AppData\Local\Microsoft\WindowsApps;C:\Users\ertug\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\ertug\AppData\Local\GitHubDesktop\bin;C:\Program Files\JetBrains\PyCharm 2024.1\bin;C:\Users\ertug\ffmpeg\bin;C:\Users\ertug\AppData\Local\Programs\Ollama;C:\Users\ertug\AppData\Roaming\npm;c:\Users\ertug\.vscode\extensions\openai.chatgpt-26.5917.62051-win32-x64\bin\windows-x86_64
+NODE_REPL_TRUSTED_BROWSER_CLIENT_SHA256S=8676faca28eddb6424d4b54116fe8305e2da6a0ca4e5271e8758fc3c55c3b8fc
+GH_PAGER=cat
+SystemRoot=C:\WINDOWS
+CLION_VM_OPTIONS=C:\JetBrains PyCharm Pro 2024.1_2\JetBrains PyCharm Pro 2024.1\JetBrains PyCharmPro 2024.1\Crack\ja-netfilter-all\vmoptions\clion.vmoptions
+ComSpec=C:\WINDOWS\system32\cmd.exe
+PROCESSOR_LEVEL=6
+HOMEDRIVE=C:
+CODEX_SANDBOX_NETWORK_DISABLED=1
+USERDOMAIN=ERTUGRUL
+USERPROFILE=C:\Users\ertug
+VSCODE_CRASH_REPORTER_PROCESS_TYPE=extensionHost
+LC_CTYPE=C.UTF-8
+WEBSTORM_VM_OPTIONS=C:\JetBrains PyCharm Pro 2024.1_2\JetBrains PyCharm Pro 2024.1\JetBrains PyCharmPro 2024.1\Crack\ja-netfilter-all\vmoptions\webstorm.vmoptions
+PROCESSOR_IDENTIFIER=Intel64 Family 6 Model 141 Stepping 1, GenuineIntel
+CommonProgramFiles(x86)=C:\Program Files (x86)\Common Files
+windir=C:\WINDOWS
+TMP=C:\Users\ertug\AppData\Local\Temp
+GIT_PAGER=cat
+APPDATA=C:\Users\ertug\AppData\Roaming
+CODEX_PERMISSION_PROFILE=:workspace
+PYCHARM_VM_OPTIONS=C:\JetBrains PyCharm Pro 2024.1_2\JetBrains PyCharm Pro 2024.1\JetBrains PyCharmPro 2024.1\Crack\ja-netfilter-all\vmoptions\pycharm.vmoptions
+NUMBER_OF_PROCESSORS=12
+CHROME_CRASHPAD_PIPE_NAME=\\.\pipe\crashpad_416_WBIDPRXRXZHPGPVJ
+RUBYMINE_VM_OPTIONS=C:\JetBrains PyCharm Pro 2024.1_2\JetBrains PyCharm Pro 2024.1\JetBrains PyCharmPro 2024.1\Crack\ja-netfilter-all\vmoptions\rubymine.vmoptions
+USERDOMAIN_ROAMINGPROFILE=ERTUGRUL
+CODEX_THREAD_ID=01a0d4cc-e00b-7222-a63d-24ce0966c77f
+PLINK_PROTOCOL=ssh
+GIT_TRACE2_PARENT_SID=efcc46cc-84bf-4565-8b29-1dd476afa407
+CODEX_INTERNAL_ORIGINATOR_OVERRIDE=codex_vscode
+RUST_LOG=warn
+HOMEPATH=\Users\ertug
+VSCODE_PID=416
+HOME=C:\Users\ertug
+DriverData=C:\Windows\System32\Drivers\DriverData
+ELECTRON_RUN_AS_NODE=1
+PHPSTORM_VM_OPTIONS=C:\JetBrains PyCharm Pro 2024.1_2\JetBrains PyCharm Pro 2024.1\JetBrains PyCharmPro 2024.1\Crack\ja-netfilter-all\vmoptions\phpstorm.vmoptions
+VSCODE_NLS_CONFIG={"userLocale":"en-us","osLocale":"tr","resolvedLanguage":"en","defaultMessagesFile":"C:\\Users\\ertug\\AppData\\Local\\Programs\\Microsoft VS Code\\7debcd0e2a\\resources\\app\\out\\nls.messages.json","locale":"en-us","availableLanguages":{}}
+VSCODE_CODE_CACHE_PATH=C:\Users\ertug\AppData\Roaming\Code\CachedData\7debcd0e2acdea1c52de81bf9ee1620444407dda
+
+
+------------
+Diagnostic: File system
+Skipped: False
+Success: True
+Exception: None
+Log:
+Temporary directory is 'C:\Users\ertug\AppData\Local\Temp\'...
+Checking basic file I/O...
+Writing to temporary file 'C:\Users\ertug\AppData\Local\Temp\dc64410daffc46243c8413c8'... OK
+Reading from temporary file 'C:\Users\ertug\AppData\Local\Temp\dc64410daffc46243c8413c8'... OK
+Deleting temporary file 'C:\Users\ertug\AppData\Local\Temp\dc64410daffc46243c8413c8'... OK
+Testing IFileSystem instance...
+UserHomePath: C:\Users\ertug
+UserDataDirectoryPath: C:\Users\ertug\.gcm
+GetCurrentDirectory(): C:\Users\ertug\Desktop\ANPR_Setup_v1.0.7(2)
+
+------------
+Diagnostic: Networking
+Skipped: False
+Success: True
+Exception: None
+Log:
+Checking networking and HTTP stack...
+Creating HTTP client... OK
+IsNetworkAvailable: True
+Sending HEAD request to http://example.com...Sending HEAD request to https://example.com... OK
+ OK
+Acquiring free TCP port... OK
+Testing local HTTP loopback connections...
+Creating new HTTP listener for http://localhost:49695/... OK
+Waiting for loopback connection... OK
+Writing response... OK
+Waiting for response data... OK
+Loopback connection data OK
+
+------------
+Diagnostic: Git
+Skipped: False
+Success: True
+Exception: None
+Log:
+Getting Git version... OK
+Git version is '2.47.0.windows.1'
+Locating current repository...Not inside a Git repository.
+ OK
+Listing all Git configuration... OK
+Git configuration:
+file:C:/Program Files/Git/etc/gitconfig	diff.astextplain.textconv=astextplain
+file:C:/Program Files/Git/etc/gitconfig	filter.lfs.clean=git-lfs clean -- %f
+file:C:/Program Files/Git/etc/gitconfig	filter.lfs.smudge=git-lfs smudge -- %f
+file:C:/Program Files/Git/etc/gitconfig	filter.lfs.process=git-lfs filter-process
+file:C:/Program Files/Git/etc/gitconfig	filter.lfs.required=true
+file:C:/Program Files/Git/etc/gitconfig	http.sslbackend=openssl
+file:C:/Program Files/Git/etc/gitconfig	http.sslcainfo=C:/Program Files/Git/mingw64/etc/ssl/certs/ca-bundle.crt
+file:C:/Program Files/Git/etc/gitconfig	core.autocrlf=true
+file:C:/Program Files/Git/etc/gitconfig	core.fscache=true
+file:C:/Program Files/Git/etc/gitconfig	core.symlinks=false
+file:C:/Program Files/Git/etc/gitconfig	pull.rebase=false
+file:C:/Program Files/Git/etc/gitconfig	credential.helper=manager
+file:C:/Program Files/Git/etc/gitconfig	credential.https://dev.azure.com.usehttppath=true
+file:C:/Program Files/Git/etc/gitconfig	init.defaultbranch=master
+file:C:/Users/ertug/.gitconfig	user.name=Ertuğrul EVLİYAOĞLU
+file:C:/Users/ertug/.gitconfig	user.email=153455312+ErTev@users.noreply.github.com
+file:C:/Users/ertug/.gitconfig	filter.lfs.smudge=git-lfs smudge -- %f
+file:C:/Users/ertug/.gitconfig	filter.lfs.process=git-lfs filter-process
+file:C:/Users/ertug/.gitconfig	filter.lfs.required=true
+file:C:/Users/ertug/.gitconfig	filter.lfs.clean=git-lfs clean -- %f
+
+
+------------
+Diagnostic: Credential storage
+Skipped: False
+Success: True
+Exception: None
+Log:
+ICredentialStore instance is of type: CredentialStore
+Writing test credential... OK
+Reading test credential... OK
+Deleting test credential... OK
+
+------------
+Diagnostic: Microsoft authentication (AAD/MSA)
+Skipped: False
+Success: True
+Exception: None
+Log:
+Broker is not enabled.
+Flow type is: Auto
+Gathering MSAL token cache data... OK
+CacheDirectory: C:\Users\ertug\AppData\Local\.IdentityService
+CacheFileName: msal.cache
+CacheFilePath: C:\Users\ertug\AppData\Local\.IdentityService\msal.cache
+Creating cache helper... OK
+Verifying MSAL token cache persistence... OK
+
+------------
+Diagnostic: GitHub API
+Skipped: False
+Success: True
+Exception: None
+Log:
+Using 'https://github.com/' as API target.
+Querying '/meta' endpoint... OK
+

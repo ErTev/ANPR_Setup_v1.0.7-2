@@ -1,0 +1,161 @@
+{
+   "checksum": "a9ae618acc6c259a147e4dd7f3f239ef",
+   "roots": {
+      "bookmark_bar": {
+         "children": [ {
+            "date_added": "13341071431279622",
+            "date_last_used": "0",
+            "guid": "241d2542-b078-4c59-8df5-e4a17b27f35d",
+            "id": "7",
+            "name": "Başlangıç Seviye İngilizce (A1)",
+            "show_icon": false,
+            "source": "sync",
+            "type": "url",
+            "url": "https://www.btkakademi.gov.tr/portal/course/player/deliver/baslangic-seviye-ingilizce-a1-17583",
+            "visit_count": 0
+         }, {
+            "date_added": "13342542615205021",
+            "date_last_used": "0",
+            "guid": "34e89fb8-d06e-4f9b-a95b-22d0bc9b9688",
+            "id": "8",
+            "name": "Bitlis Eren Üniversitesi Merkez Kütüphanesi s19.2",
+            "show_icon": false,
+            "source": "sync",
+            "type": "url",
+            "url": "https://yordam.beu.edu.tr/yordam/",
+            "visit_count": 0
+         }, {
+            "date_added": "13342636734192007",
+            "date_last_used": "13414535437312510",
+            "guid": "ddd49169-1260-4a69-8676-ce3393d04328",
+            "id": "9",
+            "name": "YouTube",
+            "show_icon": false,
+            "source": "sync",
+            "type": "url",
+            "url": "https://www.youtube.com/",
+            "visit_count": 4
+         }, {
+            "date_added": "13342731223422461",
+            "date_last_used": "0",
+            "guid": "f7365627-4259-495c-8890-6d2f56eaa470",
+            "id": "10",
+            "name": "(PDF) ATEBETU'L-HAKAYIK | SERKAN ÇAKMAK - Academia.edu",
+            "show_icon": false,
+            "source": "sync",
+            "type": "url",
+            "url": "https://www.academia.edu/43169710/ATEBETUL_HAKAYIK",
+            "visit_count": 0
+         }, {
+            "date_added": "13343146672749365",
+            "date_last_used": "0",
+            "guid": "ef84e38a-f38b-493b-84d5-82ea455cbe96",
+            "id": "11",
+            "name": "36 48:53 Şu an oynatılıyor Fizik 1: Dönem İçi Genel Tekrar | Hareket - 2 Rehber Mühendis",
+            "show_icon": false,
+            "source": "sync",
+            "type": "url",
+            "url": "https://www.youtube.com/watch?v=JJR0wVD5CjI&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=36&pp=iAQB",
+            "visit_count": 0
+         }, {
+            "date_added": "13342820903461713",
+            "date_last_used": "0",
+            "guid": "8e938192-a194-4a1b-a83d-4c5fde960e42",
+            "id": "12",
+            "name": "Algoritma ve Akış Diyagramı Örnekleri 1 - YouTube",
+            "show_icon": false,
+            "source": "sync",
+            "type": "url",
+            "url": "https://www.youtube.com/watch?v=8JNCLXuhSfE&list=PLivCcoyiLg0nk0nM1iZ4NCSUVy0O550Xa",
+            "visit_count": 0
+         }, {
+            "date_added": "13342971979385202",
+            "date_last_used": "0",
+            "guid": "e8e569f5-275b-475c-bebd-0f63878c5850",
+            "id": "13",
+            "name": "6. Algoritma ve Akış Diyagramı - Faktoriyel - YouTube",
+            "show_icon": false,
+            "source": "sync",
+            "type": "url",
+            "url": "https://www.youtube.com/watch?v=vZcf2mHmuog",
+            "visit_count": 0
+         }, {
+            "date_added": "13343083860713860",
+            "date_last_used": "0",
+            "guid": "c082ffef-ce2b-47a5-939b-c1748aa6c4da",
+            "id": "14",
+            "name": "Download Twitch videos online. Twitch clip downloader.",
+            "show_icon": false,
+            "source": "sync",
+            "type": "url",
+            "url": "https://untwitch.com/",
+            "visit_count": 0
+         } ],
+         "date_added": "13433729854618067",
+         "date_last_used": "0",
+         "date_modified": "13343146672749365",
+         "guid": "0bc5d13f-2cba-5d74-951f-3f233fe6c908",
+         "id": "1",
+         "name": "Sık kullanılanlar çubuğu",
+         "source": "unknown",
+         "type": "folder"
+      },
+      "other": {
+         "children": [ {
+            "date_added": "13340464084071047",
+            "date_last_used": "0",
+            "guid": "c2475655-59bb-40c3-a7a9-0b65d933f63b",
+            "id": "15",
+            "name": "The Uncanny Counter 2. Sezon 10. Bölüm izle | Dizigom",
+            "show_icon": false,
+            "source": "sync",
+            "type": "url",
+            "url": "https://www.dizigom.tv/the-uncanny-counter-2-sezon-10-bolum-hd1/",
+            "visit_count": 0
+         }, {
+            "date_added": "13340464127195354",
+            "date_last_used": "0",
+            "guid": "8a7043a6-c598-4203-a38f-bb95105299c5",
+            "id": "16",
+            "name": "uncanny counter - Google'da Ara",
+            "show_icon": false,
+            "source": "sync",
+            "type": "url",
+            "url": "https://www.google.com/search?gs_ssp=eJzj4tVP1zc0zDYrz821MKwyYPTiL81LTszLq1RIzi_NK0ktAgCiyAq6&q=uncanny+counter&oq=&gs_lcrp=EgZjaHJvbWUqCQgGEC4YJxjqAjIJCAAQIxgnGOoCMgkIARAjGCcY6gIyDwgCEC4YJxjHARjqAhjRAzIJCAMQIxgnGOoCMgkIBBAjGCcY6gIyCQgFEC4YJxjqAjIJCAYQLhgnGOoCMgkIBxAjGCcY6gLSAQs4NDg3MjgyajBqN6gCCLACAQ&sourceid=chrome&ie=UTF-8",
+            "visit_count": 0
+         } ],
+         "date_added": "13433729854618067",
+         "date_last_used": "0",
+         "date_modified": "13340464127195354",
+         "guid": "82b081ec-3dd3-529c-8475-ab6c344590dd",
+         "id": "2",
+         "name": "Diğer sık kullanılanlar",
+         "source": "unknown",
+         "type": "folder"
+      },
+      "synced": {
+         "children": [  ],
+         "date_added": "13433729854618067",
+         "date_last_used": "0",
+         "date_modified": "0",
+         "guid": "4cf2e351-0e85-532b-bb37-df045d8f8d0f",
+         "id": "3",
+         "name": "Mobil sık kullanılanlar",
+         "source": "unknown",
+         "type": "folder"
+      },
+      "workspaces_v2": {
+         "children": [  ],
+         "date_added": "13433729854618067",
+         "date_last_used": "0",
+         "date_modified": "0",
+         "guid": "75aa6670-344f-549d-b742-660f029506ab",
+         "id": "5",
+         "name": "Çalışma alanları",
+         "source": "unknown",
+         "type": "folder"
+      }
+   },
+   "sync_metadata": "CkEKHgiIgQISCBTY+5egAQAAKg4QABgBIAAoBTAAOABAABIAKhhpOE4vWElXTkhJaURIUi95em1SV3l3PT1IA6AGDBKMAQgFEocBChx3UkJyWkwrNlBBOWF2S2dqTlA3SlhETGNmdnM9EiQ4ZWE1NDQxOS05MmFlLTU0YzUtYmViNC0xNTYzNjc1MWQ3ZmEYACAAKAAw+piYsKQzOMuZmLCkM0DLmZiwpDNKHG5teDY1c1FEdnhJOFRnRWV2K0ErbnR0b1NuND1lAAAAAMI+AmAAEqwBCBASpwEKHGc5OFNYSVpwdnZtcFgxYVZDWWg3b082RDBVQT0SJDhhNzA0M2E2LWM1OTgtNDIwMy1hMzhmLWJiOTUxMDUyOTljNRgAIAAoADCD76jUuDE4/vSo1LgxQP70qNS4MUocb1JRUWhnVjlUMmxmWCtSNXlyb0ZsQ1poM0JJPVoeIhxvTjBKNlJIZHFBREJaNklBaUxHS25kWjFjczQ9ZRAw/+TCPgJgBRKsAQgPEqcBChx5YXdkc1JGcmpOTTVJbFg5WXd2Vi9tcFU5UGM9EiRjMjQ3NTY1NS01OWJiLTQwYzMtYTdhOS0wYjY1ZDkzM2Y2M2IYACAAKAAwgO+o1LgxOJr0qNS4MUCa9KjUuDFKHG1XQkFLcVNVZFAvZWwraFA2Z3M2TmUydms5MD1aHiIcRzd3WGJ2RmlPRkwwVzV3U3ZFWlNhSjFPQ2FRPWV4VyKFwj4CYAUSjAEIAhKHAQocWWNTVG9udkVTUHdxQ3M0TDJjclZodjY4TDk4PRIkZGQ5MzhmYWMtMzNjYy01NGJlLWI0OGEtMTljNzIxMjQ1NWM4GAAgACgAMOvYzsKsMTjy2s7CrDFA8trOwqwxShxvUFZraHdCUmJWNjVLQ1dSMitJT05IV29PdTg9ZQAAAADCPgJgABKtAQgOEqgBChxqRm8yNEx4YUs5Y1JQRjBIOXJRWHZuazJRMTg9EiRjMDgyZmZlZi1jZTJiLTQ3YTUtOTM5Yi1jMTc0OGFhNmM0ZGEYACAAKAAwge+o1LgxOLz0qNS4MUC89KjUuDFKHEdBd1VJUTJaM2U0NHlsN1NsTnowTHN0YXRjdz1aHyId/ThJREVNbUV4UGRyZTdHaFFjYStZY0gyOFdZST1lCLgWY8I+AmAFEq0BCAsSqAEKHE5ORHN4VHY2WHIxcER4dW9QMkJqU3dOSnJhQT0SJGVmODRlMzhhLWYzOGItNDkzYi04NGQ1LTgyZWE0NTVjYmU5NhgAIAAoADCE76jUuDE4nvWo1LgxQJ71qNS4MUocbGkrOGRVR2tud0ZpL2JteTdlOVBUUjdrdFMwPVofIh3uU2NwM0NQdTBwa1VmdGl2QkZ1bWJNNHUyYWNzPWUAAAAAwj4CYAUSrQEIDRKoAQoccmJnVDdmdkFzaExEWEJRTVhpb3BhYkQrZkc0PRIkZThlNTY5ZjUtMjc1Yi00NzVjLWJlYmQtMGY2Mzg3OGM1ODUwGAAgACgAMIXvqNS4MTjE9ajUuDFAxPWo1LgxShxNanhpRDdUOVN4SnowVXU4WXVIbE9SamptQWc9Wh8iHftRdzhFRXZtZWdlMEt1OFJ3bXdZZTVEQmgxQnc9ZTj5OTPCPgJgBRKtAQgJEqgBChxDSDdVL0pXc29ob2ZKYUNQdWVrSW9lejIxTzg9EiRkZGQ0OTE2OS0xMjYwLTRhNjktODY3Ni1jZTMzOTNkMDQzMjgYACAAKAAw8uug/8EzOLjzqNS4MUC486jUuDFKHEJDMXh5QXAxSWpvTkR6TDNCekk4VjBNN2J0dz1aHyIdu2JyMm1Sc0xIdGRiVVg5bW12dFNsQjZDcVJZbz1lQ/htgMI+AmAFEq0BCAwSqAEKHFdDaGRrbjB3MXBLVXJMdGQ0M1JWdmtYU25Mbz0SJDhlOTM4MTkyLWExOTQtNGExYi1hODNkLTRjNWZkZTk2MGU0MhgAIAAoADCG76jUuDE45fWo1LgxQOX1qNS4MUocdDBoczcyYnpBRUs2cDJIQVorNit6SEo3dXlrPVofIh33Q1N1S0Vud3Ztaklva2RZaW40Ym5CWEFTdlFjPWU4+Tkzwj4CYAUSrAEICBKnAQocZm1ZTFJqRDVZSk1rMGp3T25ERXJCU21pdDFNPRIkMzRlODlmYjgtZDA2ZS00ZjliLWE5NWItMjJkMGJjOWI5Njg4GAAgACgAMM71y4LcMTja86jUuDFA2vOo1LgxShx0MzZMeTFvTDBsREdtUU5HK1h4ZTU0N2dYcGs9Wh4iHHYvSTI1YTcvd1g5NHp2UGpNeEFSMUp2S3lLcz1li0bIrcI+AmAFEqwBCAcSpwEKHC9FV1lPZU5yK3JwUVhZYVZ0YmErZ0hlOTFtZz0SJDI0MWQyNTQyLWIwNzgtNGM1OS04ZGY1LWU0YTE3YjI3ZjM1ZBgAIAAoADDN9cuC3DE4+vOo1LgxQPrzqNS4MUocdFd1VWo2N21XMkVINFR2RVpOaWtlMFFKNS9zPVoeIhxrc29peVNmVVQvcmJSaU81MTlNak04aXA4c1k9ZUAVqIHCPgJgBRKMAQgBEocBChx5eEovNmZ2a2VjcjdrcDVFUXpCNHRXTHBkYkU9EiQxYmRlOTgwYS0yNmRjLTVmMTAtYThlYS03ZDNkMWMxOTM2MTYYACAAKAAw6tjOwqwxONvazsKsMUDb2s7CrDFKHGFSQ1dMZ2hGOWI1SW5xS0lEdnVKL2p2UWtGYz1lAAAAAMI+AmAAEq0BCAoSqAEKHE0xOEgrajZJYlhQRXl4dXZOUkc0eXo2bTdRYz0SJGY3MzY1NjI3LTQyNTktNDk1Yy04ODkwLTZkMmY1NmVhYTQ3MBgAIAAoADCC76jUuDE43fSo1LgxQN30qNS4MUoccUorRnkxcm92OUlmc21kclcrdWxScEdndW9jPVofIh3dMUV1R1piVCtnTlhZQUVUbDBRZWJiNUUyWlNvPWUAAAAAwj4CYAUSjAEIAxKHAQocbmpnRHU4OGVDcnZYcDg2cEQ3ZkhHY3FGcDg4PRIkZDFlNzUxODAtOGI1Yy01NTRhLTg1MDQtMjRkYWRkYzI3M2IyGAAgACgAMPDYzsKsMTig287CrDFAoNvOwqwxShx5ek5CMDFjbjU0QTdjUlUwdVQrL1BnbVR0VW89ZQAAAADCPgJgADAAOAA=",
+   "version": 1
+}
